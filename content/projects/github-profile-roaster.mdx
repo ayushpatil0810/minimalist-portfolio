@@ -1,0 +1,30 @@
+## The Idea
+
+Most developer profile tools take themselves way too seriously. **GitHub Profile Roaster** was built as a fun side project that takes any GitHub username, inspects their public profile and repositories, and hands them a witty roast powered by **Gemini AI**.
+
+---
+
+## How It Works
+
+Built with **Python**, **Flask**, and the **GitHub API**, the flow is intentionally lightweight:
+
+```mermaid
+flowchart LR
+  Input["GitHub Username"] --> Flask["Flask Backend"]
+  Flask --> GH["GitHub REST API"]
+  GH --> Meta["Profile & Repo Metadata"]
+  Meta --> Gemini["Gemini LLM Chain"]
+  Gemini --> Roast["Personalized Roast"]
+```
+
+1. **Fetch Metadata**: Pulls public profile details, repository counts, languages, and activity from the GitHub API.
+2. **Score & Analyze**: Feeds the structured metadata into a Gemini LLM chain to highlight patterns (like abandoned side projects, commit habits, or bio clichés).
+3. **Generate Roast**: Returns a concise, personalized roast directly in the browser.
+
+---
+
+## Takeaway
+
+> "Leveraged LLM chaining to dynamically score and analyze repository metadata."
+
+A simple Flask + LLM pipeline is all it takes to turn dry API metadata into something genuinely entertaining.

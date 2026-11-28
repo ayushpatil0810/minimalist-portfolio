@@ -1,11 +1,3 @@
-export type ProjectCaseStudy = {
-  problem?: string;
-  solution?: string;
-  outcome?: string;
-  features?: string[];
-  architecture?: string;
-};
-
 export type Project = {
   slug: string;
   name: string;
@@ -19,8 +11,6 @@ export type Project = {
   image?: string;
   /** Array of project screenshots for carousel display */
   images?: string[];
-  /** Optional deep-dive written by you */
-  caseStudy?: ProjectCaseStudy;
   /** Year the project was built */
   year?: string;
   /** Category/type label */
@@ -66,25 +56,6 @@ export const projectsData: Project[] = [
       "/projects/mentis-ai/mentis-ai-6.png",
       "/projects/mentis-ai/mentis-ai-7.png",
     ],
-    caseStudy: {
-      problem:
-        "Users are often locked into single AI provider platforms or forced to pay subscription fees across multiple services without being able to bring their own API keys, run custom tools (like web search or webpage reading), search past message history, or branch conversation turns cleanly.",
-      solution:
-        "Built Mentis AI as a unified multi-provider AI assistant environment utilizing Next.js 16 App Router, React 19, and Drizzle ORM. Integrated Vercel AI SDK with custom provider adapters, client/server AES-256 key encryption, PostgreSQL full-text search, Better Auth, and a domain-driven tool suite (Tavily Web Search, URL Fetcher, Safe Math Calculator, Date/Time Manager, and Full-Text Message Search).",
-      outcome:
-        "Delivered a high-performance, privacy-respecting AI workbench where users control their API keys, chat trajectories, and model preferences with zero platform lock-in. Features rich conversation branching, custom system prompts per chat, request latency and token cost tracking, and export options to PDF, Markdown, and JSON.",
-      features: [
-        "Multi-Provider BYOK: Connect OpenAI, Anthropic, or Google Gemini API keys with AES-256 encryption.",
-        "Integrated AI Tools Suite: Live web search (Tavily API), URL content fetcher with SSRF protection, safe math calculator, date/time manager, and conversation/message search.",
-        "Full-Text Message Search: Native PostgreSQL full-text search (to_tsvector / websearch_to_tsquery) across all past user messages.",
-        "Real-Time Response Streaming: Ultra-low latency streaming powered by Vercel AI SDK and custom UI message streams.",
-        "Conversation Branching & Versioning: Retry assistant responses to generate alternative versions without losing prior history.",
-        "Custom System Instructions: Define per-chat custom system prompts to tailor AI behavior and outputs.",
-        "Exporting & Sharing: Export chats to PDF, Markdown, or JSON cleanly, and share via public links.",
-        "Token & Cost Tracking: Dynamic latency measurements, input/output token analysis, and model cost calculations per turn.",
-        "Modern Dark-First UI: WCAG 2.2 AA compliant UI built with Tailwind CSS v4, Geist typography, shadcn/ui, and micro-animations.",
-      ],
-    },
   },
   {
     slug: "endpnt",
@@ -111,36 +82,6 @@ export const projectsData: Project[] = [
       "Vercel",
     ],
     image: "/projects/endpnt.png",
-    caseStudy: {
-      problem:
-        "Developers often maintain their online presence across multiple disconnected platforms such as GitHub, LeetCode, Dev.to, Medium, Hashnode, and personal project websites. Existing link-in-bio solutions primarily target creators and marketers, offering limited support for developer-specific needs. As a result, developers struggle to showcase their technical achievements, projects, and content in a unified, professional, and visually appealing manner while also lacking meaningful analytics about visitor engagement.",
-      solution:
-        "endpnt was built as a developer-first portfolio and link-in-bio platform that centralizes a developer's digital identity into a single customizable profile. The platform integrates with popular developer ecosystems including GitHub, LeetCode, Dev.to, Medium, and Hashnode to automatically showcase technical contributions and content. Users can highlight projects with associated technologies, repository links, and live demos while customizing their profiles using modern layouts and themes. A serverless architecture powered by Next.js, PostgreSQL, Drizzle ORM, Better Auth, and Upstash Redis ensures scalability, security, and performance. Additionally, privacy-friendly analytics provide real-time insights into profile views, link clicks, and traffic sources through an event-driven tracking system with intelligent deduplication mechanisms.",
-      outcome:
-        "The resulting platform transforms fragmented developer profiles into a centralized and professional digital hub. Developers can present their technical expertise, content, and projects through a polished interface without writing custom CSS or maintaining multiple portfolio pages. Performance optimizations such as parallel data fetching, database indexing, and Redis-backed deduplication enable fast profile loading and accurate analytics at scale.",
-    },
-  },
-  {
-    slug: "realfiesta",
-    name: "RealFiesta",
-    category: "Full Stack Platform",
-    year: "2026",
-    featured: false,
-    description:
-      "A web platform for discovering, listing, and managing property listings and real estate events.",
-    longDescription:
-      "RealFiesta is a full-stack platform designed to simplify real estate management, property browsing, and interactive event coordination with structured filtering, user authentication, and responsive management dashboard.",
-    insight:
-      "Built with clean data model schemas to handle real-time search filters and listing workflows.",
-    githubUrl: "https://github.com/ayushpatil0810/realfiesta",
-    tech: [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "Express.js",
-      "PostgreSQL",
-      "Tailwind CSS",
-    ],
   },
   {
     slug: "url-shortener",
@@ -156,12 +97,6 @@ export const projectsData: Project[] = [
       "Optimized redirects for constant-time lookup and reduced database load.",
     githubUrl: "https://github.com/ayushpatil0810/url-shortner-backend",
     tech: ["Node.js", "TypeScript", "Drizzle", "Zod", "Express.js"],
-    caseStudy: {
-      solution:
-        "Developed a production-ready URL shortening backend service that enables users to create, manage, and track shortened URLs through a secure REST API. The system supports custom short codes, click analytics, URL management, and high-performance redirection while providing a complete authentication ecosystem including email verification, JWT-based access and refresh tokens, token rotation, password reset workflows, and secure logout mechanisms. Built with Node.js, Express, TypeScript, PostgreSQL, and Drizzle ORM, the architecture follows a clean separation of concerns through controllers, services, validations, and middleware layers.",
-      outcome:
-        "The resulting platform provides a reliable and secure URL shortening infrastructure capable of handling authentication, link management, analytics tracking, and redirection workflows within a single backend service. The layered architecture and TypeScript-based codebase improve maintainability, scalability, and developer experience, while security measures such as token rotation, input validation, and rate limiting significantly reduce common attack vectors.",
-    },
   },
   {
     slug: "github-profile-roaster",

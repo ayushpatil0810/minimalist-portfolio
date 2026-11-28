@@ -155,13 +155,6 @@ export function ProjectCard({
             {project.description}
           </p>
 
-          {/* Insight quote */}
-          {project.insight && (
-            <div className="pl-3 border-l-2 border-border/60 text-[0.78rem] text-foreground/70 italic mt-1 pointer-events-none">
-              &quot;{project.insight}&quot;
-            </div>
-          )}
-
           {/* Tech */}
           <div className="flex flex-wrap gap-1.5 mt-auto pt-2 pointer-events-none">
             {project.tech.slice(0, featured ? 8 : 5).map((tech) => (

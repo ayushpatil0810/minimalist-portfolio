@@ -1,0 +1,95 @@
+import type { MDXComponents } from "mdx/types";
+import Link from "next/link";
+import Image from "next/image";
+import React from "react";
+import { Mermaid } from "@/components/mermaid";
+
+export function useMDXComponents(components: MDXComponents): MDXComponents {
+  return {
+    // Custom links: use Next Link for relative, external with noopener
+    a: ({ href, children, ...props }) => {
+      const isInternal = href && (href.startsWith("/") || href.startsWith("#"));
+      if (isInternal) {
+        return (
+          <Link
+            href={href}
+            className="text-foreground underline underline-offset-4 decoration-border hover:decoration-foreground transition-colors font-medium"
+            {...props}
+          >
+            {children}
+          </Link>
+        );
+      }
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-foreground underline underline-offset-4 decoration-border hover:decoration-foreground transition-colors font-medium"
+          {...props}
+        >
+          {children}
+        </a>
+      );
+    },
+    // Custom images using Next Image where appropriate
+    img: (props) => (
+      <span className="block my-6 overflow-hidden rounded-xl border border-border/60">
+        <Image
+          sizes="(max-width: 768px) 100vw, 800px"
+          width={1200}
+          height={675}
+          className="w-full h-auto object-cover"
+          alt={props.alt || ""}
+          src={props.src || ""}
+        />
+        {props.alt && (
+          <span className="block py-2 px-3 text-center text-xs text-muted-foreground/70 font-mono">
+            {props.alt}
+          </span>
+        )}
+      </span>
+    ),
+    // Blockquote
+    blockquote: ({ children, ...props }) => (
+      <blockquote
+        className="my-6 border-l-2 border-foreground/40 pl-4 py-1 italic text-foreground/80 font-normal [&>p]:m-0"
+        {...props}
+      >
+        {children}
+      </blockquote>
+    ),
+    // Code block container - intercept mermaid code blocks
+    pre: ({ children, ...props }) => {
+      if (React.isValidElement(children)) {
+        const childProps = children.props as { className?: string; children?: React.ReactNode };
+        if (childProps?.className?.includes("language-mermaid")) {
+          const chartCode = typeof childProps.children === "string" ? childProps.children : "";
+          return <Mermaid chart={chartCode} />;
+        }
+      }
+
+      return (
+        <pre
+          className="my-5 p-4 rounded-xl border border-border/60 bg-muted/20 overflow-x-auto font-mono text-[0.82rem] leading-relaxed text-foreground/90"
+          {...props}
+        >
+          {children}
+        </pre>
+      );
+    },
+    code: ({ children, ...props }) => {
+      return (
+        <code
+          className="px-1.5 py-0.5 rounded-md bg-muted/40 border border-border/50 font-mono text-[0.82rem] text-foreground"
+          {...props}
+        >
+          {children}
+        </code>
+      );
+    },
+    // Allow direct <Mermaid chart="..." /> in MDX
+    Mermaid,
+    ...components,
+  };
+}

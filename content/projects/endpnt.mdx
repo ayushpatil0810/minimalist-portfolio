@@ -1,0 +1,45 @@
+## Why endpnt?
+
+Developers usually scatter their work across half a dozen places: GitHub for code, LeetCode for problem-solving, Dev.to, Medium, or Hashnode for writing, and personal sites for projects. Most link-in-bio tools are built for creators and marketers, not engineers—they give you a stack of plain buttons with no developer context and very little insight into how visitors actually engage with your profile.
+
+**endpnt** was built to bring all of that into a single, customizable developer hub without forcing anyone to write custom CSS or maintain multiple portfolio pages.
+
+---
+
+## Architecture & Core Ideas
+
+Instead of hardcoding fixed page sections, endpnt is designed around **reusable profile schemas** backed by **Next.js**, **PostgreSQL**, **Drizzle ORM**, **Better Auth**, and **Upstash Redis**.
+
+```mermaid
+flowchart LR
+  Visitor["Profile Visitor"] --> Page["Next.js Profile Page"]
+  Page --> DB[("PostgreSQL + Drizzle")]
+  Page --> Integrations["GitHub / LeetCode / Dev.to / Hashnode"]
+  Page --> Events["Event Tracker"]
+  Events --> Redis["Upstash Redis (Deduplication)"]
+  Redis --> DB
+```
+
+### Ecosystem Integrations
+
+Profiles can pull in live technical contributions and writing directly from:
+
+- **GitHub** — repositories and activity
+- **LeetCode** — problem-solving stats
+- **Dev.to, Medium & Hashnode** — published articles
+
+### Privacy-Friendly Analytics
+
+To give developers useful feedback without invasive tracking, endpnt uses an event-driven analytics pipeline:
+
+- Tracks profile views, link clicks, and traffic sources.
+- Uses **Upstash Redis** for intelligent deduplication so repeated refreshes don't skew counts.
+- Relies on parallel data fetching and database indexing to keep profile loads fast.
+
+---
+
+## Outcome
+
+> "Designed around reusable profile schemas instead of hardcoded sections."
+
+The result is a fast, centralized digital hub where developers can showcase projects, repository links, live demos, and technical writing in one place—while getting accurate, deduplicated visitor analytics out of the box.
