@@ -8,6 +8,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { useRef } from "react";
 import { Highlighter } from "@/components/highlighter";
+import { DepthOutlineButton } from "@/components/ui/depth-outline-button";
 
 const headline = ["Building scalable software", "& AI-powered products."];
 
@@ -72,7 +73,12 @@ function TiltAvatar() {
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d", perspective: 800 }}
+      style={{
+        rotateX,
+        rotateY,
+        transformStyle: "preserve-3d",
+        perspective: 800,
+      }}
       className="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden ring-1 ring-border/50 shrink-0"
     >
       <Image
@@ -100,7 +106,10 @@ export function Hero() {
         <TiltAvatar />
 
         <div className="flex flex-col gap-1 pt-1">
-          <span className="text-2xl md:text-3xl font-semibold leading-none" style={{ letterSpacing: "-0.025em" }}>
+          <span
+            className="text-2xl md:text-3xl font-semibold leading-none"
+            style={{ letterSpacing: "-0.025em" }}
+          >
             Ayush Patil
           </span>
           <span className="text-sm text-muted-foreground font-mono tracking-tight">
@@ -110,7 +119,12 @@ export function Hero() {
             <motion.div
               initial={{ opacity: 0, x: -6 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ type: "spring", bounce: 0, duration: 0.4, delay: 0.55 }}
+              transition={{
+                type: "spring",
+                bounce: 0,
+                duration: 0.4,
+                delay: 0.55,
+              }}
               className="flex items-center gap-2 mt-2 w-fit px-2.5 py-0.5 rounded-full border border-border/60 bg-muted/30"
             >
               <span className="text-[0.7rem] text-muted-foreground tracking-tight">
@@ -122,7 +136,10 @@ export function Hero() {
       </motion.div>
 
       {/* Headline */}
-      <h1 className="text-[2rem] md:text-[2.6rem] leading-[1.1] font-semibold mb-4" style={{ letterSpacing: "-0.025em" }}>
+      <h1
+        className="text-[2rem] md:text-[2.6rem] leading-[1.1] font-semibold mb-4"
+        style={{ letterSpacing: "-0.025em" }}
+      >
         {headline.map((line, i) => (
           <span key={i} className="block">
             <SplitText text={line} delay={0.12 + i * 0.12} />
@@ -131,12 +148,22 @@ export function Hero() {
         <motion.span
           initial={{ opacity: 0, y: 8, filter: "blur(2px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ type: "spring", bounce: 0, duration: 0.55, delay: 0.38 }}
+          transition={{
+            type: "spring",
+            bounce: 0,
+            duration: 0.55,
+            delay: 0.38,
+          }}
           className="block mt-2 text-muted-foreground font-normal text-[1.6rem] md:text-[2.2rem] leading-snug"
           style={{ letterSpacing: "-0.018em" }}
         >
           Focused on software engineering, system design, and{" "}
-          <Highlighter action="underline" color="var(--accent-color)" strokeWidth={2.5} animationDuration={1000}>
+          <Highlighter
+            action="underline"
+            color="var(--accent-color)"
+            strokeWidth={2.5}
+            animationDuration={1000}
+          >
             Generative AI
           </Highlighter>
           .
@@ -180,33 +207,35 @@ export function Hero() {
           whileTap={{ scale: 0.97 }}
           transition={{ type: "spring", bounce: 0, duration: 0.15 }}
         >
-          <Link
-            href="/resume"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/85 transition-colors duration-200 shadow-sm"
-            style={{ letterSpacing: "-0.01em" }}
-          >
-            <span>View Resume</span>
-            <ArrowUpRightIcon
-              size={13}
-              className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </Link>
+          <DepthOutlineButton asChild size="md" variant="primary" className="group rounded-full px-5 font-medium">
+            <Link
+              href="/resume"
+              style={{ letterSpacing: "-0.01em" }}
+            >
+              <span>View Resume</span>
+              <ArrowUpRightIcon
+                size={13}
+                className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+          </DepthOutlineButton>
         </motion.div>
         <motion.div
           whileTap={{ scale: 0.97 }}
           transition={{ type: "spring", bounce: 0, duration: 0.15 }}
         >
-          <Link
-            href="/projects"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-sm font-medium hover:bg-muted/60 transition-colors duration-200"
-            style={{ letterSpacing: "-0.01em" }}
-          >
-            <span>See Projects</span>
-            <ArrowUpRightIcon
-              size={13}
-              className="opacity-60 group-hover:opacity-100 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </Link>
+          <DepthOutlineButton asChild size="md" className="group rounded-full px-5 font-medium">
+            <Link
+              href="/projects"
+              style={{ letterSpacing: "-0.01em" }}
+            >
+              <span>See Projects</span>
+              <ArrowUpRightIcon
+                size={13}
+                className="opacity-60 group-hover:opacity-100 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+          </DepthOutlineButton>
         </motion.div>
       </motion.div>
     </section>

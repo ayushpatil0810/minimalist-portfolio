@@ -5,6 +5,7 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { cn } from "@/lib/utils";
+import { depthOutlineButtonClasses } from "@/components/ui/depth-outline-button";
 
 type Web3FormsResponse = {
   success?: boolean;
@@ -92,7 +93,7 @@ export function ContactForm() {
       className="mb-20"
     >
       <div className="flex items-end gap-3 mb-10">
-        <h2 className="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground/60 font-mono">
+        <h2 className="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
           Get in Touch
         </h2>
         <div className="flex-1 border-t border-border/40" />
@@ -125,7 +126,7 @@ export function ContactForm() {
             onAnimationComplete={() => { if (errorField === "name") setErrorField(null); }}
             className="flex flex-col gap-1"
           >
-            <label htmlFor="contact-name" className="text-[0.65rem] font-mono uppercase tracking-[0.18em] text-muted-foreground/70">
+            <label htmlFor="contact-name" className="text-[0.65rem] font-mono uppercase tracking-[0.18em] text-muted-foreground">
               Name
             </label>
             <input
@@ -136,7 +137,7 @@ export function ContactForm() {
               placeholder="Your name"
               required
               className={cn(
-                "w-full bg-muted/15 border px-3.5 py-2.5 rounded-xl text-[0.875rem] outline-none placeholder:text-muted-foreground/40 transition-colors duration-200",
+                "w-full bg-muted/15 border px-3.5 py-2.5 rounded-xl text-[0.875rem] outline-none placeholder:text-muted-foreground/75 transition-colors duration-200",
                 errorField === "name" ? "border-red-500/80 text-red-500" : "border-border/60 focus:border-foreground"
               )}
             />
@@ -148,7 +149,7 @@ export function ContactForm() {
             onAnimationComplete={() => { if (errorField === "email") setErrorField(null); }}
             className="flex flex-col gap-1"
           >
-            <label htmlFor="contact-email" className="text-[0.65rem] font-mono uppercase tracking-[0.18em] text-muted-foreground/70">
+            <label htmlFor="contact-email" className="text-[0.65rem] font-mono uppercase tracking-[0.18em] text-muted-foreground">
               Email
             </label>
             <input
@@ -159,7 +160,7 @@ export function ContactForm() {
               placeholder="you@example.com"
               required
               className={cn(
-                "w-full bg-muted/15 border px-3.5 py-2.5 rounded-xl text-[0.875rem] outline-none placeholder:text-muted-foreground/40 transition-colors duration-200",
+                "w-full bg-muted/15 border px-3.5 py-2.5 rounded-xl text-[0.875rem] outline-none placeholder:text-muted-foreground/75 transition-colors duration-200",
                 errorField === "email" ? "border-red-500/80 text-red-500" : "border-border/60 focus:border-foreground"
               )}
             />
@@ -171,7 +172,7 @@ export function ContactForm() {
             onAnimationComplete={() => { if (errorField === "message") setErrorField(null); }}
             className="flex flex-col gap-1"
           >
-            <label htmlFor="contact-message" className="text-[0.65rem] font-mono uppercase tracking-[0.18em] text-muted-foreground/70">
+            <label htmlFor="contact-message" className="text-[0.65rem] font-mono uppercase tracking-[0.18em] text-muted-foreground">
               Message
             </label>
             <textarea
@@ -181,7 +182,7 @@ export function ContactForm() {
               placeholder="What's on your mind?"
               required
               className={cn(
-                "w-full bg-muted/15 border px-3.5 py-2.5 rounded-xl text-[0.875rem] outline-none placeholder:text-muted-foreground/40 transition-colors duration-200 resize-none",
+                "w-full bg-muted/15 border px-3.5 py-2.5 rounded-xl text-[0.875rem] outline-none placeholder:text-muted-foreground/75 transition-colors duration-200 resize-none",
                 errorField === "message" ? "border-red-500/80 text-red-500" : "border-border/60 focus:border-foreground"
               )}
             />
@@ -193,10 +194,9 @@ export function ContactForm() {
             whileTap={{ scale: loading ? 1 : 0.97 }}
             transition={{ type: "spring", bounce: 0, duration: 0.15 }}
             className={cn(
-              "group inline-flex items-center gap-2 text-[0.875rem] tracking-tight px-6 py-2.5 rounded-full transition-all duration-300 disabled:opacity-90 font-medium cursor-pointer shadow-sm",
-              isSuccess
-                ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950"
-                : "bg-foreground text-background hover:bg-foreground/85"
+              depthOutlineButtonClasses("md", "group rounded-full px-6 text-[0.875rem] tracking-tight font-medium disabled:opacity-90", "primary"),
+              isSuccess &&
+                "bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-500 dark:hover:text-zinc-950"
             )}
           >
             {isSuccess ? (

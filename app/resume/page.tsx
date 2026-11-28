@@ -2,8 +2,12 @@ import { Nav } from "@/components/nav";
 import { SiteFooter } from "@/components/site-footer";
 import { GoToTop } from "@/components/go-to-top";
 import { BackButton } from "@/components/back-button";
+import { DepthOutlineButton } from "@/components/ui/depth-outline-button";
 import { resumeURL } from "@/config/resume";
-import { ArrowUpRightIcon, DownloadSimpleIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowUpRightIcon,
+  DownloadSimpleIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -36,27 +40,32 @@ export default function ResumePage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h1 className="text-3xl font-bold tracking-tight">Resume</h1>
           <div className="flex items-center gap-3">
-            <a
-              href="/resume.pdf"
-              download="Ayush_Patil_Resume.pdf"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-foreground text-background text-xs font-medium rounded-full hover:bg-foreground/85 transition-colors shadow-sm"
-            >
-              <DownloadSimpleIcon size={14} />
-              Download PDF
-            </a>
-            <a
-              href={resumeURL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 border border-border text-xs font-medium rounded-full hover:bg-muted/60 transition-colors"
-            >
-              Open in New Tab
-              <ArrowUpRightIcon size={13} />
-            </a>
+            <DepthOutlineButton asChild size="sm" variant="primary" className="rounded-full px-4 font-medium">
+              <a
+                href="/resume.pdf"
+                download="Ayush_Patil_Resume.pdf"
+              >
+                <DownloadSimpleIcon size={14} />
+                Download PDF
+              </a>
+            </DepthOutlineButton>
+            <DepthOutlineButton asChild size="sm" className="rounded-full px-4 font-medium">
+              <a
+                href={resumeURL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in New Tab
+                <ArrowUpRightIcon size={13} />
+              </a>
+            </DepthOutlineButton>
           </div>
         </div>
 
-        <div className="w-full rounded-2xl overflow-hidden border border-border shadow-sm bg-muted/20" style={{ height: "calc(100vh - 220px)", minHeight: "600px" }}>
+        <div
+          className="w-full rounded-2xl overflow-hidden border border-border shadow-sm bg-muted/20"
+          style={{ height: "calc(100vh - 220px)", minHeight: "600px" }}
+        >
           <iframe
             src={resumeURL}
             className="w-full h-full border-0"

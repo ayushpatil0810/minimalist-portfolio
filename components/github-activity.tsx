@@ -153,7 +153,7 @@ export function GithubActivity() {
     >
       {/* Header row with stats */}
       <div className="flex items-end justify-between mb-6 flex-wrap gap-4">
-        <h2 className="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground/60 font-mono">
+        <h2 className="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
           GitHub Activity
         </h2>
         {stats && (
@@ -182,7 +182,7 @@ export function GithubActivity() {
               key="error"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-[0.75rem] text-muted-foreground/50 font-mono"
+              className="text-[0.75rem] text-muted-foreground font-mono"
             >
               Activity unavailable
             </motion.p>

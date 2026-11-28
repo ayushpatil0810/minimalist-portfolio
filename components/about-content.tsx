@@ -24,7 +24,7 @@ const sidebarItems = [
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <span className="text-[0.62rem] font-mono uppercase tracking-[0.18em] text-muted-foreground/50">
+    <span className="text-[0.62rem] font-mono uppercase tracking-[0.18em] text-muted-foreground">
       {children}
     </span>
   );
@@ -72,7 +72,7 @@ export function AboutContent() {
       {/* Skills section */}
       <FadeUp className="mb-4">
         <div className="flex items-end gap-3 mb-10">
-          <h2 className="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground/60 font-mono">
+          <h2 className="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
             Skills
           </h2>
           <div className="flex-1 border-t border-border/40" />

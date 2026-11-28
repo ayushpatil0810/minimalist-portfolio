@@ -4,6 +4,7 @@ import { Nav } from "@/components/nav";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
 import { ProjectCarousel } from "@/components/project-carousel";
+import { DepthOutlineButton } from "@/components/ui/depth-outline-button";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -58,7 +59,12 @@ export default async function ProjectPage({ params }: Props) {
   const project = projectsData.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  const mdxPath = path.join(process.cwd(), "content", "projects", `${slug}.mdx`);
+  const mdxPath = path.join(
+    process.cwd(),
+    "content",
+    "projects",
+    `${slug}.mdx`,
+  );
   if (!fs.existsSync(mdxPath)) notFound();
 
   const mdxModule = await import(`@/content/projects/${slug}.mdx`);
@@ -67,14 +73,14 @@ export default async function ProjectPage({ params }: Props) {
   const projectSchema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "name": project.name,
-    "description": project.description,
-    "url": `https://ayushpatil.in/projects/${project.slug}`,
-    "creator": {
+    name: project.name,
+    description: project.description,
+    url: `https://ayushpatil.in/projects/${project.slug}`,
+    creator: {
       "@type": "Person",
-      "name": "Ayush Patil"
+      name: "Ayush Patil",
     },
-    "image": project.image ? `https://ayushpatil.in${project.image}` : undefined
+    image: project.image ? `https://ayushpatil.in${project.image}` : undefined,
   };
 
   return (
@@ -110,26 +116,28 @@ export default async function ProjectPage({ params }: Props) {
           {(project.liveUrl || project.githubUrl) && (
             <div className="flex items-center gap-3 flex-wrap">
               {project.liveUrl && (
-                <Link
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/85 transition-colors shadow-sm"
-                >
-                  Live Site
-                  <ArrowUpRightIcon size={13} />
-                </Link>
+                <DepthOutlineButton asChild size="md" variant="primary" className="rounded-full px-5 font-medium">
+                  <Link
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live Site
+                    <ArrowUpRightIcon size={13} />
+                  </Link>
+                </DepthOutlineButton>
               )}
               {project.githubUrl && (
-                <Link
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-sm font-medium hover:bg-muted/60 transition-colors"
-                >
-                  <GithubLogoIcon size={15} />
-                  View Source
-                </Link>
+                <DepthOutlineButton asChild size="md" className="rounded-full px-5 font-medium">
+                  <Link
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <GithubLogoIcon size={15} />
+                    View Source
+                  </Link>
+                </DepthOutlineButton>
               )}
             </div>
           )}
@@ -189,7 +197,8 @@ export default async function ProjectPage({ params }: Props) {
           {(() => {
             const allSlugs = projectsData.map((p) => p.slug);
             const currentIdx = allSlugs.indexOf(slug);
-            const nextProject = projectsData[(currentIdx + 1) % projectsData.length];
+            const nextProject =
+              projectsData[(currentIdx + 1) % projectsData.length];
             return nextProject && nextProject.slug !== slug ? (
               <Link
                 href={`/projects/${nextProject.slug}`}

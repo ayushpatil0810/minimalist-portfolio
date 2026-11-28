@@ -147,7 +147,7 @@ export function FeaturedCard({
               </span>
             ))}
             {project.tech.length > 5 && (
-              <span className="px-2.5 py-0.5 rounded-full border border-border/50 bg-muted/20 text-[0.65rem] text-muted-foreground/70 font-mono">
+              <span className="px-2.5 py-0.5 rounded-full border border-border/50 bg-muted/20 text-[0.65rem] text-muted-foreground font-mono">
                 +{project.tech.length - 5} more
               </span>
             )}

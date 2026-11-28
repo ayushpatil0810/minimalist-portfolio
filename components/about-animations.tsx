@@ -24,26 +24,6 @@ export function FadeUp({
   );
 }
 
-export function FadeUpSection({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <motion.section
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ type: "spring", bounce: 0, duration: 0.5 }}
-      className={className}
-    >
-      {children}
-    </motion.section>
-  );
-}
-
 export function SkillAboutFadeIn({
   children,
   gi,

@@ -9,7 +9,7 @@ export function FeaturedProjects() {
   return (
     <section className="mb-24">
       <div className="flex items-end justify-between mb-8">
-        <h2 className="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground/60 font-mono">
+        <h2 className="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
           Projects
         </h2>
         <Link

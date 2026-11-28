@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { Nav } from "@/components/nav";
+import { DepthOutlineButton } from "@/components/ui/depth-outline-button";
 
 export default function Error({
   error,
@@ -35,24 +36,24 @@ export default function Error({
             Something went wrong
           </h1>
           <p className="text-muted-foreground text-[0.9rem] leading-relaxed">
-            An unexpected error occurred. We have logged this issue and will look into it.
+            An unexpected error occurred. We have logged this issue and will
+            look into it.
           </p>
         </div>
 
         {/* Action options */}
         <div className="flex items-center gap-3 flex-wrap">
-          <button
+          <DepthOutlineButton
+            size="md"
+            variant="primary"
+            className="rounded-full px-5 font-medium"
             onClick={() => reset()}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/85 transition-colors shadow-sm cursor-pointer"
           >
             Try again
-          </button>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-sm font-medium hover:bg-muted/60 transition-colors"
-          >
-            Go home
-          </Link>
+          </DepthOutlineButton>
+          <DepthOutlineButton asChild size="md" className="rounded-full px-5 font-medium">
+            <Link href="/">Go home</Link>
+          </DepthOutlineButton>
         </div>
       </main>
     </div>
