@@ -44,7 +44,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
           src={props.src || ""}
         />
         {props.alt && (
-          <span className="block py-2 px-3 text-center text-xs text-muted-foreground/70 font-mono">
+          <span className="block py-2 px-3 text-center text-xs text-muted-foreground font-mono">
             {props.alt}
           </span>
         )}

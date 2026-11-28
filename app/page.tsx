@@ -20,22 +20,22 @@ export const metadata: Metadata = {
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "Ayush Patil",
-  "url": "https://ayushpatil.in",
-  "jobTitle": "Full Stack Engineer",
-  "sameAs": [
+  name: "Ayush Patil",
+  url: "https://ayushpatil.in",
+  jobTitle: "Full Stack Engineer",
+  sameAs: [
     "https://github.com/ayushpatil0810",
     "https://linkedin.com/in/ayushpatil0810",
     "https://twitter.com/ayushpatil0810",
-    "https://instagram.com/ayushpatil0810"
-  ]
+    "https://instagram.com/ayushpatil0810",
+  ],
 };
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Ayush Patil Portfolio",
-  "url": "https://ayushpatil.in"
+  name: "Ayush Patil Portfolio",
+  url: "https://ayushpatil.in",
 };
 
 export default function HomePage() {
@@ -46,8 +46,8 @@ export default function HomePage() {
       <Nav />
       <main className="max-w-4xl mx-auto px-6 pt-10 pb-16 md:pb-24">
         <Hero />
-        <GithubActivity />
         <FeaturedProjects />
+        <GithubActivity />
         <ContactForm />
         <SiteFooter />
       </main>

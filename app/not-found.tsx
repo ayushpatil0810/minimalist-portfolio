@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Nav } from "@/components/nav";
+import { DepthOutlineButton } from "@/components/ui/depth-outline-button";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -35,22 +36,16 @@ export default function NotFound() {
 
         {/* Navigation options */}
         <div className="flex items-center gap-3 flex-wrap">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/85 transition-colors shadow-sm"
-          >
-            Go home
-          </Link>
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-sm font-medium hover:bg-muted/60 transition-colors"
-          >
-            View projects
-          </Link>
+          <DepthOutlineButton asChild size="md" variant="primary" className="rounded-full px-5 font-medium">
+            <Link href="/">Go home</Link>
+          </DepthOutlineButton>
+          <DepthOutlineButton asChild size="md" className="rounded-full px-5 font-medium">
+            <Link href="/projects">View projects</Link>
+          </DepthOutlineButton>
         </div>
 
         {/* Subtle footer note */}
-        <p className="mt-16 text-[0.7rem] font-mono text-muted-foreground/40 tracking-widest uppercase">
+        <p className="mt-16 text-[0.7rem] font-mono text-muted-foreground tracking-widest uppercase">
           Error 404 · ayushpatil.in
         </p>
       </main>

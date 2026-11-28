@@ -14,7 +14,7 @@ export function SiteFooter() {
           <span className="text-sm font-medium tracking-tight lowercase font-mono">
             ayush patil
           </span>
-          <span className="text-[0.7rem] text-muted-foreground/60">
+          <span className="text-[0.7rem] text-muted-foreground">
             © {year}, Built by Ayush Patil
           </span>
         </div>
