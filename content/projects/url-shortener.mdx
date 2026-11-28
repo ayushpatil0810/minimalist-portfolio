@@ -1,0 +1,33 @@
+## Overview
+
+A production-ready URL shortening backend service built with **Node.js**, **Express**, **TypeScript**, **PostgreSQL**, **Drizzle ORM**, and **Zod**. It lets users create, manage, and track shortened URLs through a secure REST API while keeping redirects fast.
+
+---
+
+## Architecture & Layering
+
+The codebase follows a strict separation of concerns so validation, business logic, and HTTP handling stay decoupled and easy to test:
+
+```mermaid
+flowchart LR
+  Req["Client Request"] --> MW["Auth & Rate-Limit Middleware"]
+  MW --> Val["Zod Validation"]
+  Val --> Ctrl["Controllers"]
+  Ctrl --> Svc["Services"]
+  Svc --> DB[("PostgreSQL + Drizzle ORM")]
+```
+
+### Key Capabilities
+
+- **Constant-Time Redirects**: Redirect lookups are optimized to minimize database load and resolve short codes quickly.
+- **Custom Short Codes & Analytics**: Users can define custom slugs, manage existing links, and track click analytics.
+- **Complete Auth Ecosystem**: Includes email verification, JWT-based access and refresh tokens, token rotation, password reset workflows, and secure logout.
+- **Hardened API Surface**: Combines strict Zod input validation, token rotation, and rate limiting to reduce common attack vectors.
+
+---
+
+## Outcome
+
+> "Optimized redirects for constant-time lookup and reduced database load."
+
+A clean, maintainable TypeScript backend that handles authentication, link management, analytics tracking, and high-performance redirection inside a single cohesive service.

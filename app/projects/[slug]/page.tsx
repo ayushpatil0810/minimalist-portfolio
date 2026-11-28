@@ -8,11 +8,12 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import fs from "node:fs";
+import path from "node:path";
 import {
   ArrowLeftIcon,
   ArrowUpRightIcon,
   GithubLogoIcon,
-  CheckCircleIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
 type Props = {
@@ -52,20 +53,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="text-[0.62rem] font-mono uppercase tracking-[0.18em] text-muted-foreground/50">
-      {children}
-    </span>
-  );
-}
-
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = projectsData.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  const { caseStudy } = project;
+  const mdxPath = path.join(process.cwd(), "content", "projects", `${slug}.mdx`);
+  if (!fs.existsSync(mdxPath)) notFound();
+
+  const mdxModule = await import(`@/content/projects/${slug}.mdx`);
+  const MDXContent: React.ComponentType = mdxModule.default;
 
   const projectSchema = {
     "@context": "https://schema.org",
@@ -98,10 +95,7 @@ export default async function ProjectPage({ params }: Props) {
 
         {/* Hero header */}
         <div className="mb-8">
-          <div className="flex flex-col gap-1.5 mb-6">
-            <span className="text-[0.62rem] font-mono uppercase tracking-[0.18em] text-muted-foreground/50">
-              {project.category} · {project.year}
-            </span>
+          <div className="flex flex-col gap-2 mb-6">
             <h1 className="text-[2rem] md:text-[2.6rem] font-semibold tracking-tight leading-tight">
               {project.name}
             </h1>
@@ -113,30 +107,32 @@ export default async function ProjectPage({ params }: Props) {
           </div>
 
           {/* Link buttons */}
-          <div className="flex items-center gap-3 flex-wrap">
-            {project.liveUrl && (
-              <Link
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/85 transition-colors shadow-sm"
-              >
-                Live Site
-                <ArrowUpRightIcon size={13} />
-              </Link>
-            )}
-            {project.githubUrl && (
-              <Link
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-sm font-medium hover:bg-muted/60 transition-colors"
-              >
-                <GithubLogoIcon size={15} />
-                View Source
-              </Link>
-            )}
-          </div>
+          {(project.liveUrl || project.githubUrl) && (
+            <div className="flex items-center gap-3 flex-wrap">
+              {project.liveUrl && (
+                <Link
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/85 transition-colors shadow-sm"
+                >
+                  Live Site
+                  <ArrowUpRightIcon size={13} />
+                </Link>
+              )}
+              {project.githubUrl && (
+                <Link
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-sm font-medium hover:bg-muted/60 transition-colors"
+                >
+                  <GithubLogoIcon size={15} />
+                  View Source
+                </Link>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Screenshot Carousel */}
@@ -147,116 +143,36 @@ export default async function ProjectPage({ params }: Props) {
           slug={project.slug}
         />
 
-        {/* Main content grid */}
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_260px] gap-10 mb-12">
-          {/* Left: Case Study */}
-          <div className="flex flex-col gap-8">
-            {caseStudy?.problem && (
-              <div className="flex flex-col gap-2">
-                <SectionLabel>Problem</SectionLabel>
-                <p className="text-[0.9rem] leading-[1.8] text-foreground/80">
-                  {caseStudy.problem}
-                </p>
-              </div>
-            )}
-            {caseStudy?.solution && (
-              <div className="flex flex-col gap-2">
-                <SectionLabel>Approach</SectionLabel>
-                <p className="text-[0.9rem] leading-[1.8] text-foreground/80">
-                  {caseStudy.solution}
-                </p>
-              </div>
-            )}
-            {caseStudy?.features && caseStudy.features.length > 0 && (
-              <div className="flex flex-col gap-3">
-                <SectionLabel>Key Features</SectionLabel>
-                <div className="grid grid-cols-1 gap-2.5">
-                  {caseStudy.features.map((feature, idx) => {
-                    const parts = feature.split(":");
-                    const titlePart = parts.length > 1 ? parts[0] : null;
-                    const descPart = parts.length > 1 ? parts.slice(1).join(":") : feature;
-
-                    return (
-                      <div
-                        key={idx}
-                        className="flex items-start gap-2.5 text-[0.875rem] text-foreground/85 leading-relaxed bg-muted/15 p-3 rounded-lg border border-border/40"
-                      >
-                        <CheckCircleIcon size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                        <div>
-                          {titlePart && (
-                            <span className="font-semibold text-foreground mr-1.5">
-                              {titlePart}:
-                            </span>
-                          )}
-                          <span>{descPart}</span>
-                        </div>
-                      </div>
-                    );
-                  })}
+        {/* Tech stack pills */}
+        {project.tech && project.tech.length > 0 && (
+          <div className="mb-12">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {project.tech.map((tech) => (
+                <div
+                  key={tech}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border/50 bg-muted/15 text-[0.75rem] font-mono text-foreground/80 hover:bg-muted/30 transition-colors"
+                >
+                  {icons[tech] && (
+                    <Image
+                      src={icons[tech]!}
+                      alt={tech}
+                      width={14}
+                      height={14}
+                      className="w-3.5 h-3.5 shrink-0"
+                    />
+                  )}
+                  <span className="tracking-tight">{tech}</span>
                 </div>
-              </div>
-            )}
-            {caseStudy?.architecture && (
-              <div className="flex flex-col gap-2">
-                <SectionLabel>Architecture & Flow</SectionLabel>
-                <div className="text-[0.875rem] leading-[1.8] text-foreground/80 bg-muted/20 p-4 rounded-lg border border-border/50 font-mono text-[0.82rem]">
-                  {caseStudy.architecture}
-                </div>
-              </div>
-            )}
-            {caseStudy?.outcome && (
-              <div className="flex flex-col gap-2">
-                <SectionLabel>Outcome</SectionLabel>
-                <p className="text-[0.9rem] leading-[1.8] text-foreground/80">
-                  {caseStudy.outcome}
-                </p>
-              </div>
-            )}
-
-            {/* Insight */}
-            {project.insight && (
-              <blockquote className="pl-4 border-l-2 border-[var(--accent-color)]/60 italic text-[0.875rem] text-foreground/70">
-                &ldquo;{project.insight}&rdquo;
-              </blockquote>
-            )}
-          </div>
-
-          {/* Right sidebar: tech stack */}
-          <div className="flex flex-col gap-5">
-            <div>
-              <SectionLabel>Tech Stack</SectionLabel>
-              <div className="flex flex-col gap-2 mt-3">
-                {project.tech.map((tech) => (
-                  <div
-                    key={tech}
-                    className="flex items-center gap-2.5 text-[0.8rem] text-foreground/80"
-                  >
-                    {icons[tech] && (
-                      <Image
-                        src={icons[tech]!}
-                        alt={tech}
-                        width={16}
-                        height={16}
-                        className="w-4 h-4 shrink-0"
-                      />
-                    )}
-                    <span className="font-mono tracking-tight">{tech}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Meta */}
-            <div className="pt-4 border-t border-border/50">
-              <SectionLabel>Year</SectionLabel>
-              <p className="text-sm mt-1 font-mono">{project.year}</p>
-            </div>
-
-            <div className="pt-4 border-t border-border/50">
-              <SectionLabel>Category</SectionLabel>
-              <p className="text-sm mt-1 font-mono">{project.category}</p>
+              ))}
             </div>
           </div>
+        )}
+
+        {/* Main content - Full Width */}
+        <div className="w-full mb-16">
+          <article className="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-[1.45rem] prose-h2:mt-12 prose-h2:mb-4 prose-h2:first:mt-0 prose-h3:text-[1.18rem] prose-h3:mt-8 prose-h3:mb-3 prose-p:text-[0.95rem] prose-p:leading-[1.85] prose-p:text-foreground/85 prose-li:text-[0.92rem] prose-li:text-foreground/85 prose-strong:text-foreground prose-strong:font-semibold prose-hr:border-border/50 prose-hr:my-10">
+            <MDXContent />
+          </article>
         </div>
 
         {/* Navigation between projects */}
