@@ -3,7 +3,6 @@ import { Hero } from "@/components/hero";
 import { ContactForm } from "@/components/contact-form";
 import { SiteFooter } from "@/components/site-footer";
 import { GoToTop } from "@/components/go-to-top";
-import { Nav } from "@/components/nav";
 import { GithubActivity } from "@/components/github-activity";
 import { FeaturedProjects } from "@/components/featured-projects";
 import { JsonLd } from "@/components/json-ld";
@@ -27,6 +26,7 @@ const personSchema = {
     "https://github.com/ayushpatil0810",
     "https://linkedin.com/in/ayushpatil0810",
     "https://twitter.com/ayushpatil0810",
+    "https://x.com/ayushpatil0810",
     "https://instagram.com/ayushpatil0810",
   ],
 };
@@ -40,11 +40,10 @@ const websiteSchema = {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-500">
+    <div className="flex-1 bg-background text-foreground transition-colors duration-500">
       <JsonLd data={personSchema} />
       <JsonLd data={websiteSchema} />
-      <Nav />
-      <main className="max-w-4xl mx-auto px-6 pt-10 pb-16 md:pb-24">
+      <main className="max-w-3xl mx-auto px-6 pt-10 pb-16 md:pb-24">
         <Hero />
         <FeaturedProjects />
         <GithubActivity />

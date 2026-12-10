@@ -23,11 +23,11 @@ export const projectsData: Project[] = [
   {
     slug: "mentis-ai",
     name: "Mentis AI",
-    category: "AI / Full Stack",
+    category: "AI • Full Stack",
     year: "2026",
     featured: true,
     description:
-      "An elegant, fast AI assistant supporting OpenAI, Anthropic, and Gemini models with native web search, tools, and BYOK key privacy.",
+      "AI chat app with multi-model support, native tool calling, and encrypted BYOK privacy.",
     longDescription:
       "Mentis AI is a full stack AI workspace built with Next.js 16, Vercel AI SDK, Better Auth, and PostgreSQL. Users can interact with OpenAI, Anthropic, and Gemini models using encrypted keys, streaming responses, server tools (Web Search, URL Reader, Calculator, Search), conversation branching, and PDF or Markdown exporting.",
     insight:

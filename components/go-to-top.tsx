@@ -1,51 +1,72 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowUp } from "@phosphor-icons/react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useSyncExternalStore } from "react";
+import { ArrowUpIcon } from "@phosphor-icons/react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { depthOutlineButtonClasses } from "@/components/ui/depth-outline-button";
+import { LiquidTooltip } from "@/components/ui/liquid-tooltip";
+import { EASE_OUT } from "@/lib/ease";
+
+const subscribeScroll = (onStoreChange: () => void) => {
+  window.addEventListener("scroll", onStoreChange, { passive: true });
+  return () => window.removeEventListener("scroll", onStoreChange);
+};
+
+const getScrollVisible = () => window.scrollY > 300;
+const getServerSnapshot = () => false;
 
 export function GoToTop() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const toggleVisibility = () => {
-      setIsVisible(window.scrollY > 300);
-    };
-
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
-  }, []);
+  const isVisible = useSyncExternalStore(
+    subscribeScroll,
+    getScrollVisible,
+    getServerSnapshot
+  );
+  const reducedMotion = Boolean(useReducedMotion());
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
   };
 
   return (
-    // Plan 003: AnimatePresence spring replaces CSS class toggle.
-    // The old toggle used opacity-0/translate-y-4 class swaps which de-sync
-    // on rapid scroll and fire on touch (false hover). Spring is interruptible.
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          className="fixed bottom-8 right-8 z-50"
-          initial={{ opacity: 0, y: 12, scale: 0.95 }}
+          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50"
+          initial={
+            reducedMotion
+              ? { opacity: 0 }
+              : { opacity: 0, y: 10, scale: 0.94 }
+          }
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 8, scale: 0.95 }}
-          transition={{ type: "spring", bounce: 0, duration: 0.3 }}
+          exit={
+            reducedMotion
+              ? { opacity: 0 }
+              : { opacity: 0, y: 8, scale: 0.94 }
+          }
+          transition={{
+            duration: reducedMotion ? 0.12 : 0.2,
+            ease: EASE_OUT,
+          }}
         >
-          <motion.button
-            onClick={scrollToTop}
-            // Plan 003: hover scale gated — touch devices fire false hover on tap,
-            // keeping element scaled until next tap. Gate with CSS @media(hover:hover)
-            // via Tailwind's hover: variant which applies hover:hover under the hood.
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.92 }}
-            transition={{ type: "spring", bounce: 0, duration: 0.2 }}
-            className="flex items-center justify-center w-10 h-10 rounded-full border border-border/40 bg-background/80 backdrop-blur-sm text-foreground shadow-sm"
-            aria-label="Go to top"
-          >
-            <ArrowUp size={20} weight="regular" />
-          </motion.button>
+          <LiquidTooltip text="Back to top" placement="left">
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className={depthOutlineButtonClasses(
+                "md",
+                "group w-10 px-0 active:scale-[0.97]"
+              )}
+              aria-label="Back to top"
+            >
+              <ArrowUpIcon
+                size={16}
+                className="transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 motion-reduce:transition-none"
+              />
+            </button>
+          </LiquidTooltip>
         </motion.div>
       )}
     </AnimatePresence>

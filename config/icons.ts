@@ -1,5 +1,6 @@
 export const icons: Record<string, string> = {
   Python: "/tech-stack/python.svg",
+  Go: "/tech-stack/go.svg",
   JavaScript: "/tech-stack/javascript.svg",
   TypeScript: "/tech-stack/typescript.svg",
   "C++": "/tech-stack/cplusplus.svg",

@@ -1,8 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-// Plan 004: spring scroll-reveal (was bare tween duration:0.5 with no type)
 export function FooterAnimation({
   children,
   className,
@@ -10,12 +9,18 @@ export function FooterAnimation({
   children: React.ReactNode;
   className?: string;
 }) {
+  const reducedMotion = Boolean(useReducedMotion());
+
   return (
     <motion.footer
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
-      transition={{ type: "spring", bounce: 0, duration: 0.5 }}
+      transition={
+        reducedMotion
+          ? { duration: 0.15 }
+          : { type: "spring", bounce: 0, duration: 0.45 }
+      }
       className={className}
     >
       {children}
