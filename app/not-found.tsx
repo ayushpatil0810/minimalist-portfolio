@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Nav } from "@/components/nav";
 import { DepthOutlineButton } from "@/components/ui/depth-outline-button";
 import type { Metadata } from "next";
 
@@ -10,9 +9,8 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Nav />
-      <main className="max-w-4xl mx-auto px-6 pt-24 pb-24 flex flex-col items-start">
+    <div className="flex-1 bg-background text-foreground">
+      <main className="max-w-3xl mx-auto px-6 pt-24 pb-24 flex flex-col items-start">
         {/* Large 404 */}
         <div className="mb-8 select-none">
           <span

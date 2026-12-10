@@ -1,4 +1,3 @@
-import { Nav } from "@/components/nav";
 import { SiteFooter } from "@/components/site-footer";
 import { GoToTop } from "@/components/go-to-top";
 import { BackButton } from "@/components/back-button";
@@ -32,9 +31,8 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-500 font-sans flex flex-col">
-      <Nav />
-      <main className="max-w-4xl w-full mx-auto px-6 pt-8 pb-12 md:pb-24 flex flex-col gap-4 flex-1">
+    <div className="flex-1 bg-background text-foreground transition-colors duration-500 font-sans flex flex-col">
+      <main className="max-w-3xl w-full mx-auto px-6 pt-8 pb-12 md:pb-24 flex flex-col gap-4 flex-1">
         <BackButton />
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { type Project } from "@/config/projects";
-import { ProjectCard } from "@/components/project-card";
+import { FeaturedCard } from "@/components/featured-card";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -59,7 +59,7 @@ export function ProjectsView({ projects }: { projects: Project[] }) {
       </div>
 
       {/* Grid of projects with layout animations */}
-      <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <AnimatePresence mode="popLayout">
           {filtered.map((project, index) => (
             <motion.div
@@ -73,11 +73,12 @@ export function ProjectsView({ projects }: { projects: Project[] }) {
                 ease: [0.22, 1, 0.36, 1],
                 delay: index * 0.04,
               }}
+              className="h-full"
             >
-              <ProjectCard
+              <FeaturedCard
                 project={project}
                 index={index}
-                featured={false}
+                disableEnterAnimation
               />
             </motion.div>
           ))}
