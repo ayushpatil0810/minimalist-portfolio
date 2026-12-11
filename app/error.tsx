@@ -44,12 +44,16 @@ export default function Error({
           <DepthOutlineButton
             size="md"
             variant="primary"
-            className="rounded-full px-5 font-medium"
+            className="px-5 font-medium active:scale-[0.97]"
             onClick={() => reset()}
           >
             Try again
           </DepthOutlineButton>
-          <DepthOutlineButton asChild size="md" className="rounded-full px-5 font-medium">
+          <DepthOutlineButton
+            asChild
+            size="md"
+            className="px-5 font-medium active:scale-[0.97]"
+          >
             <Link href="/">Go home</Link>
           </DepthOutlineButton>
         </div>

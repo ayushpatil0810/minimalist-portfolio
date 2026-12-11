@@ -64,7 +64,7 @@ export const projectsData: Project[] = [
     year: "2026",
     featured: true,
     description:
-      "A platform enabling developers to create customizable portfolio pages with a single shareable link",
+      "A platform enabling developers to create customizable portfolio pages with a single shareable link.",
     longDescription:
       "endpnt is a developer-first portfolio and link-in-bio platform that centralizes a developer's digital identity into a single customizable profile. It integrates with GitHub, LeetCode, Dev.to, Medium, and Hashnode to automatically surface technical contributions and content.",
     insight:

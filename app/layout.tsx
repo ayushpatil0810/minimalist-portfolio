@@ -32,27 +32,34 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://ayushpatil.in"),
   title: {
-    default: "Ayush Patil, Full Stack Engineer",
+    default: "Ayush Patil | AI Engineer & Full Stack Developer",
     template: "%s | Ayush Patil",
   },
   description:
-    "Portfolio of Ayush Patil, a Full Stack Engineer exploring AI & Machine Learning. I build fast, scalable applications.",
+    "Portfolio of Ayush Patil, an AI Engineer and Full Stack Developer building agentic AI systems, full-stack apps, and scalable backend systems.",
   alternates: {
     canonical: "/",
   },
   keywords: [
     "Ayush Patil",
     "Portfolio",
+    "AI Engineer",
+    "Agentic AI",
     "Full Stack Developer",
     "Full Stack Engineer",
     "Software Engineer",
-    "Devops",
     "Backend Engineer",
-    "Backend Developer",
-    "AI/ML",
-    "React",
+    "AI Infrastructure",
+    "OpenAI",
+    "LangChain",
+    "LangGraph",
+    "Mem0",
+    "TypeScript",
+    "Go",
+    "Python",
     "Next.js",
-    "Node.js",
+    "Docker",
+    "Kubernetes",
   ],
   authors: [{ name: "Ayush Patil" }],
   creator: "Ayush Patil",
@@ -60,24 +67,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://ayushpatil.in",
-    title: "Ayush Patil, Full Stack Engineer",
+    title: "Ayush Patil | AI Engineer & Full Stack Developer",
     description:
-      "Portfolio of Ayush Patil, a Full Stack Engineer exploring AI & Machine Learning.",
+      "Portfolio of Ayush Patil, an AI Engineer and Full Stack Developer building agentic AI systems, full-stack apps, and scalable backend systems.",
     siteName: "Ayush Patil Portfolio",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Ayush Patil, Full Stack Engineer",
+        alt: "Ayush Patil — AI Engineer & Full Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ayush Patil, Full Stack Engineer",
+    title: "Ayush Patil | AI Engineer & Full Stack Developer",
     description:
-      "Portfolio of Ayush Patil, a Full Stack Engineer exploring AI & Machine Learning.",
+      "Portfolio of Ayush Patil, an AI Engineer and Full Stack Developer building agentic AI systems, full-stack apps, and scalable backend systems.",
     images: ["/opengraph-image"],
     creator: "@ayushpatil0810",
   },
@@ -111,7 +118,8 @@ export default function RootLayout({
           <Toaster
             position="bottom-right"
             toastOptions={{
-              className: "!bg-card !text-card-foreground !border !border-border !shadow-md !rounded-md !text-xs font-mono",
+              className:
+                "!bg-white/95 dark:!bg-zinc-900/95 !text-foreground !border-0 !shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_8px_24px_-4px_rgba(0,0,0,0.12)] dark:!shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_12px_28px_-4px_rgba(0,0,0,0.6)] !rounded-xl !text-xs font-mono",
             }}
           />
         </ThemeProvider>

@@ -1,5 +1,6 @@
 import { projectsData } from "@/config/projects";
 import { SiteFooter } from "@/components/site-footer";
+import { GoToTop } from "@/components/go-to-top";
 import { ProjectsHeader } from "@/components/projects-header";
 import { ProjectsView } from "@/components/projects-view";
 import { JsonLd } from "@/components/json-ld";
@@ -60,6 +61,7 @@ export default function ProjectsPage() {
         <ProjectsView projects={projectsData} />
         <SiteFooter />
       </main>
+      <GoToTop />
     </div>
   );
 }

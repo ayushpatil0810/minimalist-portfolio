@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ayush Patil, Full Stack Engineer";
+export const alt = "Ayush Patil — AI Engineer & Full Stack Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -81,7 +81,7 @@ export default async function Image() {
               letterSpacing: "-0.01em",
             }}
           >
-            Full Stack Engineer
+            AI Engineer • Full Stack Developer
           </div>
 
           {/* Tagline */}
@@ -107,14 +107,14 @@ export default async function Image() {
                 letterSpacing: "0.02em",
               }}
             >
-              Backend · System Design · AI/ML
+              Agentic AI · Cloud Native · AI Infrastructure
             </div>
           </div>
         </div>
 
         {/* Bottom: tech pills */}
         <div style={{ display: "flex", gap: 10 }}>
-          {["Next.js", "Node.js", "TypeScript", "PostgreSQL", "Docker"].map(
+          {["TypeScript", "Go", "Python", "LangGraph", "Next.js"].map(
             (tech) => (
               <div
                 key={tech}

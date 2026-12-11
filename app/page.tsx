@@ -8,9 +8,9 @@ import { FeaturedProjects } from "@/components/featured-projects";
 import { JsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Ayush Patil | Full Stack Engineer",
+  title: "Ayush Patil | AI Engineer & Full Stack Developer",
   description:
-    "Portfolio of Ayush Patil, a Full Stack Engineer exploring AI & Machine Learning. I build fast, scalable applications.",
+    "Portfolio of Ayush Patil, an AI Engineer and Full Stack Developer building agentic AI systems, full-stack apps, and scalable backend systems.",
   alternates: {
     canonical: "/",
   },
@@ -21,7 +21,7 @@ const personSchema = {
   "@type": "Person",
   name: "Ayush Patil",
   url: "https://ayushpatil.in",
-  jobTitle: "Full Stack Engineer",
+  jobTitle: "AI Engineer & Full Stack Developer",
   sameAs: [
     "https://github.com/ayushpatil0810",
     "https://linkedin.com/in/ayushpatil0810",

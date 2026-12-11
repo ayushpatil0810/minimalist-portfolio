@@ -6,8 +6,8 @@ export type AboutData = {
 export const aboutData: AboutData = {
   title: "About",
   paragraphs: [
-    "I'm Ayush Patil. I enjoy backend engineering because I like thinking about systems more than interfaces. My focus is on building products where engineering decisions actually matter.",
-    "Recently, I've been exploring where AI tooling is genuinely useful beyond demos, while continuously refining my approach to scalable architecture and event-driven systems.",
+    "I'm Ayush Patil, an AI Engineer and Full Stack Developer focused on building scalable products, agentic workflows, and backend systems where engineering decisions actually matter.",
+    "Lately, I've been building agentic AI systems, multi-model tooling, and cloud-native infrastructure beyond surface-level demos.",
     "I'm currently pursuing a Bachelor of Engineering in Artificial Intelligence and Data Science at Dr. D. Y. Patil Institute of Technology, Pune.",
   ],
 };

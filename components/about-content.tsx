@@ -1,20 +1,25 @@
+import Link from "next/link";
+import { ArrowRightIcon, FilmSlateIcon } from "@phosphor-icons/react/dist/ssr";
 import { aboutData } from "@/config/about";
 import { skillCategories } from "@/config/skills";
-import Image from "next/image";
-import { FadeUp, SkillAboutFadeIn } from "@/components/about-animations";
+import { FadeUp } from "@/components/about-animations";
+import { SkillsBento, TACTILE_CARD_CLASSES } from "@/components/skills-bento";
+import { depthOutlineButtonClasses } from "@/lib/button-classes";
+import { cn } from "@/lib/utils";
 
 const sidebarItems = [
   {
     label: "Currently",
-    value: "Building full-stack products & exploring AI tooling",
+    value: "Building agentic AI systems & full-stack products",
   },
   {
     label: "Studying",
-    value: "B.E. Artificial Intelligence & Data Science\nDr. D. Y. Patil Institute of Technology, Pune",
+    value:
+      "B.E. Artificial Intelligence & Data Science\nDr. D. Y. Patil Institute of Technology, Pune",
   },
   {
     label: "Interests",
-    value: "Microservices · System Design · Event-driven architecture",
+    value: "Agentic AI · Cloud Native Architecture · AI Infrastructure",
   },
   {
     label: "Location",
@@ -22,101 +27,102 @@ const sidebarItems = [
   },
 ];
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="text-[0.62rem] font-mono uppercase tracking-[0.18em] text-muted-foreground">
-      {children}
-    </span>
-  );
-}
-
 export function AboutContent() {
   return (
     <>
       {/* Page header */}
-      <FadeUp className="mb-12">
-        <h1 className="text-[2rem] md:text-[2.6rem] font-semibold tracking-tight leading-tight mb-2">
+      <FadeUp className="mb-10">
+        <h1 className="text-[2rem] md:text-[2.4rem] font-semibold tracking-[-0.03em] leading-[1.1] text-foreground mb-3">
           About
         </h1>
-        <p className="text-muted-foreground text-[0.9rem]">
+        <p className="text-muted-foreground text-[0.95rem] leading-relaxed max-w-xl">
           The longer version of who I am and what I care about.
         </p>
       </FadeUp>
 
-      {/* Two-column editorial layout */}
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_220px] gap-10 mb-20">
-        {/* Left: paragraphs */}
-        <div className="flex flex-col gap-5">
+      {/* Two-column editorial bio + unified facts card */}
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_240px] gap-8 md:gap-10 mb-20 items-start">
+        {/* Left: editorial paragraphs */}
+        <FadeUp delay={0.05} className="flex flex-col gap-5">
           {aboutData.paragraphs.map((para, i) => (
-            <FadeUp key={i} delay={0.1 + i * 0.08}>
-              <p className="text-[0.95rem] leading-[1.85] text-foreground/85">{para}</p>
-            </FadeUp>
+            <p
+              key={i}
+              className="text-[0.95rem] leading-[1.85] text-foreground/85"
+            >
+              {para}
+            </p>
           ))}
-        </div>
+        </FadeUp>
 
-        {/* Right: structured sidebar */}
-        <div className="flex flex-col gap-6">
-          {sidebarItems.map((item, i) => (
-            <FadeUp key={item.label} delay={0.2 + i * 0.06}>
-              <div className="flex flex-col gap-1.5 p-3.5 rounded-xl border border-border/40 bg-muted/10">
-                <SectionLabel>{item.label}</SectionLabel>
-                <p className="text-[0.82rem] text-foreground/80 leading-relaxed whitespace-pre-line">
+        {/* Right: unified tactile metadata card */}
+        <FadeUp delay={0.1}>
+          <dl
+            className={cn(
+              TACTILE_CARD_CLASSES,
+              "divide-y divide-black/[0.06] dark:divide-white/[0.07]",
+            )}
+          >
+            {sidebarItems.map((item) => (
+              <div key={item.label} className="px-4 py-3.5 flex flex-col gap-1">
+                <dt className="text-[0.65rem] font-mono uppercase tracking-[0.18em] text-muted-foreground">
+                  {item.label}
+                </dt>
+                <dd className="text-[0.82rem] text-foreground/85 leading-relaxed whitespace-pre-line">
                   {item.value}
-                </p>
+                </dd>
               </div>
-            </FadeUp>
-          ))}
-        </div>
+            ))}
+          </dl>
+        </FadeUp>
       </div>
 
       {/* Skills section */}
-      <FadeUp className="mb-4">
-        <div className="flex items-end gap-3 mb-10">
-          <h2 className="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
-            Skills
-          </h2>
-          <div className="flex-1 border-t border-border/40" />
-        </div>
+      <FadeUp className="mb-6">
+        <h2 className="text-[0.72rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
+          Skills
+        </h2>
       </FadeUp>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mb-8">
-        {skillCategories.map((group, gi) => (
-          <FadeUp key={group.category} delay={0.05 * gi}>
-            <div className="flex flex-col gap-3">
-              <span className="text-[0.78rem] font-semibold tracking-tight text-foreground/90">
-                {group.category}
-              </span>
-              <div className="flex flex-col gap-2">
-                {group.skills.map((skill, si) => (
-                  <SkillAboutFadeIn
-                    key={skill.name}
-                    gi={gi}
-                    si={si}
-                    className="flex items-center gap-2.5 group"
-                  >
-                    {skill.icon ? (
-                      <Image
-                        src={skill.icon}
-                        alt={skill.name}
-                        width={16}
-                        height={16}
-                        className="w-4 h-4 shrink-0 opacity-75 group-hover:opacity-100 transition-opacity"
-                      />
-                    ) : (
-                      <span className="w-4 h-4 shrink-0 flex items-center justify-center">
-                        <span className="w-1 h-1 rounded-full bg-muted-foreground/40" />
-                      </span>
-                    )}
-                    <span className="text-[0.82rem] text-foreground/75 group-hover:text-foreground/95 transition-colors duration-200 font-mono tracking-tight">
-                      {skill.name}
-                    </span>
-                  </SkillAboutFadeIn>
-                ))}
-              </div>
+      <SkillsBento categories={skillCategories} />
+
+      {/* Off the clock: link to /movies */}
+      <FadeUp className="mb-20">
+        <div
+          className={cn(
+            TACTILE_CARD_CLASSES,
+            "p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+          )}
+        >
+          <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl shrink-0 bg-neutral-50/95 text-foreground/80 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-800/80 dark:text-zinc-100 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_1px_2px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <FilmSlateIcon size={17} aria-hidden="true" />
+            </span>
+
+            <div className="flex flex-col gap-0.5 min-w-0">
+              <h2 className="text-[0.95rem] font-semibold tracking-tight text-foreground">
+                Movies
+              </h2>
+              <p className="text-[0.82rem] text-muted-foreground leading-relaxed">
+                Films and shows I keep coming back to.
+              </p>
             </div>
-          </FadeUp>
-        ))}
-      </div>
+          </div>
+
+          <Link
+            href="/movies"
+            className={depthOutlineButtonClasses(
+              "sm",
+              "group shrink-0 w-fit gap-1.5 font-mono lowercase font-normal text-muted-foreground dark:text-muted-foreground active:scale-[0.97]",
+            )}
+          >
+            <span>view movies</span>
+            <ArrowRightIcon
+              size={12}
+              className="transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
+            />
+          </Link>
+        </div>
+      </FadeUp>
     </>
   );
 }

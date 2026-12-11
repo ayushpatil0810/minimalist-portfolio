@@ -1,20 +1,18 @@
 import { projectsData } from "@/config/projects";
-import { icons } from "@/config/icons";
+import { icons, getIconContrastClass } from "@/config/icons";
 import { SiteFooter } from "@/components/site-footer";
+import { GoToTop } from "@/components/go-to-top";
 import { JsonLd } from "@/components/json-ld";
 import { ProjectCarousel } from "@/components/project-carousel";
-import { DepthOutlineButton } from "@/components/ui/depth-outline-button";
+import { depthOutlineButtonClasses } from "@/lib/button-classes";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import fs from "node:fs";
 import path from "node:path";
-import {
-  ArrowLeftIcon,
-  ArrowUpRightIcon,
-  GithubLogoIcon,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { GitHubMark } from "@/components/github-mark";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -90,17 +88,20 @@ export default async function ProjectPage({ params }: Props) {
         <div className="mb-8">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/50 bg-muted/15 hover:bg-muted/35 text-[0.78rem] text-muted-foreground hover:text-foreground transition-colors font-mono"
+            className={depthOutlineButtonClasses(
+              "sm",
+              "gap-1.5 font-mono lowercase font-normal text-muted-foreground dark:text-muted-foreground active:scale-[0.97]",
+            )}
           >
             <ArrowLeftIcon size={13} />
-            all projects
+            <span>all projects</span>
           </Link>
         </div>
 
         {/* Hero header */}
         <div className="mb-8">
           <div className="flex flex-col gap-2 mb-6">
-            <h1 className="text-[2rem] md:text-[2.6rem] font-semibold tracking-tight leading-tight">
+            <h1 className="text-[2rem] md:text-[2.4rem] font-semibold tracking-[-0.03em] leading-[1.1] text-foreground">
               {project.name}
             </h1>
             {project.longDescription && (
@@ -114,28 +115,33 @@ export default async function ProjectPage({ params }: Props) {
           {(project.liveUrl || project.githubUrl) && (
             <div className="flex items-center gap-3 flex-wrap">
               {project.liveUrl && (
-                <DepthOutlineButton asChild size="md" variant="primary" className="rounded-full px-5 font-medium">
-                  <Link
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Live Site
-                    <ArrowUpRightIcon size={13} />
-                  </Link>
-                </DepthOutlineButton>
+                <Link
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={depthOutlineButtonClasses(
+                    "md",
+                    "px-5 font-medium active:scale-[0.97]",
+                    "primary",
+                  )}
+                >
+                  <span>Live Site</span>
+                  <ArrowUpRightIcon size={14} />
+                </Link>
               )}
               {project.githubUrl && (
-                <DepthOutlineButton asChild size="md" className="rounded-full px-5 font-medium">
-                  <Link
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <GithubLogoIcon size={15} />
-                    View Source
-                  </Link>
-                </DepthOutlineButton>
+                <Link
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={depthOutlineButtonClasses(
+                    "md",
+                    "px-5 font-medium active:scale-[0.97]",
+                  )}
+                >
+                  <GitHubMark className="w-[15px] h-[15px]" />
+                  <span>View Source</span>
+                </Link>
               )}
             </div>
           )}
@@ -149,14 +155,14 @@ export default async function ProjectPage({ params }: Props) {
           slug={project.slug}
         />
 
-        {/* Tech stack pills */}
+        {/* Tech stack keycaps */}
         {project.tech && project.tech.length > 0 && (
           <div className="mb-12">
-            <div className="flex items-center gap-1.5 flex-wrap">
+            <div className="flex items-center gap-2 flex-wrap">
               {project.tech.map((tech) => (
                 <div
                   key={tech}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border/50 bg-muted/15 text-[0.75rem] font-mono text-foreground/80 hover:bg-muted/30 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[0.75rem] font-mono leading-none text-foreground/85 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900 dark:text-zinc-100 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_1px_2px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.06)]"
                 >
                   {icons[tech] && (
                     <Image
@@ -164,7 +170,8 @@ export default async function ProjectPage({ params }: Props) {
                       alt={tech}
                       width={14}
                       height={14}
-                      className="w-3.5 h-3.5 shrink-0"
+                      className={`w-3.5 h-3.5 shrink-0 object-contain ${getIconContrastClass(tech)}`}
+                      unoptimized
                     />
                   )}
                   <span className="tracking-tight">{tech}</span>
@@ -182,13 +189,16 @@ export default async function ProjectPage({ params }: Props) {
         </div>
 
         {/* Navigation between projects */}
-        <div className="border-t border-border/50 pt-8 flex items-center justify-between gap-4">
+        <div className="border-t border-border/50 pt-8 mb-8 flex items-center justify-between gap-4 flex-wrap">
           <Link
             href="/projects"
-            className="text-[0.78rem] text-muted-foreground hover:text-foreground transition-colors font-mono flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-border/50 bg-muted/15 hover:bg-muted/35"
+            className={depthOutlineButtonClasses(
+              "sm",
+              "gap-1.5 font-mono lowercase font-normal text-muted-foreground dark:text-muted-foreground active:scale-[0.97]",
+            )}
           >
             <ArrowLeftIcon size={12} />
-            Back to all projects
+            <span>all projects</span>
           </Link>
 
           {/* Next project */}
@@ -200,9 +210,12 @@ export default async function ProjectPage({ params }: Props) {
             return nextProject && nextProject.slug !== slug ? (
               <Link
                 href={`/projects/${nextProject.slug}`}
-                className="text-[0.78rem] text-muted-foreground hover:text-foreground transition-colors font-mono flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-border/50 bg-muted/15 hover:bg-muted/35"
+                className={depthOutlineButtonClasses(
+                  "sm",
+                  "gap-1.5 font-mono lowercase font-normal text-muted-foreground dark:text-muted-foreground active:scale-[0.97]",
+                )}
               >
-                Next: {nextProject.name}
+                <span>next: {nextProject.name}</span>
                 <ArrowUpRightIcon size={12} />
               </Link>
             ) : null;
@@ -211,6 +224,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <SiteFooter />
       </main>
+      <GoToTop />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export function FadeUp({
   children,
@@ -11,41 +11,18 @@ export function FadeUp({
   delay?: number;
   className?: string;
 }) {
+  const reducedMotion = Boolean(useReducedMotion());
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ type: "spring", bounce: 0, duration: 0.5, delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export function SkillAboutFadeIn({
-  children,
-  gi,
-  si,
-  className = "",
-}: {
-  children: React.ReactNode;
-  gi: number;
-  si: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: -6 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{
-        type: "spring",
-        bounce: 0,
-        duration: 0.4,
-        delay: 0.04 * gi + si * 0.03,
-      }}
+      transition={
+        reducedMotion
+          ? { duration: 0.2 }
+          : { type: "spring", bounce: 0, duration: 0.45, delay }
+      }
       className={className}
     >
       {children}
