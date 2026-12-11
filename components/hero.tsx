@@ -16,11 +16,7 @@ import { DepthOutlineButton } from "@/components/ui/depth-outline-button";
 import { ChromaticTextReveal } from "@/components/motion/chromatic-text-reveal";
 import { SocialLinks } from "@/components/social-links";
 
-const heroBuilds = [
-  "AI systems.",
-  "full-stack apps.",
-  "backend systems.",
-];
+const heroBuilds = ["AI systems.", "full-stack apps.", "backend systems."];
 
 const heroLanguages = [
   {
@@ -132,6 +128,18 @@ export function Hero() {
             <span>Full Stack Developer</span>
           </div>
 
+          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground/85 tracking-tight">
+            <Image
+              src="/india-flag.png"
+              alt=""
+              width={18}
+              height={12}
+              className="w-[18px] h-[12px] rounded-[2px] shrink-0 object-cover"
+              unoptimized
+            />
+            <span>India</span>
+          </div>
+
           <div className="flex flex-wrap items-center gap-2 pt-1.5">
             {heroLanguages.map(({ name, icon, iconClass }) => (
               <span
@@ -198,7 +206,7 @@ export function Hero() {
             className="px-5 font-medium active:scale-[0.97]"
           >
             <Link href="/resume" style={{ letterSpacing: "-0.01em" }}>
-              <FileTextIcon size={16} weight="duotone" className="shrink-0" />
+              <FileTextIcon size={16} className="shrink-0" />
               <span>View Resume</span>
             </Link>
           </DepthOutlineButton>
@@ -209,7 +217,7 @@ export function Hero() {
             className="px-5 font-medium active:scale-[0.97]"
           >
             <Link href="/projects" style={{ letterSpacing: "-0.01em" }}>
-              <FoldersIcon size={16} weight="duotone" className="shrink-0" />
+              <FoldersIcon size={16} className="shrink-0" />
               <span>See Projects</span>
             </Link>
           </DepthOutlineButton>

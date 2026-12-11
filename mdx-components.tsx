@@ -34,7 +34,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     },
     // Custom images using Next Image where appropriate
     img: (props) => (
-      <span className="block my-6 overflow-hidden rounded-xl border border-border/60">
+      <span className="block my-6 overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)]">
         <Image
           sizes="(max-width: 768px) 100vw, 800px"
           width={1200}
@@ -71,7 +71,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
       return (
         <pre
-          className="my-5 p-4 rounded-xl border border-border/60 bg-muted/20 overflow-x-auto font-mono text-[0.82rem] leading-relaxed text-foreground/90"
+          className="my-5 p-4 rounded-2xl bg-neutral-50/95 dark:bg-zinc-900/90 shadow-[0_0_0_1px_rgba(0,0,0,0.06),inset_0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),inset_0_1px_2px_rgba(0,0,0,0.35)] overflow-x-auto font-mono text-[0.82rem] leading-relaxed text-foreground/90"
           {...props}
         >
           {children}

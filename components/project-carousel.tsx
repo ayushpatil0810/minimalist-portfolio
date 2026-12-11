@@ -36,7 +36,7 @@ function CarouselSlideList({
         return (
           <CarouselItem key={`${src}-${index}`}>
             <div
-              className="w-full overflow-hidden border border-border/60 rounded-xl aspect-[16/9] relative bg-muted/20 shadow-sm"
+              className="w-full overflow-hidden rounded-2xl aspect-[16/9] relative bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)]"
               style={{
                 viewTransitionName: isCurrent
                   ? `project-image-${slug}`
@@ -85,7 +85,7 @@ export function ProjectCarousel({
   if (uniqueImages.length === 1 && firstImage) {
     return (
       <div
-        className="w-full overflow-hidden border border-border/60 mb-12 rounded-xl shadow-sm bg-muted/20"
+        className="w-full overflow-hidden mb-12 rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)]"
         style={{ viewTransitionName: `project-image-${slug}` }}
       >
         <Image

@@ -166,7 +166,6 @@ export function ContactForm() {
             >
               <EnvelopeSimpleIcon
                 size={15}
-                weight="duotone"
                 className="shrink-0 text-muted-foreground"
               />
               <span>{EMAIL_ADDRESS}</span>
@@ -353,7 +352,6 @@ export function ContactForm() {
               <>
                 <PaperPlaneTiltIcon
                   size={15}
-                  weight="duotone"
                   className="shrink-0"
                 />
                 <span>Send message</span>

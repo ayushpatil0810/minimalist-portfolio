@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DepthOutlineButton } from "@/components/ui/depth-outline-button";
+import { depthOutlineButtonClasses } from "@/lib/button-classes";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -34,12 +34,25 @@ export default function NotFound() {
 
         {/* Navigation options */}
         <div className="flex items-center gap-3 flex-wrap">
-          <DepthOutlineButton asChild size="md" variant="primary" className="rounded-full px-5 font-medium">
-            <Link href="/">Go home</Link>
-          </DepthOutlineButton>
-          <DepthOutlineButton asChild size="md" className="rounded-full px-5 font-medium">
-            <Link href="/projects">View projects</Link>
-          </DepthOutlineButton>
+          <Link
+            href="/"
+            className={depthOutlineButtonClasses(
+              "md",
+              "px-5 font-medium active:scale-[0.97]",
+              "primary",
+            )}
+          >
+            Go home
+          </Link>
+          <Link
+            href="/projects"
+            className={depthOutlineButtonClasses(
+              "md",
+              "px-5 font-medium active:scale-[0.97]",
+            )}
+          >
+            View projects
+          </Link>
         </div>
 
         {/* Subtle footer note */}

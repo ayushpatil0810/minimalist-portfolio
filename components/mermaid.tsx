@@ -1,7 +1,15 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useId } from "react";
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  useId,
+  useSyncExternalStore,
+} from "react";
 import { useTheme } from "next-themes";
+
+const emptySubscribe = () => () => {};
 
 interface MermaidProps {
   chart?: string;
@@ -12,7 +20,11 @@ export function Mermaid({ chart, children }: MermaidProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [svgContent, setSvgContent] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const { resolvedTheme } = useTheme();
 
   const rawId = useId();
@@ -20,10 +32,6 @@ export function Mermaid({ chart, children }: MermaidProps) {
 
   // Extract raw chart code from prop or child string
   const rawChart = (chart || (typeof children === "string" ? children : "")).trim();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (!mounted || !rawChart) return;
@@ -89,7 +97,7 @@ export function Mermaid({ chart, children }: MermaidProps) {
 
   if (!mounted) {
     return (
-      <div className="my-6 p-6 rounded-xl border border-border/50 bg-muted/10 animate-pulse h-40 flex items-center justify-center text-xs text-muted-foreground font-mono">
+      <div className="my-6 p-6 rounded-2xl bg-white dark:bg-zinc-900/90 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4)] animate-pulse h-40 flex items-center justify-center text-xs text-muted-foreground font-mono">
         Loading diagram...
       </div>
     );
@@ -97,10 +105,10 @@ export function Mermaid({ chart, children }: MermaidProps) {
 
   if (error) {
     return (
-      <div className="my-6 p-4 rounded-xl border border-destructive/40 bg-destructive/10 text-destructive text-xs font-mono">
+      <div className="my-6 p-4 rounded-2xl border border-destructive/40 bg-destructive/10 text-destructive text-xs font-mono">
         <p className="font-semibold mb-1">Mermaid Syntax Error:</p>
         <p className="opacity-90">{error}</p>
-        <pre className="mt-2 p-2 rounded bg-background/50 overflow-x-auto text-[0.75rem]">
+        <pre className="mt-2 p-2 rounded-lg bg-background/50 overflow-x-auto text-[0.75rem]">
           {rawChart}
         </pre>
       </div>
@@ -108,7 +116,7 @@ export function Mermaid({ chart, children }: MermaidProps) {
   }
 
   return (
-    <div className="my-6 p-4 sm:p-6 rounded-xl border border-border/60 bg-muted/10 overflow-x-auto flex justify-center items-center shadow-xs">
+    <div className="my-6 p-4 sm:p-6 rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)] overflow-x-auto flex justify-center items-center">
       <div
         ref={containerRef}
         className="w-full flex justify-center [&>svg]:max-w-full [&>svg]:h-auto"

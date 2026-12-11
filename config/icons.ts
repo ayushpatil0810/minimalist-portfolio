@@ -25,7 +25,12 @@ export const icons: Record<string, string> = {
   Matplotlib: "/tech-stack/matplotlib.svg",
   Seaborn: "/tech-stack/seaborn.svg",
   "Scikit-learn": "/tech-stack/scikit-learn.svg",
+  "OpenAI": "/tech-stack/openai.svg",
   "OpenAI SDK": "/tech-stack/openai.svg",
+  LangChain: "/tech-stack/langchain.svg",
+  LangGraph: "/tech-stack/langchain.svg",
+  Mem0: "/tech-stack/mem0.png",
+  Ollama: "/tech-stack/ollama.svg",
   "Gemini API": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg",
   MongoDB: "/tech-stack/mongodb.svg",
   SQLite: "/tech-stack/sqlite.svg",
@@ -41,6 +46,7 @@ export const icons: Record<string, string> = {
   CLI: "/tech-stack/cli.svg",
   Git: "/tech-stack/git.svg",
   GitHub: "/tech-stack/github.svg",
+  "GitHub Actions": "/tech-stack/github-actions.svg",
   Postman: "/tech-stack/postman.svg",
   "VS Code": "/tech-stack/code.svg",
   PyCharm: "/tech-stack/pycharm.svg",
@@ -52,3 +58,30 @@ export const icons: Record<string, string> = {
   Shadcn: "/tech-stack/shadcn-icon.svg",
   Vercel: "/tech-stack/vercel.svg",
 };
+
+const DARK_INVERT_ICONS = new Set([
+  "BetterAuth",
+  "Express.js",
+  "Flask",
+  "GitHub",
+  "LangChain",
+  "LangGraph",
+  "Mem0",
+  "Next.js",
+  "Ollama",
+  "Shadcn",
+  "Shadcn UI",
+]);
+
+const LIGHT_INVERT_ICONS = new Set([
+  "OpenAI",
+  "OpenAI SDK",
+  "Vercel",
+  "Vercel AI SDK",
+]);
+
+export function getIconContrastClass(name: string): string {
+  if (DARK_INVERT_ICONS.has(name)) return "dark:invert";
+  if (LIGHT_INVERT_ICONS.has(name)) return "invert dark:invert-0";
+  return "";
+}

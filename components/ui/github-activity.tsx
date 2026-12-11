@@ -31,6 +31,15 @@ const useIsoLayoutEffect =
   typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
 const CELL_FADE = { duration: 0.18, ease: EASE_OUT } as const;
+const CELL_RADIUS = "rounded-[3px]";
+const cellFrameClasses = (level: ContributionLevel) =>
+  level === 0
+    ? "relative shrink-0 bg-neutral-100/80 shadow-[0_0_0_1px_rgba(0,0,0,0.045),0_1px_1px_rgba(0,0,0,0.025)] dark:bg-zinc-800/60 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.05),0_1px_1px_rgba(0,0,0,0.22)]"
+    : "relative shrink-0 bg-neutral-100/80 shadow-[0_0_0_1px_rgba(0,0,0,0.055),0_1px_1.5px_rgba(0,0,0,0.05)] dark:bg-zinc-800/75 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.38)]";
+const cellBevelClasses = (level: ContributionLevel) =>
+  level === 0
+    ? "pointer-events-none absolute inset-0 rounded-[3px] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-1px_0_rgba(0,0,0,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),inset_0_-1px_0_rgba(0,0,0,0.2)]"
+    : "pointer-events-none absolute inset-0 rounded-[3px] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-1px_1px_rgba(0,0,0,0.09)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-1px_1px_rgba(0,0,0,0.28)]";
 const TOOLTIP_FADE = { duration: 0.12, ease: EASE_OUT } as const;
 const TOOLTIP_EDGE = 8;
 const COLUMN_STAGGER = 0.008;
@@ -303,7 +312,7 @@ const ContributionGrid = ({
       )}
 
       <div
-        className="flex justify-center overflow-hidden"
+        className="flex justify-center overflow-hidden py-0.5 px-0.5 -mx-0.5"
         style={{ gap }}
         onPointerLeave={() => setHovered(undefined)}
       >
@@ -313,18 +322,27 @@ const ContributionGrid = ({
               <motion.div
                 key={day.date}
                 onPointerEnter={hover(day)}
-                className="shrink-0 rounded-[3px] bg-black/[0.045] ring-1 ring-inset ring-black/[0.04] dark:bg-white/[0.06] dark:ring-white/[0.04]"
+                className={cn(
+                  CELL_RADIUS,
+                  cellFrameClasses(day.level),
+                  !reduceMotion &&
+                    "transition-transform duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px",
+                )}
                 style={{ width: cellSize, height: cellSize }}
-                initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={reduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
                 transition={{
                   ...CELL_FADE,
                   delay: reduceMotion ? 0 : weekIndex * COLUMN_STAGGER,
                 }}
               >
                 <div
-                  className="h-full w-full rounded-[3px]"
+                  className={cn("h-full w-full", CELL_RADIUS)}
                   style={scale[day.level] ?? scale[0]}
+                />
+                <span
+                  className={cellBevelClasses(day.level)}
+                  aria-hidden="true"
                 />
               </motion.div>
             ))}
@@ -431,12 +449,13 @@ const GitHubActivity = ({
             {LEVELS.map((level) => (
               <span
                 key={level}
-                className="size-2.5 rounded-[2px] bg-black/[0.045] ring-1 ring-inset ring-black/[0.04] dark:bg-white/[0.06] dark:ring-white/[0.04]"
+                className={cn("size-3", CELL_RADIUS, cellFrameClasses(level))}
               >
                 <span
-                  className="block size-full rounded-[2px]"
+                  className={cn("block size-full", CELL_RADIUS)}
                   style={scale[level]}
                 />
+                <span className={cellBevelClasses(level)} />
               </span>
             ))}
           </div>

@@ -99,16 +99,23 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return;
-    onSelect(api);
-    setScrollSnaps(api.scrollSnapList());
-    api.on("reInit", () => {
+    const sync = () => {
       onSelect(api);
       setScrollSnaps(api.scrollSnapList());
-    });
+    };
+    const handleReInit = () => sync();
+
+    queueMicrotask(sync);
+    api.on("reInit", handleReInit);
     api.on("select", onSelect);
     if (setApi) {
       setApi(api);
     }
+
+    return () => {
+      api.off("reInit", handleReInit);
+      api.off("select", onSelect);
+    };
   }, [api, onSelect, setApi]);
 
   return (
