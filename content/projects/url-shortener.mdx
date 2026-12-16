@@ -10,6 +10,8 @@ The codebase follows a strict separation of concerns so validation, business log
 
 ```mermaid
 flowchart LR
+  accTitle: URL shortener request flow
+  accDescr: A client request passes authentication, rate limiting and validation before controllers and services read or write PostgreSQL.
   Req["Client Request"] --> MW["Auth & Rate-Limit Middleware"]
   MW --> Val["Zod Validation"]
   Val --> Ctrl["Controllers"]

@@ -63,7 +63,7 @@ function composeChromaticGradient(colors: string[], foregroundColor: string) {
     return `${color} calc(var(--chromatic-sweep) ${operator} ${distance}%)`;
   });
 
-  return `linear-gradient(90deg, ${foregroundColor} 0%, ${foregroundColor} calc(var(--chromatic-sweep) - ${TRAIL_HALF_WIDTH}%), ${colorStops.join(", ")}, transparent calc(var(--chromatic-sweep) + ${TRAIL_HALF_WIDTH}%), transparent 100%)`;
+  return `linear-gradient(90deg, ${foregroundColor} 0%, ${foregroundColor} calc(var(--chromatic-sweep) - ${TRAIL_HALF_WIDTH}%), ${colorStops.join(", ")}, ${foregroundColor} calc(var(--chromatic-sweep) + ${TRAIL_HALF_WIDTH}%), ${foregroundColor} 100%)`;
 }
 
 export function ChromaticTextReveal({
@@ -140,12 +140,12 @@ export function ChromaticTextReveal({
     >
       <span className="whitespace-nowrap">{prefix}</span>
       {hasWords ? (
-        <span className="relative inline-grid">
+        <span className="relative inline-grid min-w-0 max-w-full">
           {sizingWords.map((word) => (
             <span
               key={word}
               aria-hidden
-              className="invisible select-none col-start-1 row-start-1 whitespace-nowrap"
+              className="invisible select-none col-start-1 row-start-1 wrap-anywhere"
             >
               {word}
             </span>
@@ -158,17 +158,13 @@ export function ChromaticTextReveal({
               reduceMotion
                 ? false
                 : {
-                    opacity: 0.56,
-                    filter: "blur(6px)",
-                    transform: "translateY(5px)",
+                    transform: "translateY(2px)",
                   }
             }
             animate={{
               "--chromatic-sweep": shouldReveal
                 ? REVEAL_FINISH
                 : REVEAL_START,
-              opacity: 1,
-              filter: "blur(0px)",
               transform: "translateY(0px)",
             }}
             transition={{
@@ -179,18 +175,12 @@ export function ChromaticTextReveal({
                     delay: wordIndex === 0 ? delay : 0,
                     ease: EASE_IN_OUT,
                   },
-              opacity: reduceMotion
-                ? { duration: 0 }
-                : { duration: 0.28, ease: EASE_OUT },
-              filter: reduceMotion
-                ? { duration: 0 }
-                : { duration: 0.36, ease: EASE_OUT },
               transform: reduceMotion
                 ? { duration: 0 }
                 : { duration: 0.36, ease: EASE_OUT },
             }}
             onAnimationComplete={scheduleNextWord}
-            className="absolute start-0 top-0 whitespace-nowrap bg-clip-text text-transparent [background-image:var(--chromatic-gradient)] [contain:paint]"
+            className="absolute start-0 top-0 w-full wrap-anywhere bg-clip-text text-transparent [background-image:var(--chromatic-gradient)] [contain:paint]"
             style={
               {
                 "--chromatic-sweep": reduceMotion

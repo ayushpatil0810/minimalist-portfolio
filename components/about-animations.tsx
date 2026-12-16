@@ -15,8 +15,8 @@ export function FadeUp({
 
   return (
     <motion.div
-      initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reducedMotion ? false : { y: 5 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={
         reducedMotion

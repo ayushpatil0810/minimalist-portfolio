@@ -5,11 +5,8 @@ import React, {
   useRef,
   useState,
   useId,
-  useSyncExternalStore,
 } from "react";
 import { useTheme } from "next-themes";
-
-const emptySubscribe = () => () => {};
 
 interface MermaidProps {
   chart?: string;
@@ -20,11 +17,8 @@ export function Mermaid({ chart, children }: MermaidProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [svgContent, setSvgContent] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
-  const mounted = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false,
-  );
+  const [nearViewport, setNearViewport] = useState(false);
+  const renderCount = useRef(0);
   const { resolvedTheme } = useTheme();
 
   const rawId = useId();
@@ -34,20 +28,32 @@ export function Mermaid({ chart, children }: MermaidProps) {
   const rawChart = (chart || (typeof children === "string" ? children : "")).trim();
 
   useEffect(() => {
-    if (!mounted || !rawChart) return;
+    const container = containerRef.current;
+    if (!container) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      setNearViewport(true);
+      observer.disconnect();
+    }, { rootMargin: "200px 0px" });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!nearViewport || !resolvedTheme || !rawChart) return;
 
     let isCancelled = false;
 
     async function renderDiagram() {
       try {
-        setError(null);
         const mermaid = (await import("mermaid")).default;
+        if (isCancelled) return;
 
         const isDark = resolvedTheme === "dark";
 
         mermaid.initialize({
           startOnLoad: false,
-          securityLevel: "loose",
+          securityLevel: "strict",
           theme: isDark ? "dark" : "neutral",
           themeVariables: isDark
             ? {
@@ -74,10 +80,11 @@ export function Mermaid({ chart, children }: MermaidProps) {
         });
 
         // Unique ID per render to avoid Mermaid internal cache collisions
-        const renderId = `${diagramId}-${Date.now()}`;
+        const renderId = `${diagramId}-${++renderCount.current}`;
         const { svg } = await mermaid.render(renderId, rawChart);
 
         if (!isCancelled) {
+          setError(null);
           setSvgContent(svg);
         }
       } catch (err: unknown) {
@@ -93,35 +100,26 @@ export function Mermaid({ chart, children }: MermaidProps) {
     return () => {
       isCancelled = true;
     };
-  }, [mounted, rawChart, resolvedTheme, diagramId]);
-
-  if (!mounted) {
-    return (
-      <div className="my-6 p-6 rounded-2xl bg-white dark:bg-zinc-900/90 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4)] animate-pulse h-40 flex items-center justify-center text-xs text-muted-foreground font-mono">
-        Loading diagram...
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="my-6 p-4 rounded-2xl border border-destructive/40 bg-destructive/10 text-destructive text-xs font-mono">
-        <p className="font-semibold mb-1">Mermaid Syntax Error:</p>
-        <p className="opacity-90">{error}</p>
-        <pre className="mt-2 p-2 rounded-lg bg-background/50 overflow-x-auto text-[0.75rem]">
-          {rawChart}
-        </pre>
-      </div>
-    );
-  }
+  }, [nearViewport, rawChart, resolvedTheme, diagramId]);
 
   return (
-    <div className="my-6 p-4 sm:p-6 rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)] overflow-x-auto flex justify-center items-center">
-      <div
-        ref={containerRef}
-        className="w-full flex justify-center [&>svg]:max-w-full [&>svg]:h-auto"
-        dangerouslySetInnerHTML={{ __html: svgContent }}
-      />
+    <div ref={containerRef} className="my-6 min-h-40 p-4 sm:p-6 rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)] overflow-x-auto flex justify-center items-center">
+      {error ? (
+        <div className="min-w-0 w-full">
+          <p className="text-sm text-destructive">The diagram could not load.</p>
+          <pre className="max-w-full overflow-x-auto text-xs">{rawChart}</pre>
+        </div>
+      ) : svgContent ? (
+        <div
+          className="min-w-0 w-full flex justify-center [&>svg]:max-w-full [&>svg]:h-auto"
+          dangerouslySetInnerHTML={{ __html: svgContent }}
+        />
+      ) : (
+        <div className="w-full text-center text-sm text-muted-foreground">
+          <p className={nearViewport ? undefined : "sr-only"} role="status">Loading diagram…</p>
+          <noscript><pre className="max-w-full overflow-x-auto text-left text-xs">{rawChart}</pre></noscript>
+        </div>
+      )}
     </div>
   );
 }

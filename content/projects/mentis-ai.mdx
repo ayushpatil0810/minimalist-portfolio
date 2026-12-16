@@ -15,6 +15,8 @@ The application is architected around a decoupled provider adapter engine built 
 
 ```mermaid
 flowchart TD
+  accTitle: Mentis AI chat request flow
+  accDescr: The browser sends a chat turn to a Next.js route handler. The adapter engine uses protected provider credentials and streams the selected model’s response.
   Client["Client Turn (Browser)"] --> NextAPI["Next.js 16 Route Handler"]
   NextAPI --> Engine["Provider Adapter Engine"]
 

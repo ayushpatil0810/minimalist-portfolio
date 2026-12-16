@@ -6,6 +6,7 @@ import { ProjectsView } from "@/components/projects-view";
 import { JsonLd } from "@/components/json-ld";
 
 import type { Metadata } from "next";
+import { defaultSocialImage, siteOrigin } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -14,13 +15,15 @@ export const metadata: Metadata = {
     canonical: "/projects",
   },
   openGraph: {
+    images: [defaultSocialImage],
     type: "website",
     locale: "en_US",
-    url: "https://ayushpatil.in/projects",
+    url: `${siteOrigin}/projects`,
     title: "Projects | Ayush Patil",
     description: "Things I've built, side projects, experiments, and work I'm proud of.",
   },
   twitter: {
+    images: [defaultSocialImage],
     card: "summary_large_image",
     title: "Projects | Ayush Patil",
     description: "Things I've built, side projects, experiments, and work I'm proud of.",
@@ -32,7 +35,7 @@ const projectsSchema = {
   "@type": "CollectionPage",
   "name": "Projects | Ayush Patil",
   "description": "Things I've built, side projects, experiments, and work I'm proud of.",
-  "url": "https://ayushpatil.in/projects",
+  "url": `${siteOrigin}/projects`,
   "about": {
     "@type": "Person",
     "name": "Ayush Patil"
@@ -46,7 +49,7 @@ const projectsSchema = {
         "@type": "CreativeWork",
         "name": project.name,
         "description": project.description,
-        "url": `https://ayushpatil.in/projects/${project.slug}`
+        "url": `${siteOrigin}/projects/${project.slug}`
       }
     }))
   }

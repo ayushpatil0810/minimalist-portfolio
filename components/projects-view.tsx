@@ -41,7 +41,7 @@ export function ProjectsView({ projects }: { projects: Project[] }) {
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <LayoutGroup id="project-filters">
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter projects by category"
             className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-neutral-100/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.05)] dark:bg-zinc-900/80 dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,255,255,0.07)] overflow-x-auto max-w-full"
           >
@@ -51,8 +51,7 @@ export function ProjectsView({ projects }: { projects: Project[] }) {
                 <button
                   key={category}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   onClick={() => setActiveCategory(category)}
                   className={cn(
                     "relative px-3.5 py-1.5 text-[0.75rem] font-mono lowercase tracking-tight rounded-lg cursor-pointer select-none whitespace-nowrap",
@@ -86,7 +85,7 @@ export function ProjectsView({ projects }: { projects: Project[] }) {
           </div>
         </LayoutGroup>
 
-        <span className="text-xs font-mono tabular-nums text-muted-foreground/80">
+        <span role="status" className="text-xs font-mono tabular-nums text-muted-foreground">
           {filtered.length} {filtered.length === 1 ? "project" : "projects"}
         </span>
       </div>
@@ -96,7 +95,7 @@ export function ProjectsView({ projects }: { projects: Project[] }) {
         layout={!reducedMotion}
         className="grid grid-cols-1 md:grid-cols-2 gap-5"
       >
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence mode="popLayout" initial={false}>
           {filtered.map((project, index) => (
             <motion.div
               key={project.slug}

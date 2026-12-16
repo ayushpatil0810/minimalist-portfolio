@@ -21,18 +21,18 @@ export function MoviesView({ movies }: { movies: Movie[] }) {
                   src={movie.poster}
                   alt={`${movie.title} poster`}
                   fill
-                  sizes="(max-width: 640px) 50vw, 240px"
+                  sizes="(max-width: 639px) calc(50vw - 38px), (max-width: 768px) calc(33vw - 34px), 218px"
                   className="object-cover"
-                  priority={index < 3}
+                  preload={index === 0}
                 />
               </div>
             </div>
 
-            <div className="px-3 pt-2.5 pb-3 flex items-baseline justify-between gap-2">
-              <h2 className="text-[0.9rem] font-semibold tracking-tight text-foreground truncate">
+            <div className="px-3 pt-2.5 pb-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
+              <h2 className="text-[0.9rem] font-semibold tracking-tight text-foreground">
                 {movie.title}
               </h2>
-              <span className="text-xs font-mono tabular-nums text-muted-foreground/75 shrink-0">
+              <span className="text-xs font-mono tabular-nums text-muted-foreground shrink-0">
                 {movie.year}
               </span>
             </div>

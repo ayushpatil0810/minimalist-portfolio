@@ -1,13 +1,15 @@
 import { SiteFooter } from "@/components/site-footer";
 import { GoToTop } from "@/components/go-to-top";
-import { BackButton } from "@/components/back-button";
+import Link from "next/link";
 import { depthOutlineButtonClasses } from "@/lib/button-classes";
 import { resumeURL } from "@/config/resume";
 import {
   ArrowUpRightIcon,
+  ArrowLeftIcon,
   DownloadSimpleIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
+import { defaultSocialImage, siteOrigin } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -16,13 +18,15 @@ export const metadata: Metadata = {
     canonical: "/resume",
   },
   openGraph: {
+    images: [defaultSocialImage],
     type: "website",
     locale: "en_US",
-    url: "https://ayushpatil.in/resume",
+    url: `${siteOrigin}/resume`,
     title: "Resume | Ayush Patil",
     description: "View my resume and work experience.",
   },
   twitter: {
+    images: [defaultSocialImage],
     card: "summary_large_image",
     title: "Resume | Ayush Patil",
     description: "View my resume and work experience.",
@@ -33,7 +37,10 @@ export default function ResumePage() {
   return (
     <div className="flex-1 bg-background text-foreground transition-colors duration-500 font-sans flex flex-col">
       <main className="max-w-3xl w-full mx-auto px-6 pt-8 pb-12 md:pb-24 flex flex-col gap-4 flex-1">
-        <BackButton />
+        <Link href="/" className={depthOutlineButtonClasses("sm", "w-fit gap-1.5 font-mono lowercase font-normal")}>
+          <ArrowLeftIcon size={13} aria-hidden />
+          <span>home</span>
+        </Link>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2">
           <h1 className="text-[2rem] md:text-[2.4rem] font-semibold tracking-[-0.03em] leading-[1.1] text-foreground">
@@ -75,7 +82,7 @@ export default function ResumePage() {
             src={resumeURL}
             className="w-full h-full border-0"
             title="Resume PDF"
-            allow="autoplay"
+            loading="lazy"
           />
         </div>
 

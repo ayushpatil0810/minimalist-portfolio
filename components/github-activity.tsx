@@ -13,8 +13,8 @@ export function GithubActivity() {
 
   return (
     <motion.section
-      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reducedMotion ? false : { y: 5 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={
         reducedMotion

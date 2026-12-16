@@ -6,6 +6,7 @@ import { GoToTop } from "@/components/go-to-top";
 import { GithubActivity } from "@/components/github-activity";
 import { FeaturedProjects } from "@/components/featured-projects";
 import { JsonLd } from "@/components/json-ld";
+import { siteOrigin } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Ayush Patil | AI Engineer & Full Stack Developer",
@@ -20,12 +21,11 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Ayush Patil",
-  url: "https://ayushpatil.in",
+  url: siteOrigin,
   jobTitle: "AI Engineer & Full Stack Developer",
   sameAs: [
     "https://github.com/ayushpatil0810",
     "https://linkedin.com/in/ayushpatil0810",
-    "https://twitter.com/ayushpatil0810",
     "https://x.com/ayushpatil0810",
     "https://instagram.com/ayushpatil0810",
   ],
@@ -35,7 +35,7 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Ayush Patil Portfolio",
-  url: "https://ayushpatil.in",
+  url: siteOrigin,
 };
 
 export default function HomePage() {

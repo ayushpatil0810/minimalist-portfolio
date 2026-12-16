@@ -16,7 +16,7 @@ import {
   useTransform,
   useReducedMotion,
   type MotionStyle,
-} from "motion/react";
+} from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type Placement = "top" | "bottom" | "left" | "right";

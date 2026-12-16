@@ -34,7 +34,11 @@ function CarouselSlideList({
       {uniqueImages.map((src, index) => {
         const isCurrent = index === selectedIndex;
         return (
-          <CarouselItem key={`${src}-${index}`}>
+          <CarouselItem
+            key={`${src}-${index}`}
+            aria-label={`${index + 1} of ${uniqueImages.length}`}
+            aria-hidden={!isCurrent}
+          >
             <div
               className="w-full overflow-hidden rounded-2xl aspect-[16/9] relative bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)]"
               style={{
@@ -47,9 +51,9 @@ function CarouselSlideList({
                 src={src}
                 alt={`${title} screenshot ${index + 1}`}
                 fill
-                sizes="(max-width: 768px) 100vw, 1200px"
+                sizes="(max-width: 768px) calc(100vw - 48px), 720px"
                 className="object-cover"
-                priority={index === 0}
+                preload={index === 0}
               />
             </div>
           </CarouselItem>
@@ -93,8 +97,9 @@ export function ProjectCarousel({
           alt={`${title} screenshot`}
           width={1200}
           height={675}
+          sizes="(max-width: 768px) calc(100vw - 48px), 720px"
           className="w-full object-cover"
-          priority
+          preload
         />
       </div>
     );
@@ -103,6 +108,7 @@ export function ProjectCarousel({
   return (
     <div className="w-full mb-12">
       <Carousel
+        aria-label={`${title} screenshots`}
         opts={{
           align: "start",
           loop: true,
@@ -115,8 +121,8 @@ export function ProjectCarousel({
           title={title}
           slug={slug}
         />
-        <CarouselPrevious className="opacity-0 group-hover:opacity-100 transition-opacity" />
-        <CarouselNext className="opacity-0 group-hover:opacity-100 transition-opacity" />
+        <CarouselPrevious className="[@media(pointer:fine)]:opacity-0 [@media(pointer:fine)]:group-hover:opacity-100 [@media(pointer:fine)]:group-focus-within:opacity-100 transition-opacity" />
+        <CarouselNext className="[@media(pointer:fine)]:opacity-0 [@media(pointer:fine)]:group-hover:opacity-100 [@media(pointer:fine)]:group-focus-within:opacity-100 transition-opacity" />
         <CarouselDots />
       </Carousel>
     </div>
