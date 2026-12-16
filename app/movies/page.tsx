@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { defaultSocialImage, siteOrigin } from "@/config/site";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
 import { moviesData } from "@/config/movies";
 import { MoviesView } from "@/components/movies-view";
@@ -15,13 +16,15 @@ export const metadata: Metadata = {
     canonical: "/movies",
   },
   openGraph: {
+    images: [defaultSocialImage],
     type: "website",
     locale: "en_US",
-    url: "https://ayushpatil.in/movies",
+    url: `${siteOrigin}/movies`,
     title: "Movies | Ayush Patil",
     description: "Films I love, rewatches, and what is on my watchlist.",
   },
   twitter: {
+    images: [defaultSocialImage],
     card: "summary_large_image",
     title: "Movies | Ayush Patil",
     description: "Films I love, rewatches, and what is on my watchlist.",

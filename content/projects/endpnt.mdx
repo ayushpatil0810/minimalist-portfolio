@@ -12,6 +12,8 @@ Instead of hardcoding fixed page sections, endpnt is designed around **reusable 
 
 ```mermaid
 flowchart LR
+  accTitle: endpnt profile and analytics flow
+  accDescr: The profile page reads data from PostgreSQL and developer integrations. The event tracker deduplicates visits in Redis before writing them to PostgreSQL.
   Visitor["Profile Visitor"] --> Page["Next.js Profile Page"]
   Page --> DB[("PostgreSQL + Drizzle")]
   Page --> Integrations["GitHub / LeetCode / Dev.to / Hashnode"]

@@ -10,6 +10,8 @@ Built with **Python**, **Flask**, and the **GitHub API**, the flow is intentiona
 
 ```mermaid
 flowchart LR
+  accTitle: GitHub Profile Roaster request flow
+  accDescr: Flask uses a submitted GitHub username to fetch public profile and repository metadata. Gemini turns that metadata into a personalized roast.
   Input["GitHub Username"] --> Flask["Flask Backend"]
   Flask --> GH["GitHub REST API"]
   GH --> Meta["Profile & Repo Metadata"]

@@ -5,13 +5,12 @@ import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import {
   motion,
-  AnimatePresence,
   LayoutGroup,
   useReducedMotion,
 } from "framer-motion";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
-import { useState, useEffect } from "react";
+import { useCallback, useState, useEffect, useRef } from "react";
 import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { EASE_OUT } from "@/lib/ease";
 
@@ -34,15 +33,17 @@ export function Nav() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
-  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
-    setPendingHref(null);
     if (isOpen) setIsOpen(false);
   }
 
-  const activePath = pendingHref ?? pathname;
+  const closeMenu = useCallback(() => {
+    setIsOpen(false);
+    menuTriggerRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,11 +58,11 @@ export function Nav() {
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key === "Escape") closeMenu();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+  }, [closeMenu, isOpen]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -99,7 +100,7 @@ export function Nav() {
       {isOpen && (
         <div
           className="fixed inset-0 z-30 pointer-events-auto sm:hidden"
-          onClick={() => setIsOpen(false)}
+          onClick={closeMenu}
           aria-hidden="true"
         />
       )}
@@ -120,10 +121,7 @@ export function Nav() {
           {/* Wordmark */}
           <Link
             href="/"
-            onClick={() => {
-              setPendingHref("/");
-              setIsOpen(false);
-            }}
+            onClick={() => setIsOpen(false)}
             className="text-foreground font-sans text-[0.9375rem] font-semibold tracking-[-0.02em] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-70 active:scale-[0.98] transition-[opacity,transform] duration-150 ease-[var(--ease-out)] lowercase select-none px-1 py-1 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-zinc-100"
           >
             ayush patil
@@ -137,19 +135,14 @@ export function Nav() {
                 {navLinks.map(({ href, label, external }) => {
                   const isActive =
                     !external &&
-                    (href === "/"
-                      ? activePath === "/"
-                      : activePath.startsWith(href));
+                    (pathname === href || pathname.startsWith(href + "/"));
                   return (
                     <Link
                       key={href}
                       href={href}
                       target={external ? "_blank" : undefined}
                       rel={external ? "noopener noreferrer" : undefined}
-                      onClick={() => {
-                        if (!external) setPendingHref(href);
-                      }}
-                      aria-current={isActive ? "page" : undefined}
+                      aria-current={!external && pathname === href ? "page" : undefined}
                       className={cn(
                         "group relative px-3 py-1.5 text-[0.75rem] font-mono lowercase tracking-tight inline-flex items-center gap-1 rounded-lg select-none",
                         "active:scale-[0.97] transition-[color,transform] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none",
@@ -197,6 +190,7 @@ export function Nav() {
 
             {/* Mobile Hamburger Toggle */}
             <button
+              ref={menuTriggerRef}
               type="button"
               onClick={() => setIsOpen((prev) => !prev)}
               className="sm:hidden w-8 h-8 rounded-lg text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/5 dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/10 active:scale-[0.95] transition-[transform,color,background-color] duration-150 ease-[var(--ease-out)] flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-zinc-100"
@@ -229,21 +223,16 @@ export function Nav() {
       </div>
 
       {/* Mobile navigation dropdown (origin-top, no item stagger) */}
-      <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <motion.nav
             id="mobile-nav-menu"
+            aria-label="Mobile primary"
             initial={
               reducedMotion
                 ? { opacity: 0 }
                 : { opacity: 0, scale: 0.97, y: -4 }
             }
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={
-              reducedMotion
-                ? { opacity: 0 }
-                : { opacity: 0, scale: 0.97, y: -4 }
-            }
             transition={{ duration: reducedMotion ? 0.1 : 0.18, ease: EASE_OUT }}
             className="relative z-40 pointer-events-auto sm:hidden max-w-3xl mx-auto px-3 origin-top"
           >
@@ -252,15 +241,15 @@ export function Nav() {
                 {navLinks.map(({ href, label, external }) => {
                   const isActive =
                     !external &&
-                    (href === "/" ? pathname === "/" : pathname.startsWith(href));
+                    (pathname === href || pathname.startsWith(href + "/"));
                   return (
                     <Link
                       key={href}
                       href={href}
                       target={external ? "_blank" : undefined}
                       rel={external ? "noopener noreferrer" : undefined}
-                      onClick={() => setIsOpen(false)}
-                      aria-current={isActive ? "page" : undefined}
+                      onClick={closeMenu}
+                      aria-current={!external && pathname === href ? "page" : undefined}
                       className={cn(
                         "flex items-center justify-between py-2 px-3 text-[0.8125rem] lowercase font-mono tracking-tight rounded-xl select-none active:scale-[0.98] transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)]",
                         isActive
@@ -277,9 +266,8 @@ export function Nav() {
                 })}
               </div>
             </div>
-          </motion.div>
+          </motion.nav>
         )}
-      </AnimatePresence>
     </header>
   );
 }

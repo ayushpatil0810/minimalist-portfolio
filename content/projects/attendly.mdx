@@ -85,6 +85,8 @@ Attendly follows a feature-first Clean Architecture layout (`lib/features/<featu
 
 ```mermaid
 flowchart TD
+    accTitle: Attendly application architecture
+    accDescr: The presentation layer uses Riverpod controllers to access attendance rules, local storage, backup services, widgets and reminders.
     UI["Presentation Layer<br/>(Screens, Sheets, Apple HIG Widgets)"] --> RP["Riverpod Providers & Controllers<br/>(AttendanceController, SimulatorController)"]
     RP --> DOM["Pure Dart Domain Services<br/>(AttendanceCalculator, ScenarioCalculator,<br/>InsightObservationGenerator)"]
     RP --> REPO["Repository Implementations<br/>(Semester, Subject, Attendance, DayNote)"]

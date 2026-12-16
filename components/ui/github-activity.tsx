@@ -104,59 +104,59 @@ function describeDay({ count, date }: Contribution) {
 
 const CALENDAR_API = "https://github-contributions-api.jogruber.de/v4";
 
-type ApiDay = { date: string; count: number; level: number };
+type CalendarResult = { login: string; days: Contribution[] | null };
 
-async function fetchCalendar(login: string) {
-  const res = await fetch(`${CALENDAR_API}/${login}?y=last`);
-  if (!res.ok) return null;
+function isContribution(day: unknown): day is Contribution {
+  return !!day && typeof day === "object"
+    && "date" in day && typeof day.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day.date)
+    && !Number.isNaN(Date.parse(day.date))
+    && "count" in day && typeof day.count === "number" && Number.isSafeInteger(day.count) && day.count >= 0
+    && "level" in day && typeof day.level === "number" && Number.isInteger(day.level) && day.level >= 0 && day.level <= 4;
+}
 
-  const days: ApiDay[] = (await res.json())?.contributions ?? [];
-  if (!days.length) return null;
+async function fetchCalendar(login: string, signal: AbortSignal) {
+  const response = await fetch(CALENDAR_API + "/" + encodeURIComponent(login) + "?y=last", { signal });
+  if (!response.ok) throw new Error("GitHub activity request failed");
 
-  // columns are weeks, so the first day has to be a sunday or every column shears
-  const start = days.findIndex(
-    (day) => new Date(`${day.date}T00:00:00Z`).getUTCDay() === 0,
-  );
+  const data: unknown = await response.json();
+  if (!data || typeof data !== "object" || !("contributions" in data)) {
+    throw new Error("GitHub activity response is missing contributions");
+  }
+  const days: unknown = data.contributions;
+  if (!Array.isArray(days) || days.length > 366 || !days.every(isContribution)) {
+    throw new Error("GitHub activity response has invalid contributions");
+  }
 
-  return days.slice(start < 0 ? 0 : start).map<Contribution>((day) => ({
-    date: day.date,
-    count: day.count,
-    level: Math.min(4, Math.max(0, day.level)) as ContributionLevel,
-  }));
+  const start = days.findIndex((day) => new Date(day.date + "T00:00:00Z").getUTCDay() === 0);
+  return days.slice(Math.max(start, 0));
 }
 
 function useGitHubCalendar(login?: string) {
-  const [contributions, setContributions] = React.useState<Contribution[]>();
+  const [result, setResult] = React.useState<CalendarResult>();
 
   React.useEffect(() => {
     if (!login) return;
-    let active = true;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    let current = true;
 
-    fetchCalendar(login)
+    fetchCalendar(login, controller.signal)
       .then((days) => {
-        if (active && days) setContributions(days);
+        if (current) setResult({ login, days });
       })
-      .catch(() => {});
+      .catch(() => {
+        if (current) setResult({ login, days: null });
+      })
+      .finally(() => window.clearTimeout(timeout));
 
     return () => {
-      active = false;
+      current = false;
+      window.clearTimeout(timeout);
+      controller.abort();
     };
   }, [login]);
 
-  return contributions;
-}
-
-function emptyDays(weeks: number): Contribution[] {
-  const today = new Date();
-  return Array.from({ length: weeks * 7 }, (_, i) => {
-    const date = new Date(today);
-    date.setDate(date.getDate() - (weeks * 7 - 1 - i));
-    return {
-      date: date.toISOString().slice(0, 10),
-      count: 0,
-      level: 0 as ContributionLevel,
-    };
-  });
+  return result && result.login === login ? result.days : undefined;
 }
 
 function toScale(accent: string | string[]): LevelStyle[] {
@@ -390,14 +390,14 @@ const GitHubActivity = ({
   const fetched = useGitHubCalendar(
     contributionsProp.length ? undefined : username,
   );
-  const placeholder = React.useMemo(
-    () => (username ? emptyDays(weeksFor(months)) : []),
-    [username, months],
-  );
-
-  const contributions = contributionsProp.length
-    ? contributionsProp
-    : (fetched ?? placeholder);
+  const contributions = contributionsProp.length ? contributionsProp : (fetched ?? contributionsProp);
+  const status = contributions.length > 0
+    ? null
+    : username && fetched === undefined
+      ? "Loading GitHub activity…"
+      : fetched === null
+        ? "GitHub activity is temporarily unavailable."
+        : "No contributions in this period.";
 
   const scale = React.useMemo(() => toScale(accent), [accent]);
 
@@ -412,7 +412,7 @@ const GitHubActivity = ({
 
   const gap = gapFor(cellSize);
   const columns = Math.min(
-    Math.ceil(contributions.length / 7),
+    status ? weeksFor(months) : Math.ceil(contributions.length / 7),
     weeksFor(months),
   );
   const width = Math.max(
@@ -431,13 +431,15 @@ const GitHubActivity = ({
       {...props}
     >
       <div className="mb-4 flex items-center justify-between gap-4 px-0.5">
-        <p className="text-sm font-medium text-foreground">
-          <span className="font-mono tabular-nums font-semibold">
-            {total.toLocaleString()}
-          </span>{" "}
-          <span className="text-muted-foreground font-normal">
-            contributions{displayYear ? ` in ${displayYear}` : ""}
-          </span>
+        <p role="status" className="text-sm text-muted-foreground">
+          {status ?? (
+            <>
+              <span className="font-mono tabular-nums font-semibold text-foreground">
+                {total.toLocaleString("en-US")}
+              </span>{" "}
+              contributions{displayYear ? " in " + displayYear : ""}
+            </>
+          )}
         </p>
 
         <div
@@ -463,15 +465,19 @@ const GitHubActivity = ({
         </div>
       </div>
 
-      <ContributionGrid
-        contributions={contributions}
-        scale={scale}
-        cellSize={cellSize}
-        months={months}
-        showMonths={showMonths}
-        label={heading}
-        reduceMotion={reduceMotion}
-      />
+      <div style={{ minHeight: cellSize * 7 + gap * 6 + (showMonths ? 22 : 0) }}>
+        {!status && (
+          <ContributionGrid
+            contributions={contributions}
+            scale={scale}
+            cellSize={cellSize}
+            months={months}
+            showMonths={showMonths}
+            label={heading}
+            reduceMotion={reduceMotion}
+          />
+        )}
+      </div>
     </div>
   );
 };

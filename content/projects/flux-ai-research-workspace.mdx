@@ -71,6 +71,8 @@ Flux follows a modular, layered full-stack architecture inside a single Next.js 
 
 ```mermaid
 flowchart LR
+    accTitle: Flux application architecture
+    accDescr: The client reaches protected API routes and workspace services. The backend uses PostgreSQL and R2 for storage, Inngest for background work, and AI services for retrieval and generation.
     Client["Next.js Client (React 19 + TanStack Query)"]
     Proxy["proxy.ts (Route Protection)"]
     API["API Routes & Controllers (Zod + Rate Limiter)"]

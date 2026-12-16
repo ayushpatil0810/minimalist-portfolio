@@ -64,8 +64,8 @@ export function FeaturedCard({
       {...(disableEnterAnimation
         ? {}
         : {
-            initial: { opacity: 0, y: reducedMotion ? 0 : 20 },
-            whileInView: { opacity: 1, y: 0 },
+            initial: { y: reducedMotion ? 0 : 5 },
+            whileInView: { y: 0 },
             viewport: { once: true, margin: "-60px" },
             transition: reducedMotion
               ? { duration: 0.2 }
@@ -94,7 +94,7 @@ export function FeaturedCard({
                 width={800}
                 height={450}
                 className="w-full h-full object-cover"
-                priority={index === 0}
+                sizes="(max-width: 767px) calc(100vw - 72px), 340px"
               />
             </Link>
           ) : (
@@ -118,7 +118,7 @@ export function FeaturedCard({
         <div className="px-4 pt-3 pb-4 flex flex-col gap-2 flex-1 relative">
           {/* Title + Action icons row */}
           <div className="flex items-center justify-between gap-3">
-            <h3 className="text-[1.0625rem] font-semibold tracking-tight text-foreground truncate">
+            <h3 className="text-[1.0625rem] font-semibold tracking-tight text-foreground">
               <Link
                 href={`/projects/${project.slug}`}
                 className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-zinc-100 rounded-md"

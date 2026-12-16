@@ -83,7 +83,7 @@ function TiltAvatar({ reducedMotion }: { reducedMotion: boolean }) {
         height={144}
         sizes="(min-width: 768px) 144px, (min-width: 640px) 128px, 112px"
         className="w-full h-full object-cover"
-        priority
+        preload
       />
       <div
         className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/25 dark:ring-white/10"
@@ -105,8 +105,8 @@ export function Hero() {
     <section className="min-h-[calc(100svh-7rem)] flex flex-col justify-center gap-7 md:gap-8 pt-4 pb-12 md:pb-16 mb-10 md:mb-16 relative">
       {/* Support group: portrait + identity + 3D stack keycaps (one entrance per container) */}
       <motion.div
-        initial={{ opacity: 0, y: reducedMotion ? 0 : 8 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={reducedMotion ? false : { y: 4 }}
+        animate={{ y: 0 }}
         transition={enterTransition(0, 0.45)}
         className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8"
       >
@@ -166,8 +166,8 @@ export function Hero() {
       {/* Lead + bio group */}
       <div className="flex flex-col gap-3">
         <motion.h1
-          initial={{ opacity: 0, y: reducedMotion ? 0 : 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={reducedMotion ? false : { y: 4 }}
+          animate={{ y: 0 }}
           transition={enterTransition(0.07, 0.5)}
           className="text-[2rem] sm:text-[2.6rem] md:text-[3rem] font-semibold text-foreground"
         >
@@ -182,8 +182,8 @@ export function Hero() {
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: reducedMotion ? 0 : 8 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={reducedMotion ? false : { y: 4 }}
+          animate={{ y: 0 }}
           transition={enterTransition(0.125, 0.45)}
           className="text-[0.95rem] sm:text-base text-muted-foreground leading-relaxed max-w-lg"
         >
@@ -193,8 +193,8 @@ export function Hero() {
 
       {/* Support: CTA row + social links stacked along left axis */}
       <motion.div
-        initial={{ opacity: 0, y: reducedMotion ? 0 : 6 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={reducedMotion ? false : { y: 4 }}
+        animate={{ y: 0 }}
         transition={enterTransition(0.165, 0.45)}
         className="flex flex-col items-start gap-7 md:gap-8"
       >

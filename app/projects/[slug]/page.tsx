@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { GitHubMark } from "@/components/github-mark";
+import { defaultSocialImage, siteOrigin } from "@/config/site";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -27,7 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projectsData.find((p) => p.slug === slug);
   if (!project) return {};
   const canonicalUrl = `/projects/${slug}`;
-  const fullUrl = `https://ayushpatil.in/projects/${slug}`;
+  const fullUrl = `${siteOrigin}${canonicalUrl}`;
+  const images = project.image
+    ? [{ url: project.image, alt: `${project.name} screenshot` }]
+    : [defaultSocialImage];
   return {
     title: project.name,
     description: project.description,
@@ -40,13 +44,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: fullUrl,
       title: `${project.name} | Ayush Patil`,
       description: project.description,
-      images: project.image ? [{ url: project.image }] : undefined,
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.name} | Ayush Patil`,
       description: project.description,
-      images: project.image ? [project.image] : undefined,
+      images,
     },
   };
 }
@@ -72,12 +76,12 @@ export default async function ProjectPage({ params }: Props) {
     "@type": "CreativeWork",
     name: project.name,
     description: project.description,
-    url: `https://ayushpatil.in/projects/${project.slug}`,
+    url: `${siteOrigin}/projects/${project.slug}`,
     creator: {
       "@type": "Person",
       name: "Ayush Patil",
     },
-    image: project.image ? `https://ayushpatil.in${project.image}` : undefined,
+    image: project.image ? `${siteOrigin}${project.image}` : undefined,
   };
 
   return (

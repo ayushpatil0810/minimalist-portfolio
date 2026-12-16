@@ -6,9 +6,19 @@ import { Mermaid } from "@/components/mermaid";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
+    table: (props) => (
+      <div
+        className="my-6 max-w-full overflow-x-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-2"
+        tabIndex={0}
+        role="region"
+        aria-label="Project comparison table"
+      >
+        <table {...props} className="my-0" />
+      </div>
+    ),
     // Custom links: use Next Link for relative, external with noopener
     a: ({ href, children, ...props }) => {
-      const isInternal = href && (href.startsWith("/") || href.startsWith("#"));
+      const isInternal = href && !href.startsWith("//") && (href.startsWith("/") || href.startsWith("#"));
       if (isInternal) {
         return (
           <Link
@@ -81,7 +91,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     code: ({ children, ...props }) => {
       return (
         <code
-          className="px-1.5 py-0.5 rounded-md bg-muted/40 border border-border/50 font-mono text-[0.82rem] text-foreground"
+          className="px-1.5 py-0.5 rounded-md bg-muted/40 border border-border/50 font-mono text-[0.82rem] text-foreground wrap-anywhere"
           {...props}
         >
           {children}

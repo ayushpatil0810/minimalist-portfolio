@@ -6,6 +6,7 @@ import useEmblaCarousel, {
 } from "embla-carousel-react";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "framer-motion";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
@@ -60,6 +61,7 @@ function Carousel({
   const [canScrollPrev, setCanScrollPrev] = React.useState(false);
   const [canScrollNext, setCanScrollNext] = React.useState(false);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
+  const jump = Boolean(useReducedMotion());
   const [scrollSnaps, setScrollSnaps] = React.useState<number[]>([]);
 
   const onSelect = React.useCallback((api: CarouselApi) => {
@@ -70,18 +72,18 @@ function Carousel({
   }, []);
 
   const scrollPrev = React.useCallback(() => {
-    api?.scrollPrev();
-  }, [api]);
+    api?.scrollPrev(jump);
+  }, [api, jump]);
 
   const scrollNext = React.useCallback(() => {
-    api?.scrollNext();
-  }, [api]);
+    api?.scrollNext(jump);
+  }, [api, jump]);
 
   const scrollTo = React.useCallback(
     (index: number) => {
-      api?.scrollTo(index);
+      api?.scrollTo(index, jump);
     },
-    [api]
+    [api, jump]
   );
 
   const handleKeyDown = React.useCallback(
@@ -243,20 +245,24 @@ function CarouselDots({ className }: { className?: string }) {
   if (scrollSnaps.length <= 1) return null;
 
   return (
-    <div className={cn("flex justify-center items-center gap-1.5 mt-4", className)}>
+    <div className={cn("mt-2 flex flex-wrap items-center justify-center", className)}>
+      <span className="sr-only" role="status">
+        Slide {selectedIndex + 1} of {scrollSnaps.length}
+      </span>
       {scrollSnaps.map((_, index) => (
         <button
           key={index}
           type="button"
           onClick={() => scrollTo(index)}
-          className={cn(
-            "h-2 rounded-full transition-all duration-300 cursor-pointer",
-            index === selectedIndex
-              ? "w-6 bg-foreground"
-              : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60"
-          )}
+          className="group/dot grid size-7 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
           aria-label={`Go to slide ${index + 1}`}
-        />
+          aria-current={index === selectedIndex ? "true" : undefined}
+        >
+          <span aria-hidden className={cn(
+            "h-2 rounded-full transition-[width,background-color] duration-200 motion-reduce:transition-none",
+            index === selectedIndex ? "w-5 bg-foreground" : "w-2 bg-muted-foreground/60 group-hover/dot:bg-foreground",
+          )} />
+        </button>
       ))}
     </div>
   );

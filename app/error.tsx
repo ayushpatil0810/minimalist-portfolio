@@ -34,8 +34,7 @@ export default function Error({
             Something went wrong
           </h1>
           <p className="text-muted-foreground text-[0.9rem] leading-relaxed">
-            An unexpected error occurred. We have logged this issue and will
-            look into it.
+            This page couldn&apos;t load. Try again or return to the homepage.
           </p>
         </div>
 

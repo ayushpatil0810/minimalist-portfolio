@@ -7,8 +7,8 @@ export function ProjectsHeader() {
 
   return (
     <motion.div
-      initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={reducedMotion ? false : { y: 5 }}
+      animate={{ y: 0 }}
       transition={
         reducedMotion
           ? { duration: 0.2 }
