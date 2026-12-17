@@ -25,7 +25,7 @@ type Submission = { state: "idle" | "sending" | "sent" | "error"; message: strin
 
 const subscribe = () => () => {};
 const FIELD_CLASSES =
-  "w-full rounded-xl border border-border bg-muted/40 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground dark:bg-zinc-950/60";
+  "w-full rounded-xl border border-border bg-muted/40 px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground dark:bg-zinc-950/60";
 
 export function ContactForm() {
   const reducedMotion = Boolean(useReducedMotion());
@@ -123,6 +123,9 @@ export function ContactForm() {
 
   return (
     <motion.section
+      id="contact"
+      tabIndex={-1}
+      aria-labelledby="contact-heading"
       initial={reducedMotion ? false : { y: 5 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
@@ -131,15 +134,15 @@ export function ContactForm() {
           ? { duration: 0.2 }
           : { type: "spring", bounce: 0, duration: 0.5 }
       }
-      className="mb-20"
+      className="mb-20 scroll-mt-24 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
     >
       <div className="flex items-center justify-between gap-4 mb-6">
-        <h2 className="text-[0.72rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
+        <h2 id="contact-heading" className="text-[0.72rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
           Get in Touch
         </h2>
       </div>
 
-      <div className={cn("grid grid-cols-1 items-start gap-8 md:gap-10", CONTACT_KEY && "md:grid-cols-[0.9fr_1.1fr]")}>
+      <div className={cn("grid grid-cols-1 items-start gap-8 md:gap-10", CONTACT_KEY && "md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]")}>
         {/* Left: editorial copy + tactile email actions */}
         <div className="flex flex-col gap-4">
           <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
@@ -156,14 +159,14 @@ export function ContactForm() {
               href={`mailto:${EMAIL_ADDRESS}`}
               className={depthOutlineButtonClasses(
                 "sm",
-                "px-3.5 font-mono text-[0.74rem] font-normal text-foreground/85 dark:text-zinc-200 active:scale-[0.97]"
+                "h-auto min-h-10 min-w-0 max-w-full px-3.5 py-2 text-left font-mono text-[0.74rem] font-normal text-foreground/85 dark:text-zinc-200 active:scale-[0.97]"
               )}
             >
               <EnvelopeSimpleIcon
                 size={15}
                 className="shrink-0 text-muted-foreground"
               />
-              <span>{EMAIL_ADDRESS}</span>
+              <span className="min-w-0 wrap-anywhere">{EMAIL_ADDRESS}</span>
             </a>
 
             <LiquidTooltip
@@ -176,7 +179,7 @@ export function ContactForm() {
                 aria-label="Copy email address"
                 className={depthOutlineButtonClasses(
                   "sm",
-                  "w-9 px-0 text-muted-foreground dark:text-muted-foreground active:scale-[0.95]"
+                  "size-10 px-0 text-muted-foreground dark:text-muted-foreground active:scale-[0.95]"
                 )}
               >
                 {copyStatus === "Email address copied." ? (
@@ -225,7 +228,7 @@ export function ContactForm() {
 
                 return (
                   <div key={field.name} className="flex flex-col gap-1.5">
-                    <label htmlFor={id} className="text-[0.65rem] font-mono uppercase tracking-[0.18em] text-muted-foreground">
+                    <label htmlFor={id} className="field-label">
                       {field.label}
                       <span className="ml-1 text-destructive" aria-hidden="true">*</span>
                     </label>

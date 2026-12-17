@@ -17,11 +17,11 @@ export default function Error({
 
   return (
     <div className="flex-1 bg-background text-foreground">
-      <main className="max-w-3xl mx-auto px-6 pt-24 pb-24 flex flex-col items-start">
+      <main id="main-content" tabIndex={-1} className="recovery-layout">
         {/* Large Error Text */}
-        <div className="mb-8 select-none">
+        <div aria-hidden="true" className="pointer-events-none mb-4 select-none">
           <span
-            className="text-[6rem] md:text-[8rem] font-bold leading-none tracking-tighter text-border"
+            className="text-[clamp(3.5rem,min(18vw,15svh),10rem)] font-bold leading-none tracking-tighter text-muted-foreground/70"
             style={{ fontFamily: "var(--font-syne)" }}
           >
             Error
@@ -29,7 +29,7 @@ export default function Error({
         </div>
 
         {/* Message */}
-        <div className="flex flex-col gap-3 mb-10 max-w-md">
+        <div className="mb-6 flex max-w-md flex-col gap-3">
           <h1 className="text-2xl font-semibold tracking-tight">
             Something went wrong
           </h1>

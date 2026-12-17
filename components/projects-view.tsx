@@ -4,7 +4,6 @@ import { useState } from "react";
 import { type Project } from "@/config/projects";
 import { FeaturedCard } from "@/components/featured-card";
 import {
-  AnimatePresence,
   LayoutGroup,
   motion,
   useReducedMotion,
@@ -38,12 +37,12 @@ export function ProjectsView({ projects }: { projects: Project[] }) {
   return (
     <div className="w-full mb-20">
       {/* Tactile segmented filter bar matching navbar pill tokens */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div className="@container mb-8 flex flex-wrap items-center justify-between gap-4">
         <LayoutGroup id="project-filters">
           <div
             role="group"
             aria-label="Filter projects by category"
-            className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-neutral-100/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.05)] dark:bg-zinc-900/80 dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,255,255,0.07)] overflow-x-auto max-w-full"
+            className="inline-flex max-w-full flex-wrap items-stretch gap-0.5 p-1 rounded-xl bg-neutral-100/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.05)] @max-[20rem]:grid @max-[20rem]:w-full @max-[20rem]:grid-cols-2 dark:bg-zinc-900/80 dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,255,255,0.07)]"
           >
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -52,9 +51,10 @@ export function ProjectsView({ projects }: { projects: Project[] }) {
                   key={category}
                   type="button"
                   aria-pressed={isActive}
+                  aria-controls="project-results project-count"
                   onClick={() => setActiveCategory(category)}
                   className={cn(
-                    "relative px-3.5 py-1.5 text-[0.75rem] font-mono lowercase tracking-tight rounded-lg cursor-pointer select-none whitespace-nowrap",
+                    "relative min-h-10 max-w-full wrap-anywhere px-3.5 py-1.5 text-[0.75rem] font-mono lowercase tracking-tight rounded-lg cursor-pointer select-none",
                     "active:scale-[0.97] transition-[color,transform] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none",
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-zinc-100",
                     isActive
@@ -85,46 +85,30 @@ export function ProjectsView({ projects }: { projects: Project[] }) {
           </div>
         </LayoutGroup>
 
-        <span role="status" className="text-xs font-mono tabular-nums text-muted-foreground">
+        <span id="project-count" role="status" className="text-xs font-mono tabular-nums text-muted-foreground">
           {filtered.length} {filtered.length === 1 ? "project" : "projects"}
         </span>
       </div>
 
       {/* Grid of projects */}
       <motion.div
+        id="project-results"
+        initial={false}
         layout={!reducedMotion}
         className="grid grid-cols-1 md:grid-cols-2 gap-5"
       >
-        <AnimatePresence mode="popLayout" initial={false}>
-          {filtered.map((project, index) => (
-            <motion.div
-              key={project.slug}
-              layout={!reducedMotion}
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={
-                reducedMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.98 }
-              }
-              transition={
-                reducedMotion
-                  ? { duration: 0.12 }
-                  : {
-                      duration: 0.22,
-                      ease: EASE_OUT,
-                    }
-              }
-              className="h-full"
-            >
-              <FeaturedCard
-                project={project}
-                index={index}
-                disableEnterAnimation
-              />
-            </motion.div>
-          ))}
-        </AnimatePresence>
+        {filtered.map((project, index) => (
+          <motion.div
+            key={project.slug}
+            layout={!reducedMotion}
+            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reducedMotion ? { duration: 0 } : { duration: 0.22, ease: EASE_OUT }}
+            className="h-full"
+          >
+            <FeaturedCard project={project} index={index} heading="h2" disableEnterAnimation />
+          </motion.div>
+        ))}
       </motion.div>
     </div>
   );

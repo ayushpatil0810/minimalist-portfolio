@@ -27,7 +27,7 @@ export const projectsData: Project[] = [
     year: "2026",
     featured: true,
     description:
-      "AI chat app with multi-model support, native tool calling, and encrypted BYOK privacy.",
+      "Chat across AI models with your own encrypted keys and built-in web search.",
     longDescription:
       "Mentis AI is a full stack AI workspace built with Next.js 16, Vercel AI SDK, Better Auth, and PostgreSQL. Users can interact with OpenAI, Anthropic, and Gemini models using encrypted keys, streaming responses, server tools (Web Search, URL Reader, Calculator, Search), conversation branching, and PDF or Markdown exporting.",
     insight:
@@ -64,7 +64,7 @@ export const projectsData: Project[] = [
     year: "2026",
     featured: true,
     description:
-      "A platform enabling developers to create customizable portfolio pages with a single shareable link.",
+      "Share one developer profile that pulls in your code, writing, and coding activity.",
     longDescription:
       "endpnt is a developer-first portfolio and link-in-bio platform that centralizes a developer's digital identity into a single customizable profile. It integrates with GitHub, LeetCode, Dev.to, Medium, and Hashnode to automatically surface technical contributions and content.",
     insight:
@@ -90,9 +90,9 @@ export const projectsData: Project[] = [
     year: "2026",
     featured: false,
     description:
-      "An AI-powered research workspace that turns PDFs, office documents, web pages, and YouTube transcripts into cited conversations and interactive study artifacts.",
+      "Turn your research sources into cited answers, flashcards, and mind maps.",
     longDescription:
-      "Full-stack AI knowledge workspace built with Next.js 16, React 19, Drizzle ORM, PostgreSQL, Pinecone, Inngest, and the Vercel AI SDK, featuring a HyDE + Reciprocal Rank Fusion RAG pipeline, durable background ingestion, and cross-session memory.",
+      "How I built background ingestion, retrieval, and cross-session memory into a research workspace.",
     githubUrl: "https://github.com/ayushpatil0810/flux_lm",
     tech: [
       "Next.js",
@@ -118,9 +118,9 @@ export const projectsData: Project[] = [
     year: "2026",
     featured: false,
     description:
-      "Offline-first attendance companion for college students with dual-policy math, what-if simulation, and native Android widgets.",
+      "Track classes offline and see how many sessions you can safely miss.",
     longDescription:
-      "A cross-platform Flutter mobile application that helps university students track actual conducted classes across Lecture and Lab components, calculate exact safe-absence and recovery targets, simulate hypothetical attendance scenarios, and back up records locally.",
+      "How I turned attendance rules into a Flutter app that tracks lectures and labs separately.",
     githubUrl: "https://github.com/ayushpatil0810/attendly",
     tech: [
       "Flutter",
@@ -140,7 +140,7 @@ export const projectsData: Project[] = [
     year: "2026",
     featured: false,
     description:
-      "A secure, scalable URL shortener with custom links, analytics, and JWT authentication using Node.js and PostgreSQL.",
+      "Create custom short URLs and track clicks through a Node.js REST API.",
     longDescription:
       "A production-ready URL shortening backend service that enables users to create, manage, and track shortened URLs through a secure REST API. The system supports custom short codes, click analytics, URL management, and high-performance redirection.",
     insight:
@@ -155,7 +155,7 @@ export const projectsData: Project[] = [
     year: "2025",
     featured: false,
     description:
-      "A fun web application that analyzes your GitHub profile and repositories to generate roasts using Gemini AI.",
+      "Get a Gemini-generated roast based on your public GitHub profile and repos.",
     longDescription:
       "A lightweight web app that takes any GitHub username, pulls repository and profile metadata via the GitHub API, and feeds it into a Gemini LLM chain to produce a witty, personalized roast of the developer.",
     insight:
@@ -171,7 +171,7 @@ export const projectsData: Project[] = [
     year: "2026",
     featured: false,
     description:
-      "A minimalist portfolio built with Next.js and TypeScript, showcasing projects and skills with a clean, editorial design.",
+      "A Next.js portfolio for my projects and case studies.",
     longDescription:
       "This very site, built with intentional restraint. The design philosophy centers on typography, whitespace, and meaningful motion over decoration.",
     insight:

@@ -45,6 +45,9 @@ export const LiquidTooltip = ({
   placement = "top",
 }: LiquidTooltipProps) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const isVisible = (isHovered || isFocused) && !dismissed;
   const mounted = useIsMounted();
   const reduceMotion = Boolean(useReducedMotion());
   const [effectivePlacement, setEffectivePlacement] =
@@ -57,6 +60,7 @@ export const LiquidTooltip = ({
   }>({ left: 0, top: 0, width: 0, height: 0 });
 
   const triggerRef = useRef<HTMLSpanElement>(null);
+  const leaveTimer = useRef<number | undefined>(undefined);
 
   // Spring physics for the "liquid" feel
   const springConfig = { stiffness: 100, damping: 15, mass: 0.1 };
@@ -116,44 +120,68 @@ export const LiquidTooltip = ({
     setEffectivePlacement(nextPlacement);
   }, [placement]);
 
-  // Track scroll and resize across the document so fixed portal tooltip stays perfectly pinned
+  const cancelLeave = useCallback(() => {
+    window.clearTimeout(leaveTimer.current);
+    leaveTimer.current = undefined;
+  }, []);
+
+  useEffect(() => cancelLeave, [cancelLeave]);
+
+  // Keep the visible tooltip anchored and dismissible from keyboard or pointer use.
   useEffect(() => {
-    if (!isHovered) return;
+    if (!isVisible) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      cancelLeave();
+      setDismissed(true);
+      setIsHovered(false);
+      value.set(0);
+    };
 
     window.addEventListener("scroll", updatePosition, true);
     window.addEventListener("resize", updatePosition);
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("scroll", updatePosition, true);
       window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isHovered, updatePosition]);
+  }, [cancelLeave, isVisible, updatePosition, value]);
 
-  const handlePointerEnter = (event: React.PointerEvent<HTMLSpanElement>) => {
+  const handlePointerEnter = (event: React.PointerEvent) => {
     if (event.pointerType !== "mouse") return;
+    cancelLeave();
     updatePosition();
+    setDismissed(false);
     setIsHovered(true);
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLSpanElement>) => {
-    if (reduceMotion || event.pointerType !== "mouse") return;
-    const activePlacement = isHovered ? effectivePlacement : placement;
-    const isVertical =
-      activePlacement === "top" || activePlacement === "bottom";
-    if (isVertical) {
-      const halfWidth = event.currentTarget.offsetWidth / 2;
-      value.set(event.nativeEvent.offsetX - halfWidth);
-    } else {
-      const halfHeight = event.currentTarget.offsetHeight / 2;
-      value.set(event.nativeEvent.offsetY - halfHeight);
-    }
+    if (reduceMotion || !isVisible || event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const vertical = effectivePlacement === "top" || effectivePlacement === "bottom";
+    value.set(vertical
+      ? event.clientX - (rect.left + rect.width / 2)
+      : event.clientY - (rect.top + rect.height / 2));
   };
 
-  const handlePointerLeave = () => {
-    setIsHovered(false);
+  const handlePointerLeave = (event: React.PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    cancelLeave();
+    // Keep the tooltip open while the pointer crosses the gap from its trigger.
+    leaveTimer.current = window.setTimeout(() => setIsHovered(false), 200);
     value.set(0);
   };
 
-  const activePlacement = isHovered ? effectivePlacement : placement;
+  const handleFocus = (event: React.FocusEvent<HTMLSpanElement>) => {
+    if (!event.target.matches(":focus-visible")) return;
+    updatePosition();
+    setDismissed(false);
+    setIsFocused(true);
+  };
+
+  const activePlacement = isVisible ? effectivePlacement : placement;
 
   const getAnchorStyle = (): React.CSSProperties => {
     let top = 0;
@@ -274,6 +302,10 @@ export const LiquidTooltip = ({
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
         onPointerMove={handlePointerMove}
+        onFocus={handleFocus}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false);
+        }}
       >
         {children}
       </span>
@@ -282,9 +314,12 @@ export const LiquidTooltip = ({
         typeof document !== "undefined" &&
         createPortal(
           <AnimatePresence>
-            {isHovered && (
-              <div style={getAnchorStyle()}>
+            {isVisible && (
+              <div style={getAnchorStyle()} aria-hidden="true">
                 <motion.div
+                  onPointerEnter={handlePointerEnter}
+                  onPointerLeave={handlePointerLeave}
+                  onClick={(event) => event.stopPropagation()}
                   initial={animationProps.initial}
                   animate={{
                     ...animationProps.animate,
@@ -299,7 +334,7 @@ export const LiquidTooltip = ({
                   exit={animationProps.exit}
                   style={motionStyle}
                   className={cn(
-                    "relative flex flex-col items-center justify-center rounded-xl bg-neutral-900 dark:bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-100 dark:text-neutral-900 shadow-xl select-none whitespace-nowrap",
+                    "pointer-events-auto relative flex flex-col items-center justify-center rounded-xl bg-neutral-900 dark:bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-100 dark:text-neutral-900 shadow-xl select-none whitespace-nowrap",
                     popupClassName
                   )}
                 >

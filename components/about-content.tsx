@@ -9,13 +9,9 @@ import { cn } from "@/lib/utils";
 
 const sidebarItems = [
   {
-    label: "Currently",
-    value: "Building agentic AI systems & full-stack products",
-  },
-  {
     label: "Studying",
     value:
-      "B.E. Artificial Intelligence & Data Science\nDr. D. Y. Patil Institute of Technology, Pune",
+      "B.E. in Artificial Intelligence & Data Science\nDr. D. Y. Patil Institute of Technology, Pune",
   },
   {
     label: "Interests",
@@ -31,7 +27,7 @@ export function AboutContent() {
   return (
     <>
       {/* Page header */}
-      <FadeUp className="mb-10">
+      <FadeUp className="mb-7 md:mb-10">
         <h1 className="text-[2rem] md:text-[2.4rem] font-semibold tracking-[-0.03em] leading-[1.1] text-foreground mb-3">
           About
         </h1>
@@ -41,13 +37,13 @@ export function AboutContent() {
       </FadeUp>
 
       {/* Two-column editorial bio + unified facts card */}
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_240px] gap-8 md:gap-10 mb-20 items-start">
+      <div className="mb-10 grid grid-cols-1 items-start gap-5 md:mb-14 md:grid-cols-[minmax(0,1fr)_240px] md:gap-10">
         {/* Left: editorial paragraphs */}
-        <FadeUp delay={0.05} className="flex flex-col gap-5">
+        <FadeUp delay={0.05} className="flex min-w-0 flex-col gap-3.5 md:gap-5">
           {aboutData.paragraphs.map((para, i) => (
             <p
               key={i}
-              className="text-[0.95rem] leading-[1.85] text-foreground/85"
+              className="text-[0.95rem] leading-relaxed text-foreground/85 md:leading-[1.85]"
             >
               {para}
             </p>
@@ -63,8 +59,8 @@ export function AboutContent() {
             )}
           >
             {sidebarItems.map((item) => (
-              <div key={item.label} className="px-4 py-3.5 flex flex-col gap-1">
-                <dt className="text-[0.65rem] font-mono uppercase tracking-[0.18em] text-muted-foreground">
+              <div key={item.label} className="flex flex-col gap-1 px-4 py-2.5 md:py-3.5">
+                <dt className="secondary-meta">
                   {item.label}
                 </dt>
                 <dd className="text-[0.82rem] text-foreground/85 leading-relaxed whitespace-pre-line">
@@ -77,8 +73,8 @@ export function AboutContent() {
       </div>
 
       {/* Skills section */}
-      <FadeUp className="mb-6">
-        <h2 className="text-[0.72rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
+      <FadeUp className="mb-4">
+        <h2 className="editorial-label">
           Skills
         </h2>
       </FadeUp>

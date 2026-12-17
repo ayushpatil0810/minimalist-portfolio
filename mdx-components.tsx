@@ -3,18 +3,21 @@ import Link from "next/link";
 import Image from "next/image";
 import React from "react";
 import { Mermaid } from "@/components/mermaid";
+import { ScrollRegion } from "@/components/scroll-region";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
-    table: (props) => (
-      <div
-        className="my-6 max-w-full overflow-x-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-2"
-        tabIndex={0}
-        role="region"
-        aria-label="Project comparison table"
-      >
-        <table {...props} className="my-0" />
-      </div>
+    h2: (props) => (
+      <h2
+        tabIndex={-1}
+        className="scroll-mt-24 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+        {...props}
+      />
+    ),
+    TableScroll: ({ children, label }: { children: React.ReactNode; label: string }) => (
+      <ScrollRegion label={label} className="my-6 [&_table]:my-0 [&_table]:min-w-[32rem]">
+        {children}
+      </ScrollRegion>
     ),
     // Custom links: use Next Link for relative, external with noopener
     a: ({ href, children, ...props }) => {
@@ -71,21 +74,29 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     // Code block container - intercept mermaid code blocks
     pre: ({ children, ...props }) => {
+      let language: string | undefined;
       if (React.isValidElement(children)) {
         const childProps = children.props as { className?: string; children?: React.ReactNode };
-        if (childProps?.className?.includes("language-mermaid")) {
+        language = childProps.className?.match(/\blanguage-([\w+-]+)/)?.[1];
+        if (language === "mermaid") {
           const chartCode = typeof childProps.children === "string" ? childProps.children : "";
           return <Mermaid chart={chartCode} />;
         }
       }
 
       return (
-        <pre
-          className="my-5 p-4 rounded-2xl bg-neutral-50/95 dark:bg-zinc-900/90 shadow-[0_0_0_1px_rgba(0,0,0,0.06),inset_0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),inset_0_1px_2px_rgba(0,0,0,0.35)] overflow-x-auto font-mono text-[0.82rem] leading-relaxed text-foreground/90"
-          {...props}
+        <ScrollRegion
+          label={language ? `${language} code example` : "Code example"}
+          className="my-5"
+          viewportClassName="rounded-2xl bg-neutral-50/95 dark:bg-zinc-900/90 shadow-[0_0_0_1px_rgba(0,0,0,0.06),inset_0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),inset_0_1px_2px_rgba(0,0,0,0.35)]"
         >
-          {children}
-        </pre>
+          <pre
+            className="m-0 min-w-full w-max overflow-visible rounded-none bg-transparent p-4 font-mono text-[0.82rem] leading-relaxed text-foreground/90"
+            {...props}
+          >
+            {children}
+          </pre>
+        </ScrollRegion>
       );
     },
     code: ({ children, ...props }) => {

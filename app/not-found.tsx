@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="flex-1 bg-background text-foreground">
-      <main className="max-w-3xl mx-auto px-6 pt-24 pb-24 flex flex-col items-start">
+      <main id="main-content" tabIndex={-1} className="recovery-layout">
         {/* Large 404 */}
-        <div className="mb-8 select-none">
+        <div aria-hidden="true" className="pointer-events-none mb-4 select-none">
           <span
-            className="text-[8rem] md:text-[12rem] font-bold leading-none tracking-tighter text-border"
+            className="text-[clamp(3.5rem,min(18vw,15svh),10rem)] font-bold leading-none tracking-tighter text-muted-foreground/70"
             style={{ fontFamily: "var(--font-syne)" }}
           >
             404
@@ -22,7 +22,7 @@ export default function NotFound() {
         </div>
 
         {/* Message */}
-        <div className="flex flex-col gap-3 mb-10 max-w-md">
+        <div className="mb-6 flex max-w-md flex-col gap-3">
           <h1 className="text-2xl font-semibold tracking-tight">
             Page not found
           </h1>
@@ -55,10 +55,6 @@ export default function NotFound() {
           </Link>
         </div>
 
-        {/* Subtle footer note */}
-        <p className="mt-16 text-[0.7rem] font-mono text-muted-foreground tracking-widest uppercase">
-          Error 404 · ayushpatil.in
-        </p>
       </main>
     </div>
   );

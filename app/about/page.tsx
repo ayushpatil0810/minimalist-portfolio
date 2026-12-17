@@ -32,10 +32,10 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="flex-1 bg-background text-foreground">
-      <main className="max-w-3xl mx-auto px-6 pt-10 pb-16 md:pb-24">
+      <main id="main-content" tabIndex={-1} className="max-w-3xl mx-auto px-6 pt-10">
         <AboutContent />
-        <SiteFooter />
       </main>
+      <SiteFooter />
       <GoToTop />
     </div>
   );

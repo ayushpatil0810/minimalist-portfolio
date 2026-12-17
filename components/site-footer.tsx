@@ -6,8 +6,8 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <FooterAnimation className="pt-8 mt-14 border-t border-border/50">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+    <FooterAnimation className="mx-auto w-full max-w-3xl px-6 pb-16 md:pb-24">
+      <div className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-border/50 pt-8 sm:flex-row sm:items-center">
         {/* Left: brand + copyright */}
         <div className="flex flex-col gap-1">
           <Link

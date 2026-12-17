@@ -23,7 +23,7 @@ export function GithubActivity() {
       }
       className="mb-24"
     >
-      <div className="flex items-center justify-between gap-4 mb-6">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <h2 className="text-[0.72rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
           GitHub Activity
         </h2>
@@ -31,15 +31,15 @@ export function GithubActivity() {
         <DepthOutlineButton
           asChild
           size="sm"
-          className="group font-mono lowercase font-normal text-muted-foreground dark:text-muted-foreground"
+          className="group h-auto min-h-9 min-w-0 max-w-full py-1.5 font-mono lowercase font-normal text-muted-foreground dark:text-muted-foreground"
         >
           <a
             href={`https://github.com/${USERNAME}`}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <GitHubMark className="w-[13px] h-[13px] mr-1.5" />
-            <span>@{USERNAME}</span>
+            <GitHubMark className="mr-1.5 size-[13px] shrink-0" />
+            <span className="min-w-0 wrap-anywhere">@{USERNAME}</span>
             <span className="w-0 group-hover:w-3 opacity-0 group-hover:opacity-100 overflow-hidden transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] inline-flex items-center group-hover:ml-1">
               <ArrowUpRightIcon
                 size={11}

@@ -157,7 +157,13 @@ function CarouselContent({
   const { carouselRef, orientation } = useCarousel();
 
   return (
-    <div ref={carouselRef} className="overflow-hidden">
+    <div
+      ref={carouselRef}
+      className={cn(
+        "overflow-hidden touch-pinch-zoom",
+        orientation === "horizontal" ? "touch-pan-y" : "touch-pan-x",
+      )}
+    >
       <div
         className={cn(
           "flex",
@@ -197,7 +203,7 @@ function CarouselPrevious({
     <button
       type="button"
       className={cn(
-        "absolute h-9 w-9 rounded-full border border-border bg-background/80 backdrop-blur-sm shadow-sm hover:bg-muted text-foreground flex items-center justify-center transition-all disabled:opacity-30 disabled:pointer-events-none z-10 cursor-pointer",
+        "absolute h-9 w-9 rounded-full border border-border bg-background/80 backdrop-blur-sm shadow-sm hover:bg-muted text-foreground flex items-center justify-center transition-colors motion-reduce:transition-none disabled:opacity-30 disabled:pointer-events-none z-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
         orientation === "horizontal"
           ? "left-3 top-1/2 -translate-y-1/2"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -207,7 +213,7 @@ function CarouselPrevious({
       onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeftIcon className="h-4 w-4" />
+      <ArrowLeftIcon className="h-4 w-4" aria-hidden />
       <span className="sr-only">Previous slide</span>
     </button>
   );
@@ -223,7 +229,7 @@ function CarouselNext({
     <button
       type="button"
       className={cn(
-        "absolute h-9 w-9 rounded-full border border-border bg-background/80 backdrop-blur-sm shadow-sm hover:bg-muted text-foreground flex items-center justify-center transition-all disabled:opacity-30 disabled:pointer-events-none z-10 cursor-pointer",
+        "absolute h-9 w-9 rounded-full border border-border bg-background/80 backdrop-blur-sm shadow-sm hover:bg-muted text-foreground flex items-center justify-center transition-colors motion-reduce:transition-none disabled:opacity-30 disabled:pointer-events-none z-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
         orientation === "horizontal"
           ? "right-3 top-1/2 -translate-y-1/2"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -233,7 +239,7 @@ function CarouselNext({
       onClick={scrollNext}
       {...props}
     >
-      <ArrowRightIcon className="h-4 w-4" />
+      <ArrowRightIcon className="h-4 w-4" aria-hidden />
       <span className="sr-only">Next slide</span>
     </button>
   );
@@ -245,25 +251,25 @@ function CarouselDots({ className }: { className?: string }) {
   if (scrollSnaps.length <= 1) return null;
 
   return (
-    <div className={cn("mt-2 flex flex-wrap items-center justify-center", className)}>
-      <span className="sr-only" role="status">
-        Slide {selectedIndex + 1} of {scrollSnaps.length}
-      </span>
+    <div className={cn("flex flex-wrap items-center justify-center", className)}>
       {scrollSnaps.map((_, index) => (
         <button
           key={index}
           type="button"
           onClick={() => scrollTo(index)}
-          className="group/dot grid size-7 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="group/dot grid size-6 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:size-7"
           aria-label={`Go to slide ${index + 1}`}
           aria-current={index === selectedIndex ? "true" : undefined}
         >
           <span aria-hidden className={cn(
             "h-2 rounded-full transition-[width,background-color] duration-200 motion-reduce:transition-none",
-            index === selectedIndex ? "w-5 bg-foreground" : "w-2 bg-muted-foreground/60 group-hover/dot:bg-foreground",
+            index === selectedIndex ? "w-5 bg-foreground" : "w-2 bg-muted-foreground group-hover/dot:bg-foreground",
           )} />
         </button>
       ))}
+      <span className="mt-1 w-full text-center text-xs font-mono tabular-nums text-muted-foreground" role="status">
+        Slide {selectedIndex + 1} of {scrollSnaps.length}
+      </span>
     </div>
   );
 }

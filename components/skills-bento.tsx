@@ -72,10 +72,10 @@ export function SkillsBento({
           <section
             className={cn(
               TACTILE_CARD_CLASSES,
-              "p-5 h-full flex flex-col justify-between gap-4",
+              "flex h-full flex-col gap-3 p-4 sm:p-5",
             )}
           >
-            <h3 className="text-[0.72rem] font-mono uppercase tracking-[0.16em] text-muted-foreground">
+            <h3 className="editorial-label">
               {group.category}
             </h3>
 
@@ -83,10 +83,10 @@ export function SkillsBento({
               {group.skills.map((skill) => (
                 <span
                   key={skill.name}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[0.75rem] font-mono leading-none text-foreground/85 bg-neutral-50/90 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-800/80 dark:text-zinc-100 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_1px_2px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.06)]"
+                  className="static-tag"
                 >
                   <SkillIcon skill={skill} />
-                  <span>{skill.name}</span>
+                  <span className="min-w-0 wrap-anywhere">{skill.name}</span>
                 </span>
               ))}
             </div>

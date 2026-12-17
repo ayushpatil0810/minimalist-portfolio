@@ -24,6 +24,7 @@ export function GoToTop() {
   const reducedMotion = Boolean(useReducedMotion());
 
   const scrollToTop = () => {
+    document.getElementById("main-content")?.focus({ preventScroll: true });
     window.scrollTo({
       top: 0,
       behavior: reducedMotion ? "auto" : "smooth",
@@ -57,14 +58,11 @@ export function GoToTop() {
               onClick={scrollToTop}
               className={depthOutlineButtonClasses(
                 "md",
-                "group w-10 px-0 active:scale-[0.97]"
+                "w-10 px-0 active:scale-[0.97]"
               )}
               aria-label="Back to top"
             >
-              <ArrowUpIcon
-                size={16}
-                className="transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 motion-reduce:transition-none"
-              />
+              <ArrowUpIcon size={16} aria-hidden />
             </button>
           </LiquidTooltip>
         </motion.div>

@@ -114,16 +114,18 @@ export function ProjectCarousel({
           loop: true,
           startIndex: 0,
         }}
-        className="w-full relative group"
+        className="w-full"
       >
         <CarouselSlideList
           uniqueImages={uniqueImages}
           title={title}
           slug={slug}
         />
-        <CarouselPrevious className="[@media(pointer:fine)]:opacity-0 [@media(pointer:fine)]:group-hover:opacity-100 [@media(pointer:fine)]:group-focus-within:opacity-100 transition-opacity" />
-        <CarouselNext className="[@media(pointer:fine)]:opacity-0 [@media(pointer:fine)]:group-hover:opacity-100 [@media(pointer:fine)]:group-focus-within:opacity-100 transition-opacity" />
-        <CarouselDots />
+        <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2">
+          <CarouselPrevious className="static size-10 translate-y-0" />
+          <CarouselDots />
+          <CarouselNext className="static size-10 translate-y-0" />
+        </div>
       </Carousel>
     </div>
   );
