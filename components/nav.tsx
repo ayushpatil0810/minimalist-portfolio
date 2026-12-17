@@ -12,7 +12,6 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { useCallback, useState, useEffect, useRef } from "react";
 import { ProgressiveBlur } from "@/components/ui/progressive-blur";
-import { EASE_OUT } from "@/lib/ease";
 
 interface NavLinkItem {
   href: string;
@@ -32,18 +31,26 @@ export function Nav() {
   const reducedMotion = Boolean(useReducedMotion());
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [prevPathname, setPrevPathname] = useState(pathname);
-  const menuTriggerRef = useRef<HTMLButtonElement>(null);
-
-  if (pathname !== prevPathname) {
-    setPrevPathname(pathname);
-    if (isOpen) setIsOpen(false);
-  }
+  const previousPathname = useRef(pathname);
+  const headerRef = useRef<HTMLElement>(null);
+  const wordmarkRef = useRef<HTMLAnchorElement>(null);
+  const menuTriggerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDetailsElement>(null);
 
   const closeMenu = useCallback(() => {
-    setIsOpen(false);
-    menuTriggerRef.current?.focus();
+    if (menuRef.current?.open) menuRef.current.open = false;
   }, []);
+
+  const closeMenuWithFocus = useCallback(() => {
+    closeMenu();
+    menuTriggerRef.current?.focus({ preventScroll: true });
+  }, [closeMenu]);
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+    closeMenu();
+  }, [closeMenu, pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -56,27 +63,51 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
-    if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeMenu();
+      if (e.key === "Escape" && menuRef.current?.open) closeMenuWithFocus();
+    };
+    const handleOutsidePointer = (e: PointerEvent) => {
+      if (
+        menuRef.current?.open &&
+        e.target instanceof Node &&
+        !menuRef.current.contains(e.target)
+      ) {
+        closeMenu();
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [closeMenu, isOpen]);
+    document.addEventListener("pointerdown", handleOutsidePointer);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handleOutsidePointer);
+    };
+  }, [closeMenu, closeMenuWithFocus]);
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 640) setIsOpen(false);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+    const trigger = menuTriggerRef.current;
+    if (!trigger) return;
+    const observer = new ResizeObserver(() => {
+      if (!menuRef.current?.open || trigger.getClientRects().length) return;
+      if (headerRef.current?.contains(document.activeElement) || document.activeElement === document.body) {
+        wordmarkRef.current?.focus({ preventScroll: true });
+      }
+      closeMenu();
+    });
+    observer.observe(trigger);
+    return () => observer.disconnect();
+  }, [closeMenu]);
 
   const showFloatingChrome = isScrolled || isOpen;
 
   return (
     <header
-      className="sticky top-0 z-50 w-full pointer-events-none"
+      ref={headerRef}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          closeMenu();
+        }
+      }}
+      className="sticky top-0 z-50 w-full pointer-events-none @container"
       style={{ viewTransitionName: "site-header" }}
     >
       {/* Top viewport progressive blur & gradient melt */}
@@ -96,22 +127,13 @@ export function Nav() {
         <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/45 to-transparent" />
       </div>
 
-      {/* Invisible backdrop click-to-close on mobile */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-30 pointer-events-auto sm:hidden"
-          onClick={closeMenu}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Navbar Container: relative z-40 keeps it above the z-30 mobile backdrop; px-3 + px-3 = px-6 */}
+      {/* Navbar container: px-3 + px-3 aligns the wordmark with the page column. */}
       <div className="relative z-40 max-w-3xl mx-auto px-3 pt-4 pb-2">
         <nav
           aria-label="Primary"
           data-floating={showFloatingChrome ? "true" : "false"}
           className={cn(
-            "pointer-events-auto relative isolate h-12 px-3 rounded-2xl border flex items-center justify-between",
+            "pointer-events-auto relative isolate min-h-12 px-3 rounded-2xl border flex items-center justify-between gap-2",
             "transition-[background-color,border-color,box-shadow] duration-200 ease-[var(--ease-out)] motion-reduce:transition-none",
             showFloatingChrome
               ? "border-transparent bg-background/82 dark:bg-background/78 backdrop-blur-xl backdrop-saturate-[1.8] shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_4px_16px_-2px_rgba(0,0,0,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_8px_24px_-4px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)]"
@@ -120,18 +142,19 @@ export function Nav() {
         >
           {/* Wordmark */}
           <Link
+            ref={wordmarkRef}
             href="/"
-            onClick={() => setIsOpen(false)}
-            className="text-foreground font-sans text-[0.9375rem] font-semibold tracking-[-0.02em] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-70 active:scale-[0.98] transition-[opacity,transform] duration-150 ease-[var(--ease-out)] lowercase select-none px-1 py-1 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-zinc-100"
+            onClick={closeMenu}
+            className="min-w-0 wrap-anywhere text-foreground font-sans text-[0.9375rem] font-semibold tracking-[-0.02em] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-70 active:scale-[0.98] transition-[opacity,transform] duration-150 ease-[var(--ease-out)] lowercase select-none px-1 py-1 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-zinc-100"
           >
             ayush patil
           </Link>
 
           {/* Navigation + Controls */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             {/* Desktop links */}
             <LayoutGroup id="primary-nav">
-              <div className="hidden sm:flex items-center gap-0.5">
+              <div className="hidden @min-[40rem]:flex items-center gap-0.5">
                 {navLinks.map(({ href, label, external }) => {
                   const isActive =
                     !external &&
@@ -182,92 +205,69 @@ export function Nav() {
             </LayoutGroup>
 
             <span
-              className="hidden sm:block h-4 w-px bg-border/60 mx-1"
+              className="hidden @min-[40rem]:block h-4 w-px bg-border/60 mx-1"
               aria-hidden="true"
             />
 
             <ThemeToggle />
 
-            {/* Mobile Hamburger Toggle */}
-            <button
-              ref={menuTriggerRef}
-              type="button"
-              onClick={() => setIsOpen((prev) => !prev)}
-              className="sm:hidden w-8 h-8 rounded-lg text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/5 dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/10 active:scale-[0.95] transition-[transform,color,background-color] duration-150 ease-[var(--ease-out)] flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-zinc-100"
-              aria-label={isOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isOpen}
-              aria-controls="mobile-nav-menu"
+            <details
+              ref={menuRef}
+              className="group/mobile @min-[40rem]:hidden"
+              onToggle={event => setIsOpen(event.currentTarget.open)}
+              suppressHydrationWarning
             >
-              <div className="w-3.5 h-[10px] relative flex flex-col justify-between">
-                <motion.span
-                  animate={isOpen ? { rotate: 45, y: 4.25 } : { rotate: 0, y: 0 }}
-                  transition={{ duration: reducedMotion ? 0 : 0.18, ease: EASE_OUT }}
-                  className="w-3.5 h-[1.5px] bg-foreground block origin-center rounded-full"
-                />
-                <motion.span
-                  animate={
-                    isOpen ? { opacity: 0, scaleX: 0.5 } : { opacity: 1, scaleX: 1 }
-                  }
-                  transition={{ duration: reducedMotion ? 0 : 0.1 }}
-                  className="w-3.5 h-[1.5px] bg-foreground block origin-center rounded-full"
-                />
-                <motion.span
-                  animate={isOpen ? { rotate: -45, y: -4.25 } : { rotate: 0, y: 0 }}
-                  transition={{ duration: reducedMotion ? 0 : 0.18, ease: EASE_OUT }}
-                  className="w-3.5 h-[1.5px] bg-foreground block origin-center rounded-full"
-                />
-              </div>
-            </button>
+              <summary
+                ref={menuTriggerRef}
+                aria-controls="mobile-nav-menu"
+                className="grid size-10 cursor-pointer list-none place-items-center rounded-lg text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none [&::-webkit-details-marker]:hidden"
+              >
+                <span className="sr-only group-open/mobile:hidden">Open menu</span>
+                <span className="sr-only hidden group-open/mobile:inline">Close menu</span>
+                <span aria-hidden="true" className="flex h-[10px] w-3.5 flex-col justify-between">
+                  <span className="h-[1.5px] w-full rounded-full bg-current transition-[rotate,translate] duration-150 group-open/mobile:translate-y-[4.25px] group-open/mobile:rotate-45 motion-reduce:transition-none" />
+                  <span className="h-[1.5px] w-full rounded-full bg-current transition-opacity duration-150 group-open/mobile:opacity-0 motion-reduce:transition-none" />
+                  <span className="h-[1.5px] w-full rounded-full bg-current transition-[rotate,translate] duration-150 group-open/mobile:-translate-y-[4.25px] group-open/mobile:-rotate-45 motion-reduce:transition-none" />
+                </span>
+              </summary>
+              <nav
+                id="mobile-nav-menu"
+                aria-label="Mobile primary"
+                className="absolute inset-x-0 top-full z-40 mt-2 max-h-[65dvh] overflow-y-auto rounded-2xl bg-background/98 p-1.5 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_12px_32px_-4px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-xl motion-safe:group-open/mobile:animate-[mobile-nav-in_160ms_var(--ease-out)_both] dark:bg-background/97 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_12px_32px_-4px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)]"
+              >
+                <div className="flex flex-col gap-0.5">
+                  {navLinks.map(({ href, label, external }) => {
+                    const isActive =
+                      !external &&
+                      (pathname === href || pathname.startsWith(href + "/"));
+                    return (
+                      <Link
+                        key={href}
+                        href={href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                        onClick={closeMenuWithFocus}
+                        aria-current={!external && pathname === href ? "page" : undefined}
+                        className={cn(
+                          "flex min-h-10 items-center justify-between rounded-xl px-3 py-2 font-mono text-[0.8125rem] tracking-tight lowercase transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none",
+                          isActive
+                            ? "bg-white font-medium text-foreground shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.04)] dark:bg-zinc-800/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
+                            : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+                        )}
+                      >
+                        <span>{label}</span>
+                        {external && (
+                          <ArrowUpRightIcon size={12} className="opacity-60" aria-hidden />
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </nav>
+            </details>
           </div>
         </nav>
       </div>
-
-      {/* Mobile navigation dropdown (origin-top, no item stagger) */}
-        {isOpen && (
-          <motion.nav
-            id="mobile-nav-menu"
-            aria-label="Mobile primary"
-            initial={
-              reducedMotion
-                ? { opacity: 0 }
-                : { opacity: 0, scale: 0.97, y: -4 }
-            }
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: reducedMotion ? 0.1 : 0.18, ease: EASE_OUT }}
-            className="relative z-40 pointer-events-auto sm:hidden max-w-3xl mx-auto px-3 origin-top"
-          >
-            <div className="rounded-2xl bg-background/92 dark:bg-background/90 backdrop-blur-xl backdrop-saturate-[1.8] shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_12px_32px_-4px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_12px_32px_-4px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-1.5">
-              <div className="flex flex-col gap-0.5">
-                {navLinks.map(({ href, label, external }) => {
-                  const isActive =
-                    !external &&
-                    (pathname === href || pathname.startsWith(href + "/"));
-                  return (
-                    <Link
-                      key={href}
-                      href={href}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noopener noreferrer" : undefined}
-                      onClick={closeMenu}
-                      aria-current={!external && pathname === href ? "page" : undefined}
-                      className={cn(
-                        "flex items-center justify-between py-2 px-3 text-[0.8125rem] lowercase font-mono tracking-tight rounded-xl select-none active:scale-[0.98] transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)]",
-                        isActive
-                          ? "text-foreground font-medium bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.04)] dark:bg-zinc-800/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
-                          : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
-                      )}
-                    >
-                      <span>{label}</span>
-                      {external && (
-                        <ArrowUpRightIcon size={12} className="opacity-60" />
-                      )}
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.nav>
-        )}
     </header>
   );
 }

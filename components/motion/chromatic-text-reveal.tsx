@@ -1,201 +1,99 @@
 "use client";
-// Adapted from https://beui.dev/components/motion/text-animation/chromatic-reveal
 
-import {
-  type MotionStyle,
-  motion,
-  type UseInViewOptions,
-  useInView,
-  useReducedMotion,
-} from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+// Based on the fixed prefix and color sweep in beUI's Dia Text Animation.
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useInView } from "framer-motion";
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/ease";
-import { cn } from "@/lib/utils";
 
-const CHROMATIC_PALETTE = [
-  "#60a5fa",
-  "#22d3ee",
-  "#f472b6",
-  "#fb7185",
-  "#fbbf24",
-];
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+const SWEEP_MS = 1100;
+const HOLD_MS = 1400;
+const SWEEP_EASING = `cubic-bezier(${EASE_IN_OUT.join(", ")})`;
+const ENTER_EASING = `cubic-bezier(${EASE_OUT.join(", ")})`;
 
-const TRAIL_HALF_WIDTH = 14;
-const REVEAL_START = `-${TRAIL_HALF_WIDTH}%`;
-const REVEAL_FINISH = `${100 + TRAIL_HALF_WIDTH}%`;
+function subscribeToPlayback(onChange: () => void) {
+  const motion = window.matchMedia(REDUCED_MOTION);
+  motion.addEventListener("change", onChange);
+  document.addEventListener("visibilitychange", onChange);
+  return () => {
+    motion.removeEventListener("change", onChange);
+    document.removeEventListener("visibilitychange", onChange);
+  };
+}
 
-export type ChromaticTextRevealProps = {
-  /** Sentence fragment that remains fixed while the final word changes. */
-  prefix: string;
-  /** Words or phrases revealed one after another after the fixed prefix. */
-  words: string[];
-  /** Colors used along the moving chromatic edge. */
-  colors?: string[];
-  /** Final text color after the sweep passes. */
-  foregroundColor?: string;
-  /** Sweep duration in seconds. */
-  duration?: number;
-  /** Delay before the first sweep, in seconds. */
-  delay?: number;
-  /** Rest after a word finishes revealing, in seconds. */
-  pauseDuration?: number;
-  /** Returns to the first word after the final word. */
-  loop?: boolean;
-  /** Starts when the text enters the viewport. */
-  startOnView?: boolean;
-  /** Only starts on the first viewport entry. */
-  once?: boolean;
-  /** IntersectionObserver root margin used by the viewport trigger. */
-  inViewMargin?: UseInViewOptions["margin"];
-  className?: string;
-};
-
-function composeChromaticGradient(colors: string[], foregroundColor: string) {
-  const palette = colors.length > 0 ? colors : CHROMATIC_PALETTE;
-  const colorStops = palette.map((color, index) => {
-    const offset =
-      palette.length === 1
-        ? 0
-        : -TRAIL_HALF_WIDTH +
-          (index / (palette.length - 1)) * TRAIL_HALF_WIDTH * 2;
-    const operator = offset < 0 ? "-" : "+";
-    const distance = Number(Math.abs(offset).toFixed(2));
-    return `${color} calc(var(--chromatic-sweep) ${operator} ${distance}%)`;
-  });
-
-  return `linear-gradient(90deg, ${foregroundColor} 0%, ${foregroundColor} calc(var(--chromatic-sweep) - ${TRAIL_HALF_WIDTH}%), ${colorStops.join(", ")}, ${foregroundColor} calc(var(--chromatic-sweep) + ${TRAIL_HALF_WIDTH}%), ${foregroundColor} 100%)`;
+function canAnimate() {
+  return !document.hidden && !window.matchMedia(REDUCED_MOTION).matches;
 }
 
 export function ChromaticTextReveal({
   prefix,
   words,
-  colors = CHROMATIC_PALETTE,
-  foregroundColor = "var(--foreground)",
-  duration = 1.2,
-  delay = 0,
-  pauseDuration = 0.8,
-  loop = true,
-  startOnView = true,
-  once = true,
-  inViewMargin,
-  className,
-}: ChromaticTextRevealProps) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const timerRef = useRef<number | null>(null);
-  const [wordIndex, setWordIndex] = useState(0);
-  const reduceMotion = useReducedMotion();
-  const isInView = useInView(ref, {
-    once,
-    ...(inViewMargin ? { margin: inViewMargin } : {}),
-    amount: 0.4,
-  });
-  const shouldReveal = !startOnView || isInView || reduceMotion;
-  const backgroundImage = composeChromaticGradient(colors, foregroundColor);
-  const hasWords = words.length > 0;
-  const activeIndex = hasWords ? wordIndex % words.length : 0;
-  const activeWord = words[activeIndex] ?? "";
-  const sizingWords = Array.from(new Set(words));
+}: {
+  prefix: string;
+  words: readonly [string, ...string[]];
+}) {
+  const containerRef = useRef<HTMLSpanElement>(null);
+  const wordRef = useRef<HTMLSpanElement>(null);
+  const lastAnimatedWord = useRef<HTMLSpanElement>(null);
+  const [step, setStep] = useState(0);
+  const inView = useInView(containerRef, { amount: 0.4 });
+  const playbackAllowed = useSyncExternalStore(subscribeToPlayback, canAnimate, () => false);
+  const playing = inView && playbackAllowed && words.length > 1;
 
-  const clearPendingWord = useCallback(() => {
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-  }, []);
+  useLayoutEffect(() => {
+    if (!playing) return;
 
-  const scheduleNextWord = useCallback(() => {
-    clearPendingWord();
-    const isLastWord = activeIndex === words.length - 1;
-    if (
-      reduceMotion ||
-      !shouldReveal ||
-      words.length < 2 ||
-      (isLastWord && !loop)
-    ) {
-      return;
+    const word = wordRef.current;
+    const animations: Animation[] = [];
+    if (word && word !== lastAnimatedWord.current) {
+      lastAnimatedWord.current = word;
+      animations.push(
+        word.animate(
+          [{ backgroundPosition: "82% 0" }, { backgroundPosition: "18% 0" }],
+          { duration: SWEEP_MS, easing: SWEEP_EASING },
+        ),
+      );
+
+      // Leave the first phrase readable on arrival. Every swap uses beUI's entrance.
+      if (step > 0) {
+        animations.push(
+          word.animate([{ opacity: 0.56 }, { opacity: 1 }], {
+            duration: 280,
+            easing: ENTER_EASING,
+          }),
+          word.animate(
+            [{ filter: "blur(6px)", top: "5px" }, { filter: "blur(0px)", top: "0px" }],
+            { duration: 360, easing: ENTER_EASING },
+          ),
+        );
+      }
     }
 
-    timerRef.current = window.setTimeout(() => {
-      setWordIndex((index) => (index + 1) % words.length);
-    }, pauseDuration * 1000);
-  }, [
-    activeIndex,
-    clearPendingWord,
-    loop,
-    pauseDuration,
-    reduceMotion,
-    shouldReveal,
-    words.length,
-  ]);
+    const nextWord = window.setTimeout(
+      () => setStep(current => current + 1),
+      (animations.length ? SWEEP_MS : 0) + HOLD_MS,
+    );
 
-  useEffect(() => clearPendingWord, [clearPendingWord]);
+    return () => {
+      window.clearTimeout(nextWord);
+      animations.forEach(animation => animation.cancel());
+    };
+  }, [playing, step]);
 
   return (
-    <span
-      ref={ref}
-      className={cn(
-        "inline-flex flex-wrap items-baseline gap-x-[0.26em]",
-        className
-      )}
-    >
-      <span className="whitespace-nowrap">{prefix}</span>
-      {hasWords ? (
-        <span className="relative inline-grid min-w-0 max-w-full">
-          {sizingWords.map((word) => (
-            <span
-              key={word}
-              aria-hidden
-              className="invisible select-none col-start-1 row-start-1 wrap-anywhere"
-            >
-              {word}
-            </span>
-          ))}
-          {/* Moving a clipped text gradient defines this effect. Paint
-              containment bounds that deliberate repaint to the active word. */}
-          <motion.span
-            key={`${activeWord}-${activeIndex}`}
-            initial={
-              reduceMotion
-                ? false
-                : {
-                    transform: "translateY(2px)",
-                  }
-            }
-            animate={{
-              "--chromatic-sweep": shouldReveal
-                ? REVEAL_FINISH
-                : REVEAL_START,
-              transform: "translateY(0px)",
-            }}
-            transition={{
-              "--chromatic-sweep": reduceMotion
-                ? { duration: 0 }
-                : {
-                    duration,
-                    delay: wordIndex === 0 ? delay : 0,
-                    ease: EASE_IN_OUT,
-                  },
-              transform: reduceMotion
-                ? { duration: 0 }
-                : { duration: 0.36, ease: EASE_OUT },
-            }}
-            onAnimationComplete={scheduleNextWord}
-            className="absolute start-0 top-0 w-full wrap-anywhere bg-clip-text text-transparent [background-image:var(--chromatic-gradient)] [contain:paint]"
-            style={
-              {
-                "--chromatic-sweep": reduceMotion
-                  ? REVEAL_FINISH
-                  : REVEAL_START,
-                "--chromatic-gradient": backgroundImage,
-                backgroundSize: "100% 100%",
-                backgroundRepeat: "no-repeat",
-              } as MotionStyle
-            }
-          >
-            {activeWord}
-          </motion.span>
+    <span ref={containerRef} aria-hidden="true" className="inline-grid max-w-full">
+      {/* Reserve the tallest sentence at this width so the copy and links below stay put. */}
+      {words.map(word => (
+        <span key={word} className="invisible select-none col-start-1 row-start-1">
+          {prefix} {word}
         </span>
-      ) : null}
+      ))}
+      <span className="col-start-1 row-start-1">
+        {prefix}{" "}
+        <span ref={wordRef} key={step} className="chromatic-reveal relative top-0" data-entering={step > 0 || undefined}>
+          {words[step % words.length]}
+        </span>
+      </span>
     </span>
   );
 }

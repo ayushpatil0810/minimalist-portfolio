@@ -161,6 +161,15 @@
     @apply font-sans;
     /* smooth scroll disabled to avoid conflicts with view transitions */
   }
+  #main-content {
+    scroll-margin-top: 5rem;
+    outline: none;
+  }
+  #main-content:focus-visible h1 {
+    outline: 2px solid var(--foreground);
+    outline-offset: 4px;
+    border-radius: 0.125rem;
+  }
   /* Apply Syne to all headings */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
@@ -199,6 +208,26 @@
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* strong ease-out for enters/exits */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* strong ease-in-out for on-screen movement */
+}
+
+@utility editorial-label {
+  @apply font-mono text-xs uppercase tracking-widest text-muted-foreground;
+}
+
+@utility secondary-meta {
+  @apply font-mono text-xs text-muted-foreground;
+}
+
+@utility field-label {
+  @apply text-[0.8125rem] font-medium text-foreground;
+}
+
+@utility static-tag {
+  @apply inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-lg border border-border/60 bg-muted/40 px-2.5 py-1.5 font-mono text-xs leading-snug text-foreground;
+}
+
+@utility recovery-layout {
+  @apply mx-auto flex max-w-3xl flex-col items-start px-6 pt-[clamp(1.75rem,7svh,6rem)] pb-16;
 }
 
 @layer utilities {
@@ -311,10 +340,47 @@
     transform: translateX(28px);
   }
 }
+@keyframes mobile-nav-in {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
 @keyframes vt-slide-in-left {
   from {
     opacity: 0;
     transform: translateX(-28px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .chromatic-reveal {
+      --sweep-tail: var(--foreground);
+      /* A 28%-wide color band sits on a background three times the text width. */
+      background-image: linear-gradient(
+        90deg,
+        var(--foreground) 45.333%,
+        #60a5fa 45.333%,
+        #22d3ee 47.667%,
+        #f472b6 50%,
+        #fb7185 52.333%,
+        #fbbf24 54.667%,
+        var(--sweep-tail) 54.667%
+      );
+      background-size: 300% 100%;
+      background-position: 0 0;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .chromatic-reveal[data-entering="true"] {
+      --sweep-tail: transparent;
+    }
+
   }
 }
 

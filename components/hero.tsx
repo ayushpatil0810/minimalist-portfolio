@@ -16,7 +16,7 @@ import { DepthOutlineButton } from "@/components/ui/depth-outline-button";
 import { ChromaticTextReveal } from "@/components/motion/chromatic-text-reveal";
 import { SocialLinks } from "@/components/social-links";
 
-const heroBuilds = ["AI systems.", "full-stack apps.", "backend systems."];
+const heroBuilds = ["AI systems.", "full-stack apps.", "backend systems."] as const;
 
 const heroLanguages = [
   {
@@ -74,14 +74,14 @@ function TiltAvatar({ reducedMotion }: { reducedMotion: boolean }) {
               perspective: 800,
             }
       }
-      className="relative w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full overflow-hidden shrink-0 ring-1 ring-black/8 dark:ring-white/12 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.16),0_2px_6px_-1px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.7)]"
+      className="relative size-28 sm:size-32 md:size-36 [@media(max-height:500px)_and_(orientation:landscape)]:size-22 rounded-full overflow-hidden shrink-0 ring-1 ring-black/8 dark:ring-white/12 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.16),0_2px_6px_-1px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.7)]"
     >
       <Image
         src="https://avatars.githubusercontent.com/u/94798136?v=4"
         alt="Ayush Patil"
         width={144}
         height={144}
-        sizes="(min-width: 768px) 144px, (min-width: 640px) 128px, 112px"
+        sizes="(max-height: 500px) and (orientation: landscape) 88px, (min-width: 768px) 144px, (min-width: 640px) 128px, 112px"
         className="w-full h-full object-cover"
         preload
       />
@@ -102,13 +102,13 @@ export function Hero() {
       : { type: "spring" as const, bounce: 0, duration, delay };
 
   return (
-    <section className="min-h-[calc(100svh-7rem)] flex flex-col justify-center gap-7 md:gap-8 pt-4 pb-12 md:pb-16 mb-10 md:mb-16 relative">
+    <section className="relative mb-8 flex min-h-[clamp(25rem,68svh,39rem)] flex-col justify-center gap-6 pt-4 pb-8 sm:gap-7 md:mb-12 md:gap-8 md:pb-12 [@media(max-height:500px)_and_(orientation:landscape)]:min-h-0 [@media(max-height:500px)_and_(orientation:landscape)]:gap-4 [@media(max-height:500px)_and_(orientation:landscape)]:pt-0">
       {/* Support group: portrait + identity + 3D stack keycaps (one entrance per container) */}
       <motion.div
         initial={reducedMotion ? false : { y: 4 }}
         animate={{ y: 0 }}
         transition={enterTransition(0, 0.45)}
-        className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8"
+        className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8"
       >
         <TiltAvatar reducedMotion={reducedMotion} />
 
@@ -164,28 +164,22 @@ export function Hero() {
       </motion.div>
 
       {/* Lead + bio group */}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 [@media(max-height:500px)_and_(orientation:landscape)]:gap-2">
         <motion.h1
+          aria-label="I build AI systems, full-stack apps, and backend systems."
           initial={reducedMotion ? false : { y: 4 }}
           animate={{ y: 0 }}
           transition={enterTransition(0.07, 0.5)}
-          className="text-[2rem] sm:text-[2.6rem] md:text-[3rem] font-semibold text-foreground"
+          className="text-[2rem] sm:text-[2.6rem] md:text-[3rem] font-semibold text-foreground wrap-anywhere"
         >
-          <ChromaticTextReveal
-            prefix="I build"
-            words={heroBuilds}
-            duration={1.1}
-            delay={0.08}
-            pauseDuration={1.4}
-            startOnView={false}
-          />
+          <ChromaticTextReveal prefix="I build" words={heroBuilds} />
         </motion.h1>
 
         <motion.p
           initial={reducedMotion ? false : { y: 4 }}
           animate={{ y: 0 }}
           transition={enterTransition(0.125, 0.45)}
-          className="text-[0.95rem] sm:text-base text-muted-foreground leading-relaxed max-w-lg"
+          className="max-w-lg text-[0.95rem] leading-relaxed text-muted-foreground sm:text-base"
         >
           Just a curious human who builds software.
         </motion.p>
@@ -196,14 +190,14 @@ export function Hero() {
         initial={reducedMotion ? false : { y: 4 }}
         animate={{ y: 0 }}
         transition={enterTransition(0.165, 0.45)}
-        className="flex flex-col items-start gap-7 md:gap-8"
+        className="flex flex-col items-start gap-5 md:gap-7 [@media(max-height:500px)_and_(orientation:landscape)]:gap-4"
       >
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <DepthOutlineButton
             asChild
             size="md"
             variant="primary"
-            className="px-5 font-medium active:scale-[0.97]"
+            className="h-auto min-h-10 px-2.5 py-1.5 font-medium active:scale-[0.97] sm:px-5"
           >
             <Link href="/resume" style={{ letterSpacing: "-0.01em" }}>
               <FileTextIcon size={16} className="shrink-0" />
@@ -214,7 +208,7 @@ export function Hero() {
           <DepthOutlineButton
             asChild
             size="md"
-            className="px-5 font-medium active:scale-[0.97]"
+            className="h-auto min-h-10 px-2.5 py-1.5 font-medium active:scale-[0.97] sm:px-5"
           >
             <Link href="/projects" style={{ letterSpacing: "-0.01em" }}>
               <FoldersIcon size={16} className="shrink-0" />
@@ -223,7 +217,14 @@ export function Hero() {
           </DepthOutlineButton>
         </div>
 
-        <SocialLinks tooltipPlacement="bottom" />
+        <SocialLinks tooltipPlacement="bottom">
+          <a
+            href="#contact"
+            className="inline-flex min-h-10 items-center rounded-md px-2 text-sm font-medium text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            Contact
+          </a>
+        </SocialLinks>
       </motion.div>
     </section>
   );

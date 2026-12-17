@@ -20,17 +20,7 @@ export function ThemeToggle() {
   const mounted = useIsMounted();
   const reducedMotion = Boolean(useReducedMotion());
 
-  if (!mounted) {
-    return (
-      <button
-        type="button"
-        className="w-8 h-8 rounded-lg text-muted-foreground flex items-center justify-center"
-        aria-label="Toggle theme"
-      >
-        <div className="w-4 h-4" />
-      </button>
-    );
-  }
+  if (!mounted) return <span className="size-10 shrink-0" aria-hidden="true" />;
 
   const isDark = resolvedTheme === "dark";
 
@@ -42,7 +32,7 @@ export function ThemeToggle() {
       <button
         type="button"
         onClick={() => setTheme(isDark ? "light" : "dark")}
-        className="w-8 h-8 rounded-lg text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/5 dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/10 active:scale-[0.95] transition-[transform,color,background-color] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none flex items-center justify-center relative overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-zinc-100"
+        className="size-10 rounded-lg text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/5 dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/10 active:scale-[0.95] transition-[transform,color,background-color] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none flex items-center justify-center relative overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-zinc-100"
         aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       >
         <AnimatePresence mode="wait" initial={false}>

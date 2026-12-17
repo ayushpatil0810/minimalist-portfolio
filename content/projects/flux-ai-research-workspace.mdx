@@ -53,6 +53,8 @@ Users can populate a workspace from six distinct input channels:
 
 ## Technology Stack
 
+<TableScroll label="Flux technology stack">
+
 | Category | Technologies | Purpose in Flux |
 | :--- | :--- | :--- |
 | **Frontend** | Next.js 16, React 19, TypeScript, Tailwind CSS v4, Radix UI | App Router SSR/client shell, component primitives, and responsive styling |
@@ -64,6 +66,8 @@ Users can populate a workspace from six distinct input channels:
 | **Ingestion Parsers** | `unpdf`, `mammoth`, `jszip`, `exceljs`, Firecrawl, Supadata, `yt-caption-kit` | Local document parsing, web scraping to Markdown, and YouTube transcript extraction |
 | **Auth & Security** | Better Auth (`better-auth`), Upstash Redis & Ratelimit, Zod, Pino | Email/password + OAuth sessions with JWT cookie cache, sliding-window rate limits, env/input validation, and structured logging |
 | **Infrastructure** | Docker, Docker Compose, Bun, Node.js 20 | Multi-stage container build and local orchestration for app, PostgreSQL, and Inngest |
+
+</TableScroll>
 
 ## System Architecture
 
@@ -147,6 +151,8 @@ Source processing runs as a multi-step Inngest function (`process-source`, 3 ret
 
 ## Engineering Decisions
 
+<TableScroll label="Flux engineering trade-offs">
+
 | Decision | Rationale | Trade-offs |
 | :--- | :--- | :--- |
 | **512-dim `text-embedding-3-small` embeddings** | Reduces Pinecone vector storage and query latency while maintaining semantic quality; `RAG_MIN_SCORE` is tuned to `0.2` for broad thematic queries. | Slightly lower fine-grained recall compared to 1536-dim or `text-embedding-3-large` embeddings. |
@@ -154,6 +160,8 @@ Source processing runs as a multi-step Inngest function (`process-source`, 3 ret
 | **Local async fallback for source ingestion** | If `inngest.send` fails (e.g., local dev without Inngest running), `SourceService.enqueueSourceProcessing` falls back to an in-process async `processSourcePipeline` call. | Ensures sources still process in degraded environments, though without Inngest's cross-restart durability. |
 | **Dual-provider YouTube transcript strategy** | Uses Supadata in cloud/Vercel deployments where direct YouTube scraping is blocked, and falls back to `yt-caption-kit` locally when `SUPADATA_API_KEY` is unset. | Requires managing two transcript response formats (millisecond vs. second offsets) and polling Supadata jobs for long videos. |
 | **Conditional Redis rate limiting with in-memory fallback** | Uses Upstash Redis sliding-window rate limiting in distributed environments and falls back to a local `Map` with 5-minute pruning when Redis credentials are omitted. | Simplifies local setup, though the in-memory fallback is per-instance and not shared across serverless workers. |
+
+</TableScroll>
 
 ## Technical Challenges & Solutions
 

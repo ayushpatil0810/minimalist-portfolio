@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 export default function MoviesPage() {
   return (
     <div className="flex-1 bg-background text-foreground">
-      <main className="max-w-3xl mx-auto px-6 pt-10 pb-16 md:pb-24">
+      <main id="main-content" tabIndex={-1} className="max-w-3xl mx-auto px-6 pt-10">
         <div className="mb-8">
           <Link
             href="/about"
@@ -58,8 +58,8 @@ export default function MoviesPage() {
         </FadeUp>
 
         <MoviesView movies={moviesData} />
-        <SiteFooter />
       </main>
+      <SiteFooter />
       <GoToTop />
     </div>
   );

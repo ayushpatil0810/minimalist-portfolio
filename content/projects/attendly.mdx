@@ -68,6 +68,8 @@ Attendly solves this with a student-first, autonomous tracking model:
 
 ## Technology Stack
 
+<TableScroll label="Attendly technology stack">
+
 | Category | Technologies | Purpose in Attendly |
 | :--- | :--- | :--- |
 | **Framework & Language** | Flutter, Dart (`^3.14.0`) | Cross-platform UI and pure Dart domain logic |
@@ -78,6 +80,8 @@ Attendly solves this with a student-first, autonomous tracking model:
 | **QR & Sharing** | `qr_flutter` (`^4.1.0`), `mobile_scanner` (`^7.5.0`), `file_picker`, `share_plus` | Semester template QR generation/scanning and local JSON backup export/import |
 | **Notifications & Dates** | `flutter_local_notifications`, `timezone`, `flutter_timezone`, `intl` | Timezone-aware daily attendance reminders and date/number formatting |
 | **Tooling & Testing** | `drift_dev`, `build_runner`, `flutter_lints`, `mocktail`, `sqlite3`, GitHub Actions | Code generation, static analysis, unit/widget/journey tests, and automated APK release builds |
+
+</TableScroll>
 
 ## System Architecture
 
@@ -140,12 +144,16 @@ Restoring a JSON backup (`BackupService.restoreBackup`) runs inside `_db.transac
 
 ## Engineering Decisions
 
+<TableScroll label="Attendly engineering decisions">
+
 | Decision | Approach Implemented | Rationale & Advantages | Trade-Offs |
 | :--- | :--- | :--- | :--- |
 | **Offline-first SQLite (Drift)** | Local `attendly.sqlite` with `NativeDatabase.createInBackground` and SQL `CHECK` constraints | Zero latency, works without campus Wi-Fi, strong relational integrity (`ON DELETE CASCADE`), reactive `Stream` queries | No automatic cross-device cloud sync; users rely on manual JSON backup/restore |
 | **In-memory What-If Simulator** | `ScenarioCalculator` uses negative IDs (`-(i + 1)`) and never writes to Drift | Guarantees simulated sessions can never pollute real attendance history; reuses the exact `AttendanceCalculator` engine | Simulated scenarios reset when leaving the simulator rather than persisting across sessions |
 | **Explicit Component Average limits** | `SafeAbsenceCalculator` / `RecoveryCalculator` return `requiresScenario` under 50/50 policy | Avoids fabricating assumptions about whether future classes will be Lectures or Labs | Users on 50/50 policies must use the Simulator for exact projections |
 | **Apple HIG Design System** | Unified light (`#F2F2F7`) and True OLED dark (`#000000`) palettes with adaptive floating dock / side rail | Consistent, high-contrast typography with tabular numerals (`fontFeatures`) and responsive desktop/tablet rail support | Earlier multi-theme pastel concepts were consolidated into a single system |
+
+</TableScroll>
 
 ## Technical Challenges & Solutions
 

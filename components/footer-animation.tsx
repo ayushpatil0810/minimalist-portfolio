@@ -13,14 +13,10 @@ export function FooterAnimation({
 
   return (
     <motion.footer
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
+      initial={reducedMotion ? false : { y: 4 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true }}
-      transition={
-        reducedMotion
-          ? { duration: 0.15 }
-          : { type: "spring", bounce: 0, duration: 0.45 }
-      }
+      transition={{ duration: reducedMotion ? 0 : 0.25 }}
       className={className}
     >
       {children}

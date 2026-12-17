@@ -7,6 +7,7 @@ import React, {
   useId,
 } from "react";
 import { useTheme } from "next-themes";
+import { ScrollRegion } from "@/components/scroll-region";
 
 interface MermaidProps {
   chart?: string;
@@ -14,8 +15,8 @@ interface MermaidProps {
 }
 
 export function Mermaid({ chart, children }: MermaidProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [svgContent, setSvgContent] = useState<string>("");
+  const containerRef = useRef<HTMLElement>(null);
+  const [diagram, setDiagram] = useState<{ svg: string; minWidth: number }>();
   const [error, setError] = useState<string | null>(null);
   const [nearViewport, setNearViewport] = useState(false);
   const renderCount = useRef(0);
@@ -26,6 +27,8 @@ export function Mermaid({ chart, children }: MermaidProps) {
 
   // Extract raw chart code from prop or child string
   const rawChart = (chart || (typeof children === "string" ? children : "")).trim();
+  const title = rawChart.match(/^\s*accTitle:\s*(.+)$/m)?.[1]?.trim() ?? "Architecture diagram";
+  const description = rawChart.match(/^\s*accDescr:\s*(.+)$/m)?.[1]?.trim();
 
   useEffect(() => {
     const container = containerRef.current;
@@ -84,8 +87,14 @@ export function Mermaid({ chart, children }: MermaidProps) {
         const { svg } = await mermaid.render(renderId, rawChart);
 
         if (!isCancelled) {
+          // Mermaid serializes HTML labels inside foreignObject elements.
+          const svgElement = new DOMParser().parseFromString(svg, "text/html").querySelector("svg");
+          const width = Number(svgElement?.getAttribute("viewBox")?.trim().split(/[\s,]+/)[2]);
+          if (!Number.isFinite(width) || width <= 0) throw new Error("Missing diagram viewBox");
+
           setError(null);
-          setSvgContent(svg);
+          // Keep Mermaid's default 16px labels above 12px when the drawing scales down.
+          setDiagram({ svg, minWidth: Math.ceil(width * 0.8) });
         }
       } catch (err: unknown) {
         if (!isCancelled) {
@@ -103,23 +112,28 @@ export function Mermaid({ chart, children }: MermaidProps) {
   }, [nearViewport, rawChart, resolvedTheme, diagramId]);
 
   return (
-    <div ref={containerRef} className="my-6 min-h-40 p-4 sm:p-6 rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)] overflow-x-auto flex justify-center items-center">
+    <figure ref={containerRef} className="not-prose my-6 min-w-0 rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] sm:p-6 dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)]">
+      <figcaption className="mb-3 text-sm leading-relaxed text-muted-foreground">
+        <p className="font-medium text-foreground">{title}</p>
+        {description && <p className="mt-1">{description}</p>}
+      </figcaption>
       {error ? (
-        <div className="min-w-0 w-full">
-          <p className="text-sm text-destructive">The diagram could not load.</p>
-          <pre className="max-w-full overflow-x-auto text-xs">{rawChart}</pre>
-        </div>
-      ) : svgContent ? (
-        <div
-          className="min-w-0 w-full flex justify-center [&>svg]:max-w-full [&>svg]:h-auto"
-          dangerouslySetInnerHTML={{ __html: svgContent }}
-        />
+        <p className="text-sm text-destructive" role="status">The diagram could not load.</p>
+      ) : diagram ? (
+        <ScrollRegion label={title} scrollBothAxes initialTarget=".node">
+          <div
+            className="[&>svg]:mx-auto [&>svg]:h-auto [&>svg]:w-full"
+            style={{ minWidth: diagram.minWidth }}
+            dangerouslySetInnerHTML={{ __html: diagram.svg }}
+          />
+        </ScrollRegion>
       ) : (
-        <div className="w-full text-center text-sm text-muted-foreground">
-          <p className={nearViewport ? undefined : "sr-only"} role="status">Loading diagram…</p>
-          <noscript><pre className="max-w-full overflow-x-auto text-left text-xs">{rawChart}</pre></noscript>
-        </div>
+        nearViewport && (
+          <p className="grid min-h-28 place-items-center text-sm text-muted-foreground" role="status">
+            Loading diagram…
+          </p>
+        )
       )}
-    </div>
+    </figure>
   );
 }

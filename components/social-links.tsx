@@ -44,8 +44,10 @@ const socialBrandIcons: Record<string, ReactNode> = {
 /** Monochrome social icon buttons with shared DepthOutlineButton surface and LiquidTooltip. */
 export function SocialLinks({
   tooltipPlacement = "top",
+  children,
 }: {
   tooltipPlacement?: "top" | "bottom";
+  children?: ReactNode;
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -58,13 +60,14 @@ export function SocialLinks({
             aria-label={label}
             className={depthOutlineButtonClasses(
               "sm",
-              "w-9 shrink-0 px-0 text-muted-foreground dark:text-muted-foreground active:scale-[0.97]"
+              "size-10 shrink-0 px-0 text-muted-foreground dark:text-muted-foreground active:scale-[0.97]"
             )}
           >
             {socialBrandIcons[label] ?? <Icon size={15} />}
           </Link>
         </LiquidTooltip>
       ))}
+      {children}
     </div>
   );
 }

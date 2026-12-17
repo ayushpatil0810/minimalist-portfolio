@@ -43,13 +43,13 @@ export default function HomePage() {
     <div className="flex-1 bg-background text-foreground transition-colors duration-500">
       <JsonLd data={personSchema} />
       <JsonLd data={websiteSchema} />
-      <main className="max-w-3xl mx-auto px-6 pt-10 pb-16 md:pb-24">
+      <main id="main-content" tabIndex={-1} className="max-w-3xl mx-auto px-6 pt-10 [@media(max-height:500px)_and_(orientation:landscape)]:pt-5">
         <Hero />
         <FeaturedProjects />
         <GithubActivity />
         <ContactForm />
-        <SiteFooter />
       </main>
+      <SiteFooter />
       <GoToTop />
     </div>
   );
