@@ -1,26 +1,17 @@
 import type { Metadata } from "next";
-import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
-import { BottomBlur } from "@/components/bottom-blur";
 import { Nav } from "@/components/nav";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { defaultSocialImage, siteOrigin } from "@/config/site";
 
-const syne = Syne({
-  variable: "--font-syne",
+const sans = Hanken_Grotesk({
+  variable: "--font-portfolio-sans",
   subsets: ["latin"],
   display: "swap",
-  weight: ["500", "600", "700"],
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta-sans",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -91,8 +82,7 @@ export default function RootLayout({
       className={cn(
         "h-full",
         "antialiased",
-        syne.variable,
-        plusJakartaSans.variable,
+        sans.variable,
         jetbrainsMono.variable,
       )}
       suppressHydrationWarning
@@ -107,7 +97,6 @@ export default function RootLayout({
           </a>
           <Nav />
           {children}
-          <BottomBlur />
         </ThemeProvider>
         {process.env.VERCEL === "1" && (
           <>

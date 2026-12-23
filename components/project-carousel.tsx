@@ -1,6 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { useRef, useState, type MouseEvent } from "react";
+import {
+  ArrowsOutSimpleIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  MagnifyingGlassMinusIcon,
+  MagnifyingGlassPlusIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 import {
   Carousel,
   CarouselContent,
@@ -11,122 +21,178 @@ import {
   useCarousel,
 } from "@/components/ui/carousel";
 
+const screenshotLabels: Record<string, string> = {
+  "/projects/mentis-ai/mentis-ai-1.png": "Mentis AI wordmark",
+  "/projects/mentis-ai/mentis-ai-2.png": "Signing in",
+  "/projects/mentis-ai/mentis-ai-3.png": "Conversation",
+  "/projects/mentis-ai/mentis-ai-4.png": "Searching the web",
+  "/projects/mentis-ai/mentis-ai-5.png": "Using the calculator",
+  "/projects/mentis-ai/mentis-ai-6.png": "Exporting a chat",
+  "/projects/mentis-ai/mentis-ai-7.png": "Sharing a chat",
+  "/projects/endpnt.png": "Developer profile landing page",
+  "/projects/attendly/overview.png": "Attendance overview",
+  "/projects/attendly/subjects.png": "Subject breakdown",
+  "/projects/attendly/log.png": "Logging lectures and labs",
+  "/projects/attendly/history.png": "Attendance history",
+  "/projects/attendly/analytics.png": "Trends and forecasts",
+  "/projects/attendly/settings.png": "Semester settings",
+};
+
 interface ProjectCarouselProps {
   images?: string[] | undefined;
   image?: string | undefined;
+  portrait?: boolean;
   title: string;
   slug: string;
 }
 
-function CarouselSlideList({
-  uniqueImages,
+function Gallery({
+  pictures,
   title,
   slug,
-}: {
-  uniqueImages: string[];
-  title: string;
-  slug: string;
-}) {
-  const { selectedIndex } = useCarousel();
+  portrait,
+}: Pick<ProjectCarouselProps, "title" | "slug" | "portrait"> & { pictures: string[] }) {
+  const { selectedIndex, scrollPrev, scrollNext, scrollTo } = useCarousel();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const activeLink = useRef<HTMLAnchorElement>(null);
+  const [open, setOpen] = useState(false);
+  const [zoom, setZoom] = useState(false);
+  const multiple = pictures.length > 1;
+  const selected = pictures[selectedIndex];
+
+  function inspect(event: MouseEvent<HTMLAnchorElement>, index: number) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!dialog.current?.showModal) return;
+    event.preventDefault();
+    if (index !== selectedIndex) scrollTo(index);
+    setOpen(true);
+    dialog.current.showModal();
+  }
 
   return (
-    <CarouselContent>
-      {uniqueImages.map((src, index) => {
-        const isCurrent = index === selectedIndex;
-        return (
-          <CarouselItem
-            key={`${src}-${index}`}
-            aria-label={`${index + 1} of ${uniqueImages.length}`}
-            aria-hidden={!isCurrent}
-          >
-            <div
-              className="w-full overflow-hidden rounded-2xl aspect-[16/9] relative bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)]"
-              style={{
-                viewTransitionName: isCurrent
-                  ? `project-image-${slug}`
-                  : undefined,
-              }}
+    <>
+      <CarouselContent>
+        {pictures.map((src, index) => {
+          const current = index === selectedIndex;
+          return (
+            <CarouselItem
+              key={src}
+              aria-label={`${index + 1} of ${pictures.length}`}
+              className={portrait ? "basis-[78%] min-[30rem]:basis-1/2 sm:basis-1/3" : undefined}
+              inert={!portrait && !current}
             >
-              <Image
-                src={src}
-                alt={`${title} screenshot ${index + 1}`}
-                fill
-                sizes="(max-width: 768px) calc(100vw - 48px), 720px"
-                className="object-cover"
-                preload={index === 0}
-              />
-            </div>
-          </CarouselItem>
-        );
-      })}
-    </CarouselContent>
-  );
-}
-
-export function ProjectCarousel({
-  images,
-  image,
-  title,
-  slug,
-}: ProjectCarouselProps) {
-  // Ensure the primary `image` (used as main thumbnail) is ALWAYS index 0
-  const allImages: string[] = [];
-  if (image) {
-    allImages.push(image);
-  }
-  if (images) {
-    allImages.push(...images);
-  }
-
-  // Deduplicate while preserving order (primary `image` remains at index 0)
-  const uniqueImages = Array.from(new Set(allImages)).filter(
-    (src): src is string => typeof src === "string" && src.length > 0
-  );
-
-  if (uniqueImages.length === 0) return null;
-
-  const firstImage = uniqueImages[0];
-  if (uniqueImages.length === 1 && firstImage) {
-    return (
-      <div
-        className="w-full overflow-hidden mb-12 rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)]"
-        style={{ viewTransitionName: `project-image-${slug}` }}
-      >
-        <Image
-          src={firstImage}
-          alt={`${title} screenshot`}
-          width={1200}
-          height={675}
-          sizes="(max-width: 768px) calc(100vw - 48px), 720px"
-          className="w-full object-cover"
-          preload
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-full mb-12">
-      <Carousel
-        aria-label={`${title} screenshots`}
-        opts={{
-          align: "start",
-          loop: true,
-          startIndex: 0,
-        }}
-        className="w-full"
-      >
-        <CarouselSlideList
-          uniqueImages={uniqueImages}
-          title={title}
-          slug={slug}
-        />
+              <a
+                ref={current ? activeLink : undefined}
+                href={src}
+                onClick={(event) => inspect(event, index)}
+                aria-label={`Enlarge ${title} screenshot ${index + 1}: ${screenshotLabels[src] ?? title}`}
+                aria-haspopup="dialog"
+                className={cn(
+                  "group relative block cursor-zoom-in overflow-hidden rounded-xl border border-border bg-card focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground",
+                  portrait ? "aspect-[12/23]" : "aspect-video",
+                )}
+                style={{ viewTransitionName: current ? `project-image-${slug}` : undefined }}
+              >
+                <Image
+                  src={src}
+                  alt={`${title} — ${screenshotLabels[src] ?? `Screenshot ${index + 1}`}`}
+                  fill
+                  sizes={portrait ? "(max-width: 479px) 78vw, (max-width: 639px) 50vw, 230px" : "(max-width: 768px) calc(100vw - 48px), 720px"}
+                  className="object-cover"
+                  preload={!portrait && index === 0}
+                />
+                <span className="absolute right-3 bottom-3 grid size-8 place-items-center rounded-lg bg-background/95 shadow-sm transition-opacity pointer-fine:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <ArrowsOutSimpleIcon size={17} aria-hidden />
+                </span>
+              </a>
+            </CarouselItem>
+          );
+        })}
+      </CarouselContent>
+      {multiple && (
         <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2">
           <CarouselPrevious className="static size-10 translate-y-0" />
-          <CarouselDots />
+          <CarouselDots caption={(selected && screenshotLabels[selected]) ?? title} />
           <CarouselNext className="static size-10 translate-y-0" />
         </div>
-      </Carousel>
-    </div>
+      )}
+
+      {/* The carousel handles left/right arrows for both views. */}
+      <dialog
+        ref={dialog}
+        data-portrait={portrait || undefined}
+        aria-label={`${title} screenshots`}
+        className="screenshot-viewer m-auto w-[96vw] max-w-none overflow-hidden rounded-xl bg-background text-foreground shadow-xl backdrop:bg-black/75"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+        onClose={() => {
+          setOpen(false);
+          setZoom(false);
+          activeLink.current?.focus({ preventScroll: true });
+        }}
+      >
+        <div className="flex items-center gap-1 px-2 py-1.5">
+          <button type="button" className="icon-link" aria-label="Close viewer" onClick={() => dialog.current?.close()}>
+            <XIcon size={19} />
+          </button>
+          <span className="ml-1 flex-1 text-sm tabular-nums" aria-live="polite">
+            {title} {multiple && `· ${selectedIndex + 1} / ${pictures.length}`}
+          </span>
+          <button type="button" className="icon-link" aria-label={zoom ? "Zoom out" : "Zoom in"} onClick={() => setZoom(!zoom)}>
+            {zoom ? <MagnifyingGlassMinusIcon size={19} /> : <MagnifyingGlassPlusIcon size={19} />}
+          </button>
+          {multiple && (
+            <>
+              <button type="button" className="icon-link" aria-label="Previous screenshot" onClick={scrollPrev}>
+                <ArrowLeftIcon size={19} />
+              </button>
+              <button type="button" className="icon-link" aria-label="Next screenshot" onClick={scrollNext}>
+                <ArrowRightIcon size={19} />
+              </button>
+            </>
+          )}
+        </div>
+        {open && selected && (
+          <div
+            key={selectedIndex}
+            tabIndex={zoom ? 0 : undefined}
+            role="region"
+            aria-label="Screenshot details"
+            className="max-h-[calc(90dvh-4rem)] overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+          >
+            <Image
+              src={selected}
+              alt={`${title} — ${screenshotLabels[selected] ?? `Screenshot ${selectedIndex + 1}`}`}
+              width={portrait ? 1080 : 1920}
+              height={portrait ? 2070 : 1080}
+              unoptimized
+              loading="eager"
+              className={cn(
+                "h-auto w-full",
+                portrait && !zoom && "max-h-[calc(90dvh-4rem)] object-contain",
+                zoom && "max-w-none",
+                zoom && (portrait ? "w-[200%]" : "w-[max(1200px,160vw)]"),
+              )}
+            />
+          </div>
+        )}
+      </dialog>
+    </>
+  );
+}
+
+export function ProjectCarousel({ images = [], image, title, slug, portrait = false }: ProjectCarouselProps) {
+  const pictures = Array.from(new Set(image ? [image, ...images] : images));
+  if (!pictures.length) return null;
+
+  return (
+    <Carousel
+      aria-label={`${title} screenshots`}
+      opts={{ align: "start", loop: pictures.length > 1, watchDrag: pictures.length > 1 }}
+      className="mb-12 w-full"
+    >
+      <Gallery pictures={pictures} title={title} slug={slug} portrait={portrait} />
+    </Carousel>
   );
 }

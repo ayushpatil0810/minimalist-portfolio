@@ -4,10 +4,10 @@ import { useState, useRef, useEffect, useSyncExternalStore, type FormEvent } fro
 import {
   CheckIcon,
   CopyIcon,
-  EnvelopeSimpleIcon,
   PaperPlaneTiltIcon,
 } from "@phosphor-icons/react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Monogram } from "@/components/monogram";
+import styles from "./home.module.css";
 import { cn } from "@/lib/utils";
 import { depthOutlineButtonClasses } from "@/components/ui/depth-outline-button";
 import { LiquidTooltip } from "@/components/ui/liquid-tooltip";
@@ -28,7 +28,6 @@ const FIELD_CLASSES =
   "w-full rounded-xl border border-border bg-muted/40 px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground dark:bg-zinc-950/60";
 
 export function ContactForm() {
-  const reducedMotion = Boolean(useReducedMotion());
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const [submission, setSubmission] = useState<Submission>({ state: "idle", message: "" });
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -39,6 +38,12 @@ export function ContactForm() {
     requestRef.current?.abort();
     requestRef.current = null;
   }, []);
+
+  useEffect(() => {
+    if (!copyStatus) return;
+    const timer = window.setTimeout(() => setCopyStatus(""), 3000);
+    return () => window.clearTimeout(timer);
+  }, [copyStatus]);
 
   async function handleCopyEmail() {
     try {
@@ -122,79 +127,39 @@ export function ContactForm() {
   }
 
   return (
-    <motion.section
+    <section
       id="contact"
       tabIndex={-1}
       aria-labelledby="contact-heading"
-      initial={reducedMotion ? false : { y: 5 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={
-        reducedMotion
-          ? { duration: 0.2 }
-          : { type: "spring", bounce: 0, duration: 0.5 }
-      }
-      className="mb-20 scroll-mt-24 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+      className="home-section scroll-mt-24 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
     >
-      <div className="flex items-center justify-between gap-4 mb-6">
-        <h2 id="contact-heading" className="text-[0.72rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
-          Get in Touch
-        </h2>
-      </div>
-
-      <div className={cn("grid grid-cols-1 items-start gap-8 md:gap-10", CONTACT_KEY && "md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]")}>
-        {/* Left: editorial copy + tactile email actions */}
-        <div className="flex flex-col gap-4">
-          <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
-            Let&apos;s build something.
-          </h3>
-
-          <p className="text-[0.9rem] leading-relaxed text-muted-foreground">
-            Have a project in mind, a question about my work, or just want to
-            chat? {CONTACT_KEY ? "Drop a message here or reach out directly by email." : "Send me an email."}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <a
-              href={`mailto:${EMAIL_ADDRESS}`}
-              className={depthOutlineButtonClasses(
-                "sm",
-                "h-auto min-h-10 min-w-0 max-w-full px-3.5 py-2 text-left font-mono text-[0.74rem] font-normal text-foreground/85 dark:text-zinc-200 active:scale-[0.97]"
+      <div className={cn("grid items-start gap-8", CONTACT_KEY && "md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]")}>
+        <div className={styles.contact}>
+          <h2 id="contact-heading">Get in touch</h2>
+          {CONTACT_KEY && <p className="mt-3 text-sm text-muted-foreground">Send a message here or email me directly.</p>}
+          <div className={styles.address}>
+            <a href={`mailto:${EMAIL_ADDRESS}`}>
+              {EMAIL_ADDRESS}
+              {!CONTACT_KEY && (
+                <span className={styles.envelope} aria-hidden>
+                  <span><Monogram width={36} ink="#222" /></span>
+                </span>
               )}
-            >
-              <EnvelopeSimpleIcon
-                size={15}
-                className="shrink-0 text-muted-foreground"
-              />
-              <span className="min-w-0 wrap-anywhere">{EMAIL_ADDRESS}</span>
             </a>
-
             <LiquidTooltip
               text={copyStatus === "Email address copied." ? "Copied" : "Copy email"}
               placement="top"
             >
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                aria-label="Copy email address"
-                className={depthOutlineButtonClasses(
-                  "sm",
-                  "size-10 px-0 text-muted-foreground dark:text-muted-foreground active:scale-[0.95]"
-                )}
-              >
+              <button type="button" onClick={handleCopyEmail} aria-label="Copy email address" className="icon-link cursor-pointer">
                 {copyStatus === "Email address copied." ? (
-                  <CheckIcon
-                    size={14}
-                    weight="bold"
-                    className="text-emerald-600 dark:text-emerald-400"
-                  />
+                  <CheckIcon size={17} weight="bold" className="text-emerald-600 dark:text-emerald-400" />
                 ) : (
-                  <CopyIcon size={14} />
+                  <CopyIcon size={17} />
                 )}
               </button>
             </LiquidTooltip>
           </div>
-          <p role="status" className="text-xs text-muted-foreground">{copyStatus}</p>
+          <p role="status" className="min-h-4 text-xs text-muted-foreground">{copyStatus}</p>
         </div>
 
         {CONTACT_KEY && (
@@ -261,6 +226,6 @@ export function ContactForm() {
           </form>
         )}
       </div>
-    </motion.section>
+    </section>
   );
 }

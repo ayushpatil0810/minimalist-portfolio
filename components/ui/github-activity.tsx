@@ -305,7 +305,7 @@ const ContributionGrid = ({
     >
       {showMonths && (
         <motion.div
-          className="flex justify-center"
+          className="flex justify-between"
           style={{ gap, marginBottom: gap }}
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -331,7 +331,7 @@ const ContributionGrid = ({
       )}
 
       <div
-        className="flex justify-center overflow-hidden py-0.5 px-0.5 -mx-0.5"
+        className="flex justify-between overflow-hidden py-0.5 px-0.5 -mx-0.5"
         style={{ gap }}
         onPointerLeave={() => setHovered(undefined)}
       >
@@ -448,7 +448,7 @@ const GitHubActivity = ({
     <div
       data-slot="github-activity"
       className={cn(
-        "relative max-w-full overflow-hidden rounded-2xl bg-white p-5 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)]",
+        "relative max-w-full overflow-hidden rounded-xl border border-border bg-card p-5",
         className,
       )}
       style={{ width, ...style }}

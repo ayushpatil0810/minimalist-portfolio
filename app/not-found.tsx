@@ -15,7 +15,6 @@ export default function NotFound() {
         <div aria-hidden="true" className="pointer-events-none mb-4 select-none">
           <span
             className="text-[clamp(3.5rem,min(18vw,15svh),10rem)] font-bold leading-none tracking-tighter text-muted-foreground/70"
-            style={{ fontFamily: "var(--font-syne)" }}
           >
             404
           </span>

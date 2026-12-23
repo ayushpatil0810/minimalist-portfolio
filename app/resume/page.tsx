@@ -3,11 +3,6 @@ import { ResumePreview } from "@/components/resume-preview";
 import Link from "next/link";
 import { depthOutlineButtonClasses } from "@/lib/button-classes";
 import { resumeURL } from "@/config/resume";
-import {
-  ArrowUpRightIcon,
-  ArrowLeftIcon,
-  DownloadSimpleIcon,
-} from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import { defaultSocialImage, siteOrigin } from "@/config/site";
 
@@ -35,11 +30,10 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <div className="flex-1 bg-background text-foreground transition-colors duration-500 font-sans flex flex-col">
+    <div className="flex-1 bg-background text-foreground font-sans flex flex-col">
       <main id="main-content" tabIndex={-1} className="max-w-3xl w-full mx-auto px-6 pt-8 flex flex-col gap-4 flex-1">
-        <Link href="/" className={depthOutlineButtonClasses("sm", "w-fit gap-1.5 font-mono lowercase font-normal")}>
-          <ArrowLeftIcon size={13} aria-hidden />
-          <span>home</span>
+        <Link href="/" className="section-link w-fit">
+          Home
         </Link>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2">
@@ -56,8 +50,7 @@ export default function ResumePage() {
                 "primary",
               )}
             >
-              <DownloadSimpleIcon size={14} />
-              <span>Download résumé PDF</span>
+              Download PDF
             </a>
             <a
               href={resumeURL}
@@ -68,14 +61,13 @@ export default function ResumePage() {
                 "px-4 font-medium active:scale-[0.97]",
               )}
             >
-              <span>Open résumé PDF</span>
-              <ArrowUpRightIcon size={13} />
+              Open PDF
             </a>
           </div>
         </div>
 
         <ResumePreview />
-        <a href="#main-content" className="hidden w-fit self-end rounded-sm text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground md:inline-flex">
+        <a href="#main-content" className="hidden w-fit self-end rounded-sm text-sm text-muted-foreground hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground md:inline-flex">
           Back to top
         </a>
       </main>

@@ -1,32 +1,19 @@
-## The Idea
+## The problem
 
-Most developer profile tools take themselves way too seriously. **GitHub Profile Roaster** was built as a fun side project that takes any GitHub username, inspects their public profile and repositories, and hands them a witty roast powered by **Gemini AI**.
+A generic prompt tends to produce jokes that could apply to any developer. A recognizable roast needs specific details, such as a contrast between the language a developer highlights in their bio and the languages in their repositories.
 
----
+## Key features
 
-## How It Works
+- **Username lookup.** Retrieve public profile information and repositories from a GitHub username.
+- **Activity analysis.** Identify patterns in the account’s language choices, project mix, and public activity.
+- **Personalized response.** Turn selected observations into a short roast displayed alongside the input form.
 
-Built with **Python**, **Flask**, and the **GitHub API**, the flow is intentionally lightweight:
+## Technical approach
 
-```mermaid
-flowchart LR
-  accTitle: GitHub Profile Roaster request flow
-  accDescr: Flask uses a submitted GitHub username to fetch public profile and repository metadata. Gemini turns that metadata into a personalized roast.
-  Input["GitHub Username"] --> Flask["Flask Backend"]
-  Flask --> GH["GitHub REST API"]
-  GH --> Meta["Profile & Repo Metadata"]
-  Meta --> Gemini["Gemini LLM Chain"]
-  Gemini --> Roast["Personalized Roast"]
-```
+A Flask endpoint requests profile and repository data from the GitHub REST API. It assembles a compact description of the account using the bio, repository counts, language information, and activity. Gemini uses this material to write the response.
 
-1. **Fetch Metadata**: Pulls public profile details, repository counts, languages, and activity from the GitHub API.
-2. **Score & Analyze**: Feeds the structured metadata into a Gemini LLM chain to highlight patterns (like abandoned side projects, commit habits, or bio clichés).
-3. **Generate Roast**: Returns a concise, personalized roast directly in the browser.
+The browser receives the final text through a simple HTML and CSS interface. The server handles both the GitHub requests and the model interaction.
 
----
+## Engineering challenge
 
-## Takeaway
-
-> "Leveraged LLM chaining to dynamically score and analyze repository metadata."
-
-A simple Flask + LLM pipeline is all it takes to turn dry API metadata into something genuinely entertaining.
+A list of repositories gives the model plenty of facts but little direction about which ones make a good joke. The prompt splits the work into two steps. The first looks for patterns in the data, and the second turns a selected observation into a punchline.

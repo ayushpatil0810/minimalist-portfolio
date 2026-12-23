@@ -88,6 +88,9 @@ function Carousel({
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
+      // Keep the arrow keys available for panning a focused, zoomed image.
+      const target = event.target;
+      if (target instanceof HTMLElement && target.scrollWidth > target.clientWidth && target.tabIndex === 0) return;
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         scrollPrev();
@@ -245,7 +248,7 @@ function CarouselNext({
   );
 }
 
-function CarouselDots({ className }: { className?: string }) {
+function CarouselDots({ className, caption }: { className?: string; caption?: string }) {
   const { scrollSnaps, selectedIndex, scrollTo } = useCarousel();
 
   if (scrollSnaps.length <= 1) return null;
@@ -267,8 +270,8 @@ function CarouselDots({ className }: { className?: string }) {
           )} />
         </button>
       ))}
-      <span className="mt-1 w-full text-center text-xs font-mono tabular-nums text-muted-foreground" role="status">
-        Slide {selectedIndex + 1} of {scrollSnaps.length}
+      <span className="mt-1 w-full text-center text-xs tabular-nums text-muted-foreground" role="status">
+        {caption ? `${caption} · ` : "Slide "}{selectedIndex + 1} of {scrollSnaps.length}
       </span>
     </div>
   );
