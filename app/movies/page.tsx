@@ -1,12 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { defaultSocialImage, siteOrigin } from "@/config/site";
-import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
 import { moviesData } from "@/config/movies";
 import { MoviesView } from "@/components/movies-view";
 import { SiteFooter } from "@/components/site-footer";
 import { GoToTop } from "@/components/go-to-top";
-import { depthOutlineButtonClasses } from "@/lib/button-classes";
 import { FadeUp } from "@/components/about-animations";
 
 export const metadata: Metadata = {
@@ -35,17 +33,8 @@ export default function MoviesPage() {
   return (
     <div className="flex-1 bg-background text-foreground">
       <main id="main-content" tabIndex={-1} className="max-w-3xl mx-auto px-6 pt-10">
-        <div className="mb-8">
-          <Link
-            href="/about"
-            className={depthOutlineButtonClasses(
-              "sm",
-              "gap-1.5 font-mono lowercase font-normal text-muted-foreground dark:text-muted-foreground active:scale-[0.97]",
-            )}
-          >
-            <ArrowLeftIcon size={13} />
-            <span>about</span>
-          </Link>
+        <div className="mb-5">
+          <Link href="/about" className="section-link">About</Link>
         </div>
 
         <FadeUp className="mb-10">

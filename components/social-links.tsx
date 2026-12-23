@@ -3,7 +3,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { socials } from "@/config/socials";
-import { depthOutlineButtonClasses } from "@/components/ui/depth-outline-button";
 import { LiquidTooltip } from "@/components/ui/liquid-tooltip";
 import { GitHubMark } from "@/components/github-mark";
 
@@ -41,33 +40,28 @@ const socialBrandIcons: Record<string, ReactNode> = {
   ),
 };
 
-/** Monochrome social icon buttons with shared DepthOutlineButton surface and LiquidTooltip. */
 export function SocialLinks({
   tooltipPlacement = "top",
-  children,
+  includeEmail = true,
 }: {
   tooltipPlacement?: "top" | "bottom";
-  children?: ReactNode;
+  includeEmail?: boolean;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {socials.slice(0, 4).map(({ href, icon: Icon, label }) => (
+    <div className="social-links flex flex-wrap items-center">
+      {socials.slice(includeEmail ? 0 : 1, 4).map(({ href, icon: Icon, label }) => (
         <LiquidTooltip key={label} text={label} placement={tooltipPlacement}>
           <Link
             href={href}
             target={href.startsWith("http") ? "_blank" : undefined}
             rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
             aria-label={label}
-            className={depthOutlineButtonClasses(
-              "sm",
-              "size-10 shrink-0 px-0 text-muted-foreground dark:text-muted-foreground active:scale-[0.97]"
-            )}
+            className="icon-link"
           >
             {socialBrandIcons[label] ?? <Icon size={15} />}
           </Link>
         </LiquidTooltip>
       ))}
-      {children}
     </div>
   );
 }

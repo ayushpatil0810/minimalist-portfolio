@@ -57,7 +57,9 @@ export function Mermaid({ chart, children }: MermaidProps) {
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: "strict",
-          theme: isDark ? "dark" : "neutral",
+          theme: "base",
+          themeCSS: ".node rect { filter: none !important; }",
+          flowchart: { nodeSpacing: 20, rankSpacing: 32, padding: 9, curve: "basis" },
           themeVariables: isDark
             ? {
                 darkMode: true,
@@ -79,7 +81,7 @@ export function Mermaid({ chart, children }: MermaidProps) {
                 secondaryColor: "#fafafa",
                 tertiaryColor: "#ffffff",
               },
-          fontFamily: "var(--font-jetbrains-mono), monospace",
+          fontFamily: "var(--font-portfolio-sans), sans-serif",
         });
 
         // Unique ID per render to avoid Mermaid internal cache collisions
@@ -112,7 +114,7 @@ export function Mermaid({ chart, children }: MermaidProps) {
   }, [nearViewport, rawChart, resolvedTheme, diagramId]);
 
   return (
-    <figure ref={containerRef} className="not-prose my-6 min-w-0 rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.03),0_8px_20px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] sm:p-6 dark:bg-zinc-900/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.4),0_12px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.07)]">
+    <figure ref={containerRef} className="not-prose my-7 min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
       <figcaption className="mb-3 text-sm leading-relaxed text-muted-foreground">
         <p className="font-medium text-foreground">{title}</p>
         {description && <p className="mt-1">{description}</p>}

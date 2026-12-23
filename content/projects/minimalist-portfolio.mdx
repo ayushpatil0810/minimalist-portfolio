@@ -1,17 +1,19 @@
-## Intentional Restraint
+## The problem
 
-This very site, built with **Next.js**, **TypeScript**, **React**, **Tailwind CSS**, and deployed on **Vercel**, is designed around typography, whitespace, and meaningful motion rather than visual clutter.
+Recruiters often need to assess a project quickly, while engineers may want to understand an implementation decision in depth. Both audiences need to find the relevant information without reading an entire repository.
 
----
+## Key features
 
-## Design & Technical Choices
+- **Project browsing.** Filter the archive by specialty and review the technologies used in each project.
+- **Technical case studies.** Read a project summary, inspect available screenshots, and follow links to the source or live site.
+- **Accessible navigation.** Use the keyboard to browse screenshot galleries, zoom in, and return to the original position.
 
-- **Asymmetric, Minimalist Layout**: Keeps focus on the work, writing, and signal rather than decorative chrome.
-- **MDX-Driven Case Studies**: Project pages are written as freeform `.mdx` articles with Tailwind Typography, `rehype-slug` heading anchors, and theme-aware **Mermaid** diagrams, pre-rendered as static HTML for speed and SEO.
-- **Subtle Motion**: Uses restrained transitions and micro-interactions that support navigation without getting in the way.
+## Technical approach
 
----
+Next.js generates a static page for each project. A typed project record supplies the title, summary, technology list, and external links. MDX files hold the longer explanations, keeping the writing separate from the shared page layout.
 
-## Philosophy
+The site uses server components for page content and client components for interactions such as filtering, switching themes, and inspecting screenshots.
 
-> "Focused on an intentional, asymmetric design to reflect a backend engineer's aesthetic."
+## Engineering challenge
+
+A screenshot viewer needs to support both slide navigation and close inspection on a small screen. The gallery uses arrow keys to change slides until the image is enlarged. In the zoomed view, the same keys pan the image. Closing the dialog returns focus to the selected screenshot.

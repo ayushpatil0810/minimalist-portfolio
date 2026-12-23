@@ -1,72 +1,36 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { SunIcon, MoonIcon } from "@phosphor-icons/react";
-import { useSyncExternalStore } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { EASE_OUT } from "@/lib/ease";
-import { LiquidTooltip } from "@/components/ui/liquid-tooltip";
+import { useId, useSyncExternalStore } from "react";
+import styles from "./nav.module.css";
 
-const emptySubscribe = () => () => {};
-const useIsMounted = () =>
-  useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
+const subscribe = () => () => {};
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const mounted = useIsMounted();
-  const reducedMotion = Boolean(useReducedMotion());
-
-  if (!mounted) return <span className="size-10 shrink-0" aria-hidden="true" />;
-
-  const isDark = resolvedTheme === "dark";
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
+  const mask = useId();
+  const next = ready && resolvedTheme === "dark" ? "light" : "dark";
 
   return (
-    <LiquidTooltip
-      text={isDark ? "Light mode" : "Dark mode"}
-      placement="bottom"
+    <button
+      type="button"
+      className={styles.theme}
+      aria-label={`Switch to ${next} theme`}
+      onClick={() => setTheme(next)}
     >
-      <button
-        type="button"
-        onClick={() => setTheme(isDark ? "light" : "dark")}
-        className="size-10 rounded-lg text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/5 dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/10 active:scale-[0.95] transition-[transform,color,background-color] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none flex items-center justify-center relative overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-zinc-100"
-        aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={isDark ? "dark" : "light"}
-            initial={
-              reducedMotion
-                ? { opacity: 0 }
-                : {
-                    opacity: 0,
-                    scale: 0.85,
-                    rotate: isDark ? -20 : 20,
-                  }
-            }
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            exit={
-              reducedMotion
-                ? { opacity: 0 }
-                : {
-                    opacity: 0,
-                    scale: 0.85,
-                    rotate: isDark ? 20 : -20,
-                  }
-            }
-            transition={{
-              duration: reducedMotion ? 0.1 : 0.16,
-              ease: EASE_OUT,
-            }}
-            className="flex items-center justify-center"
-          >
-            {isDark ? <SunIcon size={16} /> : <MoonIcon size={16} />}
-          </motion.span>
-        </AnimatePresence>
-      </button>
-    </LiquidTooltip>
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden>
+        <mask id={mask}>
+          <rect width="32" height="32" fill="white" />
+          <circle className={styles.eclipse} cx="23" cy="9" r="10" fill="black" />
+        </mask>
+        <circle className={styles.sun} cx="16" cy="16" r="10.5" mask={`url(#${mask})`} fill="currentColor" />
+        <g className={styles.rays} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+          {Array.from({ length: 12 }, (_, i) => (
+            <path key={i} transform={`rotate(${i * 30} 16 16)`} d="M16 2.5V5.5" />
+          ))}
+        </g>
+      </svg>
+    </button>
   );
 }

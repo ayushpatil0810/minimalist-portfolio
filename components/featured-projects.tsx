@@ -1,41 +1,52 @@
 import Link from "next/link";
+import Image from "next/image";
 import { projectsData } from "@/config/projects";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { FeaturedCard } from "@/components/featured-card";
-import { depthOutlineButtonClasses } from "@/lib/button-classes";
+import { GitHubMark } from "@/components/github-mark";
+import styles from "./home.module.css";
 
 export function FeaturedProjects() {
-  const featured = projectsData.filter((p) => p.featured).slice(0, 2);
-
   return (
-    <section className="mb-24">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <h2 className="text-[0.72rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
-          Projects
-        </h2>
-
-        <Link
-          href="/projects"
-          className={depthOutlineButtonClasses(
-            "sm",
-            "group font-mono lowercase font-normal text-muted-foreground dark:text-muted-foreground",
-          )}
-        >
-          <span>all projects</span>
-          <span className="w-0 group-hover:w-3 opacity-0 group-hover:opacity-100 overflow-hidden transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] inline-flex items-center group-hover:ml-1">
-            <ArrowUpRightIcon
-              size={11}
-              className="shrink-0 -translate-x-1 group-hover:translate-x-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            />
-          </span>
+    <section aria-labelledby="selected-projects" className={styles.work}>
+      <div className={styles.heading}>
+        <h2 id="selected-projects">Selected work</h2>
+        <Link href="/projects" className="section-link">
+          All projects
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {featured.map((project, i) => (
-          <FeaturedCard key={project.slug} project={project} index={i} />
-        ))}
-      </div>
+      {projectsData.filter((project) => project.featured).map((project) => (
+        <article key={project.slug} className={styles.project}>
+          <div>
+            <h3>
+              <Link href={`/projects/${project.slug}`}>
+                {project.name}
+              </Link>
+            </h3>
+            <p>{project.description}</p>
+            <div className={styles.destinations}>
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Live site for ${project.name}`}>
+                  Live site
+                </a>
+              )}
+              {project.githubUrl && (
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`Source for ${project.name} on GitHub`}>
+                  <GitHubMark /> Source
+                </a>
+              )}
+            </div>
+          </div>
+
+          {project.image && (
+            <div className={styles.preview} aria-hidden>
+              {project.images?.[2] && (
+                <Image src={project.images[2]} width={480} height={270} sizes="220px" alt="" />
+              )}
+              <Image src={project.image} width={480} height={270} sizes="(max-width: 600px) 80vw, 260px" alt="" />
+            </div>
+          )}
+        </article>
+      ))}
     </section>
   );
 }

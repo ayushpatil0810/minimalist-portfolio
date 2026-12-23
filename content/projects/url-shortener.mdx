@@ -1,35 +1,19 @@
-## Overview
+## The problem
 
-A production-ready URL shortening backend service built with **Node.js**, **Express**, **TypeScript**, **PostgreSQL**, **Drizzle ORM**, and **Zod**. It lets users create, manage, and track shortened URLs through a secure REST API while keeping redirects fast.
+Links printed on a résumé or shared in a campaign can outlive their destination. An editable short code keeps the published address usable when the underlying page moves.
 
----
+## Key features
 
-## Architecture & Layering
+- **Custom links.** Choose a short code and update its destination without distributing a new URL.
+- **Click tracking.** Compare traffic from different placements by assigning a separate code to each one.
+- **Account management.** Verify email addresses, reset passwords, and manage authenticated sessions.
 
-The codebase follows a strict separation of concerns so validation, business logic, and HTTP handling stay decoupled and easy to test:
+## Technical approach
 
-```mermaid
-flowchart LR
-  accTitle: URL shortener request flow
-  accDescr: A client request passes authentication, rate limiting and validation before controllers and services read or write PostgreSQL.
-  Req["Client Request"] --> MW["Auth & Rate-Limit Middleware"]
-  MW --> Val["Zod Validation"]
-  Val --> Ctrl["Controllers"]
-  Ctrl --> Svc["Services"]
-  Svc --> DB[("PostgreSQL + Drizzle ORM")]
-```
+The Express API separates public redirects from authenticated link management. A redirect resolves the short code in PostgreSQL, records a click, and returns the destination to the browser.
 
-### Key Capabilities
+For management requests, middleware checks authentication and request limits. Zod validates the input before a controller passes it to the service layer. Drizzle handles the database queries.
 
-- **Constant-Time Redirects**: Redirect lookups are optimized to minimize database load and resolve short codes quickly.
-- **Custom Short Codes & Analytics**: Users can define custom slugs, manage existing links, and track click analytics.
-- **Complete Auth Ecosystem**: Includes email verification, JWT-based access and refresh tokens, token rotation, password reset workflows, and secure logout.
-- **Hardened API Surface**: Combines strict Zod input validation, token rotation, and rate limiting to reduce common attack vectors.
+## Engineering challenge
 
----
-
-## Outcome
-
-> "Optimized redirects for constant-time lookup and reduced database load."
-
-A clean, maintainable TypeScript backend that handles authentication, link management, analytics tracking, and high-performance redirection inside a single cohesive service.
+Following a link is a frequent, simple operation. Editing the same link requires additional checks. Keeping those paths separate lets visitors open a public link without an account while maintaining access controls for changes to the destination.

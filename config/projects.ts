@@ -1,9 +1,12 @@
+export const categories = ["AI & ML", "Full stack", "Backend", "Mobile"] as const;
+export type Category = (typeof categories)[number];
+
 export type Project = {
   slug: string;
   name: string;
   description: string;
-  longDescription?: string;
-  insight?: string;
+  longDescription: string;
+  validation?: string;
   liveUrl?: string;
   githubUrl?: string;
   tech: string[];
@@ -12,10 +15,9 @@ export type Project = {
   /** Array of project screenshots for carousel display */
   images?: string[];
   /** Year the project was built */
-  year?: string;
-  /** Category/type label */
-  category?: string;
-  /** Whether to feature prominently on home/projects page */
+  year: string;
+  categories: Category[];
+  /** Whether to include in Selected work on the homepage */
   featured?: boolean;
 };
 
@@ -23,15 +25,13 @@ export const projectsData: Project[] = [
   {
     slug: "mentis-ai",
     name: "Mentis AI",
-    category: "AI • Full Stack",
+    categories: ["AI & ML", "Full stack"],
     year: "2026",
     featured: true,
     description:
-      "Chat across AI models with your own encrypted keys and built-in web search.",
+      "A chat workspace for switching between GPT, Claude, and Gemini within a single conversation.",
     longDescription:
-      "Mentis AI is a full stack AI workspace built with Next.js 16, Vercel AI SDK, Better Auth, and PostgreSQL. Users can interact with OpenAI, Anthropic, and Gemini models using encrypted keys, streaming responses, server tools (Web Search, URL Reader, Calculator, Search), conversation branching, and PDF or Markdown exporting.",
-    insight:
-      "Designed with a decoupled provider architecture, server tool execution engine, and dynamic key injection with AES 256 encryption.",
+      "Mentis AI brings GPT, Claude, and Gemini into a single chat. Users connect their own API keys, switch providers mid-conversation, and branch from an earlier message to compare answers.",
     liveUrl: "https://mentis.ayushpatil.in",
     githubUrl: "https://github.com/ayushpatil0810/mentis-ai",
     tech: [
@@ -46,7 +46,7 @@ export const projectsData: Project[] = [
       "Gemini API",
       "Vercel",
     ],
-    image: "/projects/mentis-ai/mentis-ai-1.png",
+    image: "/projects/mentis-ai/mentis-ai-2.png",
     images: [
       "/projects/mentis-ai/mentis-ai-1.png",
       "/projects/mentis-ai/mentis-ai-2.png",
@@ -60,15 +60,13 @@ export const projectsData: Project[] = [
   {
     slug: "endpnt",
     name: "endpnt",
-    category: "Full Stack Product",
+    categories: ["Full stack"],
     year: "2026",
     featured: true,
     description:
-      "Share one developer profile that pulls in your code, writing, and coding activity.",
+      "A developer profile that brings together repositories, coding activity, and published articles.",
     longDescription:
-      "endpnt is a developer-first portfolio and link-in-bio platform that centralizes a developer's digital identity into a single customizable profile. It integrates with GitHub, LeetCode, Dev.to, Medium, and Hashnode to automatically surface technical contributions and content.",
-    insight:
-      "Designed around reusable profile schemas instead of hardcoded sections.",
+      "endpnt builds a public developer profile from connected accounts. Developers choose which sections to display, and the page pulls in recent work and tracks visits and link clicks.",
     liveUrl: "https://endpnt.vercel.app",
     githubUrl: "https://github.com/ayushpatil0810/endpnt",
     tech: [
@@ -78,7 +76,7 @@ export const projectsData: Project[] = [
       "NeonDB",
       "BetterAuth",
       "Shadcn",
-      "Tailwind",
+      "Tailwind CSS",
       "Vercel",
     ],
     image: "/projects/endpnt.png",
@@ -86,13 +84,13 @@ export const projectsData: Project[] = [
   {
     slug: "flux-ai-research-workspace",
     name: "Flux",
-    category: "AI & Knowledge Management",
+    categories: ["AI & ML"],
     year: "2026",
     featured: false,
     description:
-      "Turn your research sources into cited answers, flashcards, and mind maps.",
+      "A research workspace for searching documents, web pages, and video transcripts together.",
     longDescription:
-      "How I built background ingestion, retrieval, and cross-session memory into a research workspace.",
+      "Flux lets researchers ask questions across documents, articles, notes, and videos. Each answer links back to the supporting material so readers can check the original passage in context.",
     githubUrl: "https://github.com/ayushpatil0810/flux_lm",
     tech: [
       "Next.js",
@@ -114,14 +112,24 @@ export const projectsData: Project[] = [
   {
     slug: "attendly",
     name: "Attendly",
-    category: "Mobile Application",
+    categories: ["Mobile"],
     year: "2026",
     featured: false,
     description:
-      "Track classes offline and see how many sessions you can safely miss.",
+      "An offline attendance tracker that forecasts how missed classes affect a semester target.",
     longDescription:
-      "How I turned attendance rules into a Flutter app that tracks lectures and labs separately.",
+      "Attendly helps students track lectures and labs on their phones. It calculates how many sessions they can miss or need to attend to reach a target, even when lectures and labs carry different weights.",
+    validation:
+      "The Flutter suite spans 57 test files covering attendance calculations, widgets, and end-to-end flows. GitHub Actions runs static analysis and the tests before building the Android package.",
     githubUrl: "https://github.com/ayushpatil0810/attendly",
+    images: [
+      "/projects/attendly/overview.png",
+      "/projects/attendly/subjects.png",
+      "/projects/attendly/log.png",
+      "/projects/attendly/history.png",
+      "/projects/attendly/analytics.png",
+      "/projects/attendly/settings.png",
+    ],
     tech: [
       "Flutter",
       "Dart",
@@ -136,30 +144,26 @@ export const projectsData: Project[] = [
   {
     slug: "url-shortener",
     name: "URL Shortener Service",
-    category: "Backend",
+    categories: ["Backend"],
     year: "2026",
     featured: false,
     description:
-      "Create custom short URLs and track clicks through a Node.js REST API.",
+      "A REST API for managing custom short links, redirecting visitors, and tracking clicks.",
     longDescription:
-      "A production-ready URL shortening backend service that enables users to create, manage, and track shortened URLs through a secure REST API. The system supports custom short codes, click analytics, URL management, and high-performance redirection.",
-    insight:
-      "Optimized redirects for constant-time lookup and reduced database load.",
+      "The service turns long URLs into editable short links. Account holders can change a destination after a link has been shared and track clicks separately for each short code.",
     githubUrl: "https://github.com/ayushpatil0810/url-shortner-backend",
-    tech: ["Node.js", "TypeScript", "Drizzle", "Zod", "Express.js"],
+    tech: ["Node.js", "TypeScript", "Drizzle", "Zod", "Express.js", "PostgreSQL"],
   },
   {
     slug: "github-profile-roaster",
     name: "GitHub Profile Roaster",
-    category: "AI / Fun",
+    categories: ["AI & ML"],
     year: "2025",
     featured: false,
     description:
-      "Get a Gemini-generated roast based on your public GitHub profile and repos.",
+      "A Flask app that turns public GitHub activity into a personalized comedy roast.",
     longDescription:
-      "A lightweight web app that takes any GitHub username, pulls repository and profile metadata via the GitHub API, and feeds it into a Gemini LLM chain to produce a witty, personalized roast of the developer.",
-    insight:
-      "Leveraged LLM chaining to dynamically score and analyze repository metadata.",
+      "GitHub Profile Roaster generates a short, humorous critique of a public developer profile. It uses the account’s bio, programming languages, and repository activity to give Gemini specific material for each response.",
     liveUrl: "https://githubprofileroaster.onrender.com",
     githubUrl: "https://github.com/ayushpatil0810/github-profile-roaster",
     tech: ["HTML", "CSS", "Python", "Flask", "GitHub", "Gemini API"],
@@ -167,15 +171,15 @@ export const projectsData: Project[] = [
   {
     slug: "minimalist-portfolio",
     name: "Minimalist Portfolio",
-    category: "Frontend",
+    categories: ["Full stack"],
     year: "2026",
     featured: false,
     description:
-      "A Next.js portfolio for my projects and case studies.",
+      "A personal website with a filterable project archive, case studies, and a résumé.",
     longDescription:
-      "This very site, built with intentional restraint. The design philosophy centers on typography, whitespace, and meaningful motion over decoration.",
-    insight:
-      "Focused on an intentional, asymmetric design to reflect a backend engineer's aesthetic.",
+      "This portfolio gives recruiters a short route from a project summary to its technical decisions, source code, and live deployment. A shared page layout keeps case studies consistent as the collection grows.",
+    validation:
+      "Browser checks cover project filters, keyboard navigation, screenshot controls, and layouts from 320 to 1,440 pixels wide.",
     liveUrl: "https://ayushpatil.in",
     githubUrl: "https://github.com/ayushpatil0810/minimalist-portfolio",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "React", "Vercel"],
