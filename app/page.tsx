@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
-import { ContactForm } from "@/components/contact-form";
+import { ContactSection } from "@/components/contact-section";
 import { SiteFooter } from "@/components/site-footer";
 import { GoToTop } from "@/components/go-to-top";
 import { GithubActivity } from "@/components/github-activity";
@@ -49,7 +49,7 @@ export default function HomePage() {
         <FeaturedProjects />
         <Experience />
         <GithubActivity />
-        <ContactForm />
+        <ContactSection />
       </main>
       <SiteFooter />
       <GoToTop />

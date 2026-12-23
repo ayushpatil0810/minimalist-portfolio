@@ -216,10 +216,6 @@
   @apply font-mono text-xs text-muted-foreground;
 }
 
-@utility field-label {
-  @apply text-[0.8125rem] font-medium text-foreground;
-}
-
 @utility static-tag {
   @apply inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-lg border border-border/60 bg-muted/40 px-2.5 py-1.5 font-mono text-xs leading-snug text-foreground;
 }

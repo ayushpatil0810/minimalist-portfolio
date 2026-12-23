@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
       scriptSrc,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://upload.wikimedia.org",
-      "connect-src 'self' https://api.web3forms.com https://github-contributions-api.jogruber.de https://va.vercel-scripts.com https://cdn.vercel-insights.com",
+      "connect-src 'self' https://github-contributions-api.jogruber.de https://va.vercel-scripts.com https://cdn.vercel-insights.com",
       "font-src 'self' data:",
       "frame-src blob: https://drive.google.com",
       "frame-ancestors 'none'",

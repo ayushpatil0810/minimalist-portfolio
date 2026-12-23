@@ -50,7 +50,7 @@ bun run dev
 
 Open [localhost:3000](http://localhost:3000). The build downloads the configured Google Fonts through `next/font`, so the build environment needs access to Google Fonts.
 
-For the contact form, set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in `.env.local` and in the deployment's build environment. Web3Forms access keys are public form routing identifiers. Use a test recipient and check the provider's spam and domain settings before sending a verification message. Without a key, the page displays direct email and copy-email actions. Analytics and Speed Insights load when Vercel's `VERCEL` environment variable is set to `1`.
+The contact section provides an email link and a copy-email button. Analytics and Speed Insights load when Vercel's `VERCEL` environment variable is set to `1`.
 
 Run the production checks before deploying.
 
