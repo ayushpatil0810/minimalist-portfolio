@@ -28,11 +28,11 @@ export default function Error({
         </div>
 
         {/* Message */}
-        <div className="mb-6 flex max-w-md flex-col gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight">
+        <div className="mb-8 flex max-w-lg flex-col gap-4">
+          <h1>
             Something went wrong
           </h1>
-          <p className="text-muted-foreground text-[0.9rem] leading-relaxed">
+          <p className="page-intro text-muted-foreground">
             This page couldn&apos;t load. Try again or return to the homepage.
           </p>
         </div>

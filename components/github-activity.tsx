@@ -4,7 +4,7 @@ const USERNAME = "ayushpatil0810";
 
 export function GithubActivity() {
   return (
-    <section className="home-section" aria-labelledby="github-heading">
+    <section aria-labelledby="github-heading">
       <div className="section-heading">
         <h2 id="github-heading">GitHub activity</h2>
         <a

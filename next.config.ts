@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob: https://upload.wikimedia.org",
       "connect-src 'self' https://api.web3forms.com https://github-contributions-api.jogruber.de https://va.vercel-scripts.com https://cdn.vercel-insights.com",
       "font-src 'self' data:",
-      "frame-src blob:",
+      "frame-src blob: https://drive.google.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",

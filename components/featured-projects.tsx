@@ -7,7 +7,7 @@ import styles from "./home.module.css";
 export function FeaturedProjects() {
   return (
     <section aria-labelledby="selected-projects" className={styles.work}>
-      <div className={styles.heading}>
+      <div className="section-heading">
         <h2 id="selected-projects">Selected work</h2>
         <Link href="/projects" className="section-link">
           All projects

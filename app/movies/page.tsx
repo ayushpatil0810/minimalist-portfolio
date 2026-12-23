@@ -32,16 +32,12 @@ export const metadata: Metadata = {
 export default function MoviesPage() {
   return (
     <div className="flex-1 bg-background text-foreground">
-      <main id="main-content" tabIndex={-1} className="max-w-3xl mx-auto px-6 pt-10">
-        <div className="mb-5">
-          <Link href="/about" className="section-link">About</Link>
-        </div>
+      <main id="main-content" tabIndex={-1} className="portfolio-page detail-page">
+        <Link href="/about" className="section-link page-back">About</Link>
 
-        <FadeUp className="mb-10">
-          <h1 className="text-[2rem] md:text-[2.4rem] font-semibold tracking-[-0.03em] leading-[1.1] text-foreground mb-3">
-            Movies
-          </h1>
-          <p className="text-muted-foreground text-[0.95rem] leading-relaxed max-w-xl">
+        <FadeUp className="mb-9 sm:mb-12">
+          <h1>Movies</h1>
+          <p className="page-intro mt-3 text-muted-foreground">
             Films and shows I keep coming back to.
           </p>
         </FadeUp>

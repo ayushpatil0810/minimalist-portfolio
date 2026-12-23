@@ -4,7 +4,7 @@ import { FadeUp } from "@/components/about-animations";
 
 export function MoviesView({ movies }: { movies: Movie[] }) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 mb-14">
+    <div className="grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10">
       {movies.map((movie, index) => (
         <FadeUp key={movie.title} delay={0.04 * index} className="h-full">
           <article>
@@ -19,8 +19,8 @@ export function MoviesView({ movies }: { movies: Movie[] }) {
               />
             </div>
 
-            <div className="pt-3 pb-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-              <h2 className="text-[0.9rem] font-semibold tracking-tight text-foreground">
+            <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
+              <h2 className="text-[0.9375rem] font-semibold tracking-[-0.02em] text-balance sm:text-base">
                 {movie.title}
               </h2>
               <span className="text-xs font-mono tabular-nums text-muted-foreground shrink-0">

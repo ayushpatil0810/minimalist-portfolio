@@ -95,8 +95,8 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <div className="flex-1 bg-background text-foreground">
       <JsonLd data={projectSchema} />
-      <main id="main-content" tabIndex={-1} className={`${styles.study} max-w-3xl mx-auto px-6 pt-5 sm:pt-8`}>
-        <div className={styles.bar}>
+      <main id="main-content" tabIndex={-1} className={`portfolio-page detail-page ${styles.study}`}>
+        <div className={`page-back ${styles.bar}`}>
           <Link href="/projects" className="section-link">
             All projects
           </Link>
@@ -105,7 +105,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <header className={styles.overview}>
           <h1>{project.name}</h1>
-          <p>{project.longDescription}</p>
+          <p className="page-intro">{project.longDescription}</p>
           <ProjectLinks project={project} />
         </header>
 

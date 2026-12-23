@@ -40,7 +40,7 @@ export function ProjectsView({ projects }: { projects: Project[] }) {
           </button>
         ))}
       </div>
-      <div id="project-results">
+      <div id="project-results" className={styles.results}>
         {filtered.map((project) => (
           <motion.div
             key={project.slug}

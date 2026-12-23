@@ -9,30 +9,26 @@ import { Skills } from "@/components/skills-list";
 export function AboutContent() {
   return (
     <>
-      <section className="mb-12">
+      <section>
         <div className="section-heading">
-          <h1 className="text-[2rem] font-semibold leading-tight tracking-tight md:text-[2.4rem]">
-            {aboutData.title}
-          </h1>
+          <h1>{aboutData.title}</h1>
           <Link href="/resume" className="section-link">
             <FileTextIcon size={17} aria-hidden /> Resume
           </Link>
         </div>
-        <div className="max-w-[39rem] space-y-4 text-base leading-[1.8] text-foreground/85">
+        <div className="page-intro space-y-4 text-foreground/85">
           {aboutData.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
       </section>
 
-      <section className="home-section" aria-labelledby="skills">
-        <div className="section-heading">
-          <h2 id="skills">Skills</h2>
-        </div>
+      <section aria-labelledby="skills">
+        <h2 id="skills" className="mb-6">Skills</h2>
         <Skills categories={skillCategories} />
       </section>
 
-      <Link href="/movies" className="movie-link home-section flex flex-wrap items-center justify-between gap-6">
+      <Link href="/movies" className="movie-link flex flex-wrap items-center justify-between gap-6">
         <div className="min-w-0">
           <h2>Movies</h2>
           <p className="mt-2 text-sm text-muted-foreground">Films and shows I keep coming back to.</p>

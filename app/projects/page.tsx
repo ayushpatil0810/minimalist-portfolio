@@ -58,7 +58,7 @@ export default function ProjectsPage() {
   return (
     <div className="flex-1 bg-background text-foreground">
       <JsonLd data={projectsSchema} />
-      <main id="main-content" tabIndex={-1} className="max-w-3xl mx-auto px-6 pt-10">
+      <main id="main-content" tabIndex={-1} className="portfolio-page">
         <ProjectsView projects={projectsData} />
       </main>
       <SiteFooter />

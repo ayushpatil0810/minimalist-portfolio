@@ -21,11 +21,11 @@ export default function NotFound() {
         </div>
 
         {/* Message */}
-        <div className="mb-6 flex max-w-md flex-col gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight">
+        <div className="mb-8 flex max-w-lg flex-col gap-4">
+          <h1>
             Page not found
           </h1>
-          <p className="text-muted-foreground text-[0.9rem] leading-relaxed">
+          <p className="page-intro text-muted-foreground">
             This route doesn&apos;t exist. It might have been moved, deleted, or
             you may have mistyped the URL.
           </p>

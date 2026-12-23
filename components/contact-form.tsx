@@ -131,7 +131,7 @@ export function ContactForm() {
       id="contact"
       tabIndex={-1}
       aria-labelledby="contact-heading"
-      className="home-section scroll-mt-24 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+      className="scroll-mt-24 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
     >
       <div className={cn("grid items-start gap-8", CONTACT_KEY && "md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]")}>
         <div className={styles.contact}>

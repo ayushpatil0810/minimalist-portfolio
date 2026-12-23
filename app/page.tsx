@@ -44,7 +44,7 @@ export default function HomePage() {
     <div className="flex-1 bg-background text-foreground">
       <JsonLd data={personSchema} />
       <JsonLd data={websiteSchema} />
-      <main id="main-content" tabIndex={-1} className="max-w-3xl mx-auto px-6">
+      <main id="main-content" tabIndex={-1} className="portfolio-page section-flow">
         <Hero />
         <FeaturedProjects />
         <Experience />
