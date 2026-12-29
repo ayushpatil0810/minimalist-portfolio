@@ -1,8 +1,5 @@
 import Image from "next/image";
-import { FireIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Project } from "@/config/projects";
-import { GitHubMark } from "@/components/github-mark";
-import { Monogram } from "@/components/monogram";
 import styles from "./project-preview.module.css";
 
 function Miniature({ slug }: Pick<Project, "slug">) {
@@ -24,6 +21,8 @@ function Miniature({ slug }: Pick<Project, "slug">) {
           </svg>
         </span>
       );
+    case "parcel":
+      return <Image src="/projects/parcel/preview.svg" width={192} height={108} alt="" unoptimized />;
     case "attendly":
       return (
         <span className={styles.appIcon}>
@@ -47,35 +46,29 @@ function Miniature({ slug }: Pick<Project, "slug">) {
           </g>
         </svg>
       );
-    case "github-profile-roaster":
-      return (
-        <span className={styles.receipt}>
-          <GitHubMark />
-          <span />
-          <FireIcon weight="fill" />
-        </span>
-      );
     default:
-      return (
-        <span className={styles.page}>
-          <Monogram width={32} ink="#222" />
-          <Image src="/ayush.png" alt="" width={28} height={28} unoptimized />
-          <span />
-        </span>
-      );
+      return null;
   }
 }
 
 /** The parent link supplies the accessible project name. */
-export function ProjectPreview({ project }: { project: Project }) {
+export function ProjectPreview({
+  project,
+  className = styles.preview,
+  sizes = "200px",
+}: {
+  project: Project;
+  className?: string | undefined;
+  sizes?: string;
+}) {
   return (
-    <span className={styles.preview} aria-hidden>
+    <span className={className} aria-hidden>
       {project.image ? (
         <>
           {project.images?.[2] && (
-            <Image src={project.images[2]} width={480} height={270} sizes="180px" alt="" />
+            <Image src={project.images[2]} width={480} height={270} sizes={sizes} alt="" />
           )}
-          <Image src={project.image} width={480} height={270} sizes="200px" alt="" />
+          <Image src={project.image} width={480} height={270} sizes={sizes} alt="" />
         </>
       ) : <Miniature slug={project.slug} />}
     </span>

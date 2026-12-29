@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Flux · LangGraph research workflow</title>
+  <desc id="desc">The planner can send a question straight to the writer. For research, Flux runs up to three searches in parallel and checks the evidence. Gaps or conflicts can trigger one more round of searches before the writer produces a response.</desc>
+  <style>
+    :root {
+      --paper: #f5f5f4; --card: #fff; --border: #d6d3d1; --line: #78716c;
+      --ink: #1c1917; --muted: #57534e; --accent: #2255c1; --tint: #edf3ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101013; --card: #1b1b20; --border: #404047; --line: #96969f;
+        --ink: #fafafa; --muted: #c1c1ca; --accent: #93b4ff; --tint: #142344;
+      }
+    }
+    text { font: 13px system-ui, sans-serif; text-anchor: middle; fill: var(--muted) }
+    .name { font-weight: 600; font-size: 16px; letter-spacing: -.35px; fill: var(--ink) }
+    .node { fill: var(--card); stroke: var(--border) }
+    .icon, .wire, .again { fill: none; stroke-linecap: round; stroke-linejoin: round }
+    .icon { stroke: var(--ink); stroke-width: 1.7 }
+    .wire { stroke: var(--line); stroke-width: 1.5; marker-end: url(#arrow) }
+    .again { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 4 4; marker-end: url(#return) }
+    .accent { fill: var(--accent); font-weight: 500 }
+    .narrow { display: none }
+    @media (width &lt; 560px) {
+      .wide { display: none }
+      .narrow { display: inline }
+    }
+  </style>
+  <defs>
+    <path id="tip" d="M2 1 8 5 2 9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto">
+      <use href="#tip" stroke="var(--line)"/>
+    </marker>
+    <marker id="return" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto">
+      <use href="#tip" stroke="var(--accent)"/>
+    </marker>
+    <rect id="box" x="-86" y="-42" width="172" height="84" rx="12"/>
+    <g id="plan">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <circle cx="-8" cy="-22" r="3"/>
+        <circle cx="8" cy="-29" r="3"/>
+        <circle cx="8" cy="-15" r="3"/>
+        <path d="M-5-22C2-22-2-29 5-29M-5-22C2-22-2-15 5-15"/>
+      </g>
+      <text class="name" y="10">Plan</text>
+      <text y="29">Choose a search path</text>
+    </g>
+    <g id="retrieve">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <circle cx="-2" cy="-24" r="7.5"/>
+        <path d="M4-18 10-12"/>
+      </g>
+      <text class="name" y="10">Retrieve</text>
+      <text y="29">Workspace or web</text>
+    </g>
+    <g id="evaluate">
+      <use href="#box" fill="var(--tint)" stroke="var(--accent)"/>
+      <g class="icon" style="stroke:var(--accent)">
+        <circle cy="-22" r="10"/>
+        <path d="M-5-22-1-18 5-25"/>
+      </g>
+      <text class="name" y="10">Evaluate</text>
+      <text y="29">Check quotes and gaps</text>
+    </g>
+    <g id="write">
+      <use href="#box" class="node"/>
+      <path class="icon" d="M-7-31H7Q10-31 10-28V-19Q10-16 7-16H-3L-9-11V-16Q-10-16-10-19V-28Q-10-31-7-31ZM-5-25H5M-5-21H1"/>
+      <text class="name" y="10">Write</text>
+      <text y="29">Return the response</text>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <svg class="wide" viewBox="0 0 660 326">
+    <use href="#plan" x="110" y="150"/>
+    <use href="#retrieve" x="330" y="64"/>
+    <use href="#evaluate" x="330" y="228"/>
+    <use href="#write" x="550" y="150"/>
+    <g class="wire">
+      <path d="M110 108V76Q110 64 122 64H240"/>
+      <path d="M302 106V182"/>
+      <path d="M416 228H538Q550 228 550 216V196"/>
+      <path d="M110 192V286Q110 298 122 298H594Q606 298 606 286V196"/>
+    </g>
+    <path class="again" d="M358 186V110"/>
+    <text x="176" y="53">Research</text>
+    <text x="260" y="151">Results</text>
+    <text x="407" y="151" class="accent">Refine once</text>
+    <text x="483" y="217">Finish</text>
+    <text x="330" y="290">Skip search</text>
+  </svg>
+  <svg class="narrow" viewBox="0 0 320 458">
+    <use href="#plan" x="160" y="58"/>
+    <use href="#retrieve" x="160" y="172"/>
+    <use href="#evaluate" x="160" y="286"/>
+    <use href="#write" x="160" y="400"/>
+    <g class="wire">
+      <path d="M160 100V126"/><path d="M160 214V240"/><path d="M160 328V354"/>
+      <path d="M74 58H48Q36 58 36 70V388Q36 400 48 400H70"/>
+    </g>
+    <path class="again" d="M246 286H272Q284 286 284 274V184Q284 172 272 172H250"/>
+    <text transform="translate(25 229) rotate(-90)">Skip search</text>
+    <text class="accent" transform="translate(304 229) rotate(-90)">Refine once</text>
+  </svg>
+</svg>

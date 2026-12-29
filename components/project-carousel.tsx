@@ -22,6 +22,15 @@ import {
 } from "@/components/ui/carousel";
 
 const screenshotLabels: Record<string, string> = {
+  "/projects/flux-ai-research-workspace/home.png": "Flux landing page and workspace preview",
+  "/projects/flux-ai-research-workspace/citations.png": "Citation demo linking an answer to a PDF passage",
+  "/projects/flux-ai-research-workspace/study-tools.png": "Study tools demo with a flashcard deck",
+  "/projects/forge/terminal.png": "Forge terminal in the scripted offline demo",
+  "/projects/forge/failing-test.png": "The discount test fails for an order of exactly 100",
+  "/projects/forge/verification.png": "The demo shows the test passing after the fix",
+  "/projects/sentinel/pipeline.png": "A suspicious review triggers a hold on a simulated email",
+  "/projects/sentinel/review.png": "The reviewer can inspect the recipient and the rules that triggered the hold",
+  "/projects/sentinel/audit.png": "Sentinel verifies the integrity of the audit log",
   "/projects/mentis-ai/mentis-ai-1.png": "Mentis AI wordmark",
   "/projects/mentis-ai/mentis-ai-2.png": "Signing in",
   "/projects/mentis-ai/mentis-ai-3.png": "Conversation",
@@ -32,10 +41,18 @@ const screenshotLabels: Record<string, string> = {
   "/projects/endpnt.png": "Developer profile landing page",
   "/projects/attendly/overview.png": "Attendance overview",
   "/projects/attendly/subjects.png": "Subject breakdown",
+  "/projects/attendly/simulator.png": "Comparing recorded and projected attendance",
   "/projects/attendly/log.png": "Logging lectures and labs",
   "/projects/attendly/history.png": "Attendance history",
-  "/projects/attendly/analytics.png": "Trends and forecasts",
+  "/projects/attendly/analytics.png": "Attendance trend and personal goal",
   "/projects/attendly/settings.png": "Semester settings",
+  "/projects/service-uptime-monitor/dashboard.png": "Monitor dashboard with 24-hour status and metrics",
+  "/projects/service-uptime-monitor/monitor-detail.png": "Monitor detail view and response-time chart",
+  "/projects/service-uptime-monitor/check-history.png": "24-hour availability bar and check history",
+  "/projects/service-uptime-monitor/login.png": "Sign-in screen",
+  "/projects/url-shortener/dashboard.png": "Dashboard with sample links",
+  "/projects/url-shortener/edit.png": "Editing a sample link’s destination",
+  "/projects/url-shortener/analytics.png": "Seven days of sample click data",
 };
 
 interface ProjectCarouselProps {
@@ -89,7 +106,7 @@ function Gallery({
                 aria-haspopup="dialog"
                 className={cn(
                   "group relative block cursor-zoom-in overflow-hidden rounded-xl border border-border bg-card focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground",
-                  portrait ? "aspect-[12/23]" : "aspect-video",
+                  portrait ? "aspect-[488/1055]" : "aspect-video",
                 )}
                 style={{ viewTransitionName: current ? `project-image-${slug}` : undefined }}
               >
@@ -164,8 +181,8 @@ function Gallery({
             <Image
               src={selected}
               alt={`${title} — ${screenshotLabels[selected] ?? `Screenshot ${selectedIndex + 1}`}`}
-              width={portrait ? 1080 : 1920}
-              height={portrait ? 2070 : 1080}
+              width={portrait ? 488 : 1920}
+              height={portrait ? 1055 : 1080}
               unoptimized
               loading="eager"
               className={cn(

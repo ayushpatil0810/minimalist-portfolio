@@ -32,12 +32,14 @@ export function Hero() {
       </p>
 
       <div className={styles.links}>
-        <a href="#contact">
-          <EnvelopeSimpleIcon size={18} aria-hidden /> Contact
-        </a>
-        <Link href="/resume">
-          <FileTextIcon size={18} aria-hidden /> Resume
-        </Link>
+        <div className="action-group">
+          <a href="#contact" className="action-link">
+            <EnvelopeSimpleIcon size={18} aria-hidden /> Contact
+          </a>
+          <Link href="/resume" className="action-link">
+            <FileTextIcon size={18} aria-hidden /> Resume
+          </Link>
+        </div>
         <SocialLinks tooltipPlacement="bottom" includeEmail={false} />
       </div>
     </section>

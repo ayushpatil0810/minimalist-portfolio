@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">URL Shortener Service architecture</title>
+  <desc id="desc">Express looks up the short code in PostgreSQL and sends a redirect to the visitor’s browser, which opens the destination. The API updates click totals in PostgreSQL and daily statistics in Redis without waiting for those writes. Owners manage links and view statistics from a Next.js dashboard.</desc>
+  <style>
+    :root {
+      --paper: #f5f5f4; --card: #fff; --border: #d6d3d1; --line: #78716c;
+      --ink: #1c1917; --muted: #57534e; --accent: #2255c1; --tint: #edf3ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101013; --card: #1b1b20; --border: #404047; --line: #96969f;
+        --ink: #fafafa; --muted: #c1c1ca; --accent: #93b4ff; --tint: #142344;
+      }
+    }
+    text { font: 13px system-ui, sans-serif; fill: var(--muted); text-anchor: middle }
+    .name { font-size: 16px; font-weight: 600; letter-spacing: -.35px; fill: var(--ink) }
+    .node { fill: var(--card); stroke: var(--border) }
+    .active { fill: var(--tint); stroke: var(--accent) }
+    .icon, .wire { stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .icon { stroke: var(--ink); stroke-width: 1.7 }
+    .wire { stroke: var(--line); stroke-width: 1.5; marker-end: url(#arrow) }
+    .narrow { display: none }
+    @media (width &lt; 560px) {
+      .wide { display: none }
+      .narrow { display: inline }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <rect id="box" x="-70" y="-44" width="140" height="88" rx="12"/>
+    <g id="dashboard">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <rect x="-11" y="-32" width="22" height="19" rx="3"/>
+        <path d="M-11-27h22M-6-17v-4M0-17v-7M6-17v-2"/>
+      </g>
+      <text class="name" y="10">Dashboard</text>
+      <text y="30">Next.js</text>
+    </g>
+    <g id="api">
+      <use href="#box" class="active"/>
+      <g class="icon" style="stroke:var(--accent)">
+        <rect x="-11" y="-32" width="22" height="8" rx="2"/>
+        <rect x="-11" y="-21" width="22" height="8" rx="2"/>
+        <path d="M-7-28h2M-7-17h2"/>
+      </g>
+      <text class="name" y="10">Express API</text>
+      <text y="30">Node.js</text>
+    </g>
+    <g id="database">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <ellipse cy="-29" rx="9" ry="3.5"/>
+        <path d="M-9-29v13a9 3.5 0 0 0 18 0v-13m-18 6.5a9 3.5 0 0 0 18 0"/>
+      </g>
+      <text class="name" y="10">PostgreSQL</text>
+      <text y="30">Links + click totals</text>
+    </g>
+    <g id="target">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <circle cy="-23" r="10"/>
+        <ellipse cy="-23" rx="4.5" ry="10"/>
+        <path d="M-10-23h20"/>
+      </g>
+      <text class="name" y="10">Destination</text>
+      <text y="30">Original page</text>
+    </g>
+    <g id="visitor">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <circle cy="-28" r="4.5"/>
+        <path d="M-9-13v-2q0-5 6-5h6q6 0 6 5v2"/>
+      </g>
+      <text class="name" y="10">Visitor</text>
+      <text y="30">Browser</text>
+    </g>
+    <g id="redis">
+      <use href="#box" class="node"/>
+      <path class="icon" d="M-11-28 0-33 11-28 0-23ZM-11-23 0-18 11-23M-11-18 0-13 11-18"/>
+      <text class="name" y="10">Redis</text>
+      <text y="30">Daily clicks</text>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <svg class="wide" viewBox="0 0 660 304">
+    <use href="#visitor" x="96" y="68"/>
+    <use href="#api" x="330" y="68"/>
+    <use href="#database" x="564" y="68"/>
+    <use href="#target" x="96" y="236"/>
+    <use href="#dashboard" x="330" y="236"/>
+    <use href="#redis" x="564" y="236"/>
+    <g class="wire">
+      <path d="M166 56H256"/><path d="M260 80H170"/>
+      <path d="M400 56H490"/><path d="M494 80H404"/>
+      <path d="M96 112V188"/>
+      <path d="M318 192V116"/><path d="M342 112V188"/>
+      <path d="M367 112 505 190"/><path d="M530 192 392 114"/>
+    </g>
+    <text x="213" y="46">Short code</text><text x="213" y="100">Redirect</text>
+    <text x="447" y="46">Lookup</text><text x="447" y="100">URL</text>
+    <text x="149" y="156">Open page</text>
+    <text x="267" y="156">Edit links</text><text x="375" y="156">Stats</text>
+    <text x="421" y="178">Click</text><text x="512" y="148">Activity</text>
+  </svg>
+  <svg class="narrow" viewBox="0 0 320 448">
+    <use href="#visitor" x="77" y="60"/>
+    <use href="#target" x="243" y="60"/>
+    <use href="#api" x="77" y="224"/>
+    <use href="#dashboard" x="243" y="224"/>
+    <use href="#database" x="77" y="388"/>
+    <use href="#redis" x="243" y="388"/>
+    <g class="wire">
+      <path d="M67 104V176"/><path d="M87 180V108"/>
+      <path d="M147 60H169"/>
+      <path d="M173 214H151"/><path d="M147 234H169"/>
+      <path d="M67 268V340"/><path d="M87 344V272"/>
+      <path d="M108 268 194 341"/><path d="M222 344 136 271"/>
+    </g>
+    <text x="34" y="146">Code</text><text x="124" y="146">Redirect</text>
+    <text x="34" y="310">Lookup</text><text x="114" y="310">URL</text>
+    <text x="142" y="326">Click</text><text x="212" y="300">Activity</text>
+  </svg>
+</svg>

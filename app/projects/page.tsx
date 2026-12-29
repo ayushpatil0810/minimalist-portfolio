@@ -7,9 +7,12 @@ import { JsonLd } from "@/components/json-ld";
 import type { Metadata } from "next";
 import { defaultSocialImage, siteOrigin } from "@/config/site";
 
+const description =
+  "Explore Flux, an AI research workspace with source citations, and other projects in AI, full-stack development, backend services, and mobile apps.";
+
 export const metadata: Metadata = {
   title: "Projects",
-  description: "My projects and the engineering decisions behind them, from an offline attendance tracker to a multi-model chat workspace.",
+  description,
   alternates: {
     canonical: "/projects",
   },
@@ -19,13 +22,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: `${siteOrigin}/projects`,
     title: "Projects | Ayush Patil",
-    description: "My projects and the engineering decisions behind them, from an offline attendance tracker to a multi-model chat workspace.",
+    description,
   },
   twitter: {
     images: [defaultSocialImage],
     card: "summary_large_image",
     title: "Projects | Ayush Patil",
-    description: "My projects and the engineering decisions behind them, from an offline attendance tracker to a multi-model chat workspace.",
+    description,
   },
 };
 
@@ -33,7 +36,7 @@ const projectsSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Projects | Ayush Patil",
-  "description": "My projects and the engineering decisions behind them, from an offline attendance tracker to a multi-model chat workspace.",
+  description,
   "url": `${siteOrigin}/projects`,
   "about": {
     "@type": "Person",

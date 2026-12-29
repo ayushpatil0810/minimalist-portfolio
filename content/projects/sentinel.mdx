@@ -1,0 +1,33 @@
+import Image from "next/image"
+
+**My role on the team** — FastAPI backend, model integrations, and role-based dashboards.
+
+## Key features
+
+- **Screen incoming text** for hidden instructions in messages, documents, and tool results.
+- **Review risky actions** with the exact request and the rules that flagged it.
+- **Map access** to see which tools can reach sensitive data.
+- **Verify the audit log** to detect changes to past decisions.
+
+## How it works
+
+1. PromptShield checks the product review, removes the suspicious instruction, and flags the session.
+2. If the agent still proposes an email, ActionGate checks the recipient, the session risk, and the data the agent can access.
+3. Sentinel allows the action, blocks it, or asks a reviewer to decide. It records the outcome in SQLite. The demo uses simulated tools, so no real email leaves the system.
+
+<figure className="not-prose mt-6 mx-auto max-[608px]:max-w-sm">
+  <a href="/projects/sentinel/architecture.svg" className="block cursor-zoom-in rounded-xl" aria-label="Open the full-size Sentinel architecture diagram">
+    <Image
+      src="/projects/sentinel/architecture.svg"
+      alt="PromptShield screens text for SupportBot. ActionGate checks proposed actions, sends held requests to a reviewer, and records decisions in SQLite. Only allowed actions reach the simulated tools."
+      width={660}
+      height={304}
+      unoptimized
+      className="block h-auto w-full aspect-[320/448] min-[608px]:aspect-[660/304] rounded-xl ring-1 ring-border"
+    />
+  </a>
+</figure>
+
+## Engineering challenge
+
+What if the agent changes the recipient after a reviewer approves an email? Sentinel ties each approval to the exact request. If the recipient or message changes, Sentinel rejects the old approval and checks the new request again.

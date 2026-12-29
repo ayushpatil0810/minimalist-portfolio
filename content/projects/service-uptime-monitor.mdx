@@ -1,0 +1,31 @@
+import Image from "next/image"
+
+## Key features
+
+- **Schedule checks** every 1, 5, 10, or 30 minutes, or pause them at any time.
+- **Confirm a fix** by running a check on demand.
+- **Spot brief outages** on a 24-hour timeline that flags even one failed check.
+- **Investigate failures** using timestamps, HTTP status codes, and error messages.
+
+## How it works
+
+1. A user enters a URL and chooses a schedule. The server checks the service right away.
+2. Every five seconds, the scheduler selects the services due for a check. The server validates each address, sends an HTTP request, and saves the result in MongoDB.
+3. The Express API calculates uptime as the percentage of successful checks in the last 24 hours. The React dashboard shows uptime, response times, and check history.
+
+<figure className="not-prose mt-6 mx-auto max-[608px]:max-w-sm">
+  <a href="/projects/service-uptime-monitor/architecture.svg" className="block cursor-zoom-in rounded-xl" aria-label="Open the full-size Service Uptime Monitor architecture diagram">
+    <Image
+      src="/projects/service-uptime-monitor/architecture.svg"
+      alt="The Express API and scheduler share one HTTP checker. It contacts the website or API and saves results in MongoDB. Express reads those results for the React dashboard."
+      width={660}
+      height={304}
+      unoptimized
+      className="block h-auto w-full aspect-[320/448] min-[608px]:aspect-[660/304] rounded-xl ring-1 ring-border"
+    />
+  </a>
+</figure>
+
+## Engineering challenge
+
+A manual check can start while a scheduled check is still running. Counting both could skew the uptime percentage. When the monitor and URL match, the server reuses the request in progress and saves just one result.

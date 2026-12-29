@@ -1,0 +1,31 @@
+import Image from "next/image"
+
+## Key features
+
+- **Choose a model** from OpenAI, Anthropic, or Google, or run one locally with Ollama or LM Studio.
+- **Review changes** in the terminal and approve, reject, or suggest a different approach.
+- **Undo edits** with Git checkpoints that stay separate from the project’s commit history.
+- **Resume a session** with its conversation and tool results saved locally in SQLite.
+
+## How it works
+
+1. A developer describes a task in the terminal. Forge sends the request and a list of available tools to the selected model.
+2. The model can request a file, propose an edit, or ask to run a command. Forge checks each request against the developer’s permission settings and asks for approval when needed.
+3. Forge runs the allowed tools locally and sends the results back to the model. For a bug fix, it can rerun the failing test and report the outcome.
+
+<figure className="not-prose mt-6 mx-auto max-[608px]:max-w-sm">
+  <a href="/projects/forge/architecture.svg" className="block cursor-zoom-in rounded-xl" aria-label="Open the full-size Forge architecture diagram">
+    <Image
+      src="/projects/forge/architecture.svg"
+      alt="Forge connects the terminal to a local or hosted AI model. It checks permissions before running tools, returns results to the model, and saves the session in SQLite."
+      width={660}
+      height={304}
+      unoptimized
+      className="block h-auto w-full aspect-[320/448] min-[608px]:aspect-[660/304] rounded-xl ring-1 ring-border"
+    />
+  </a>
+</figure>
+
+## Engineering challenge
+
+Restoring a checkpoint could erase edits made after the developer opened the preview. Forge compares the current files with the preview and stops the restore if they’ve changed.

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Service Uptime Monitor architecture</title>
+  <desc id="desc">The React dashboard requests checks and reads metrics through Express. The Node.js scheduler finds monitors due for a check in MongoDB. Both paths use the same HTTP checker, which validates the URL, contacts the service, and saves each result in MongoDB.</desc>
+  <style>
+    :root {
+      --paper: #f5f5f4; --card: #fff; --border: #d6d3d1; --line: #78716c;
+      --ink: #1c1917; --muted: #57534e; --accent: #2255c1; --tint: #edf3ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101013; --card: #1b1b20; --border: #404047; --line: #96969f;
+        --ink: #fafafa; --muted: #c1c1ca; --accent: #93b4ff; --tint: #142344;
+      }
+    }
+    text { font: 13px system-ui, sans-serif; fill: var(--muted); text-anchor: middle }
+    .name { font-size: 16px; font-weight: 600; letter-spacing: -.35px; fill: var(--ink) }
+    .node { fill: var(--card); stroke: var(--border) }
+    .active { fill: var(--tint); stroke: var(--accent) }
+    .icon, .wire { stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .icon { stroke: var(--ink); stroke-width: 1.7 }
+    .wire { stroke: var(--line); stroke-width: 1.5; marker-end: url(#arrow) }
+    .narrow { display: none }
+    @media (width &lt; 560px) {
+      .wide { display: none }
+      .narrow { display: inline }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <rect id="box" x="-70" y="-44" width="140" height="88" rx="12"/>
+    <g id="dashboard">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <rect x="-11" y="-32" width="22" height="19" rx="3"/>
+        <path d="M-11-27h22M-6-17v-4M0-17v-7M6-17v-2"/>
+      </g>
+      <text class="name" y="10">Dashboard</text>
+      <text y="30">React</text>
+    </g>
+    <g id="api">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <rect x="-11" y="-32" width="22" height="8" rx="2"/>
+        <rect x="-11" y="-21" width="22" height="8" rx="2"/>
+        <path d="M-7-28h2M-7-17h2"/>
+      </g>
+      <text class="name" y="10">Express API</text>
+      <text y="30">Node.js</text>
+    </g>
+    <g id="database">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <ellipse cy="-29" rx="9" ry="3.5"/>
+        <path d="M-9-29v13a9 3.5 0 0 0 18 0v-13m-18 6.5a9 3.5 0 0 0 18 0"/>
+      </g>
+      <text class="name" y="10">MongoDB</text>
+      <text y="30">Monitors + results</text>
+    </g>
+    <g id="target">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <circle cy="-23" r="10"/>
+        <ellipse cy="-23" rx="4.5" ry="10"/>
+        <path d="M-10-23h20"/>
+      </g>
+      <text class="name" y="10">Website or API</text>
+      <text y="30">Public URL</text>
+    </g>
+    <g id="checker">
+      <use href="#box" class="active"/>
+      <path class="icon" style="stroke:var(--accent)" d="M-12-23h6l4-10 5 20 4-10h5"/>
+      <text class="name" y="10">HTTP checker</text>
+      <text y="30">URL validation</text>
+    </g>
+    <g id="scheduler">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <circle cy="-23" r="10"/>
+        <path d="M0-29v6l4 3"/>
+      </g>
+      <text class="name" y="10">Scheduler</text>
+      <text y="30">node-cron</text>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <svg class="wide" viewBox="0 0 660 304">
+    <use href="#dashboard" x="96" y="68"/>
+    <use href="#api" x="330" y="68"/>
+    <use href="#database" x="564" y="68"/>
+    <use href="#target" x="96" y="236"/>
+    <use href="#checker" x="330" y="236"/>
+    <use href="#scheduler" x="564" y="236"/>
+    <g class="wire">
+      <path d="M166 56H256"/><path d="M260 80H170"/>
+      <path d="M400 56H490"/><path d="M494 80H404"/>
+      <path d="M330 112V188"/>
+      <path d="M564 112V188"/>
+      <path d="M390 192 501 114"/>
+      <path d="M494 236H404"/>
+      <path d="M260 224H170"/><path d="M166 248H256"/>
+    </g>
+    <text x="213" y="46">Request</text><text x="213" y="100">Metrics</text>
+    <text x="447" y="46">Settings</text><text x="447" y="100">History</text>
+    <text x="274" y="156">Check now</text>
+    <text x="416" y="147">Result</text>
+    <text x="507" y="156">Due monitors</text>
+    <text x="447" y="226">Scheduled</text>
+    <text x="213" y="214">HTTP GET</text><text x="213" y="268">Response</text>
+  </svg>
+  <svg class="narrow" viewBox="0 0 320 448">
+    <use href="#dashboard" x="77" y="60"/>
+    <use href="#target" x="243" y="60"/>
+    <use href="#api" x="77" y="224"/>
+    <use href="#checker" x="243" y="224"/>
+    <use href="#database" x="77" y="388"/>
+    <use href="#scheduler" x="243" y="388"/>
+    <g class="wire">
+      <path d="M67 104V176"/><path d="M87 180V108"/>
+      <path d="M233 180V108"/><path d="M253 104V176"/>
+      <path d="M147 224H169"/>
+      <path d="M67 268V340"/><path d="M87 344V272"/>
+      <path d="M204 268 119 341"/>
+      <path d="M243 344V272"/>
+      <path d="M147 388H169"/>
+    </g>
+    <text x="34" y="146">Request</text><text x="120" y="146">Metrics</text>
+    <text x="202" y="146">GET</text><text x="286" y="146">Response</text>
+    <text x="34" y="310">Settings</text><text x="116" y="310">History</text>
+    <text x="193" y="316">Result</text>
+    <text x="282" y="310">Scheduled</text>
+  </svg>
+</svg>

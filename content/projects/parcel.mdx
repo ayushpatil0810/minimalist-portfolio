@@ -1,0 +1,31 @@
+import Image from "next/image"
+
+## Key features
+
+- **Schedule jobs** for a specific time and give urgent work higher priority.
+- **Avoid duplicate jobs** by reusing the same request key after a network timeout.
+- **Retry temporary failures** automatically, with a delay between attempts.
+- **Investigate failures** by reviewing each attempt and replaying a job after a fix.
+
+## How it works
+
+1. An app sends a report request to Parcel’s HTTP API. The API saves the job in PostgreSQL and returns its ID.
+2. Each available Go worker claims the highest-priority job due in its queues. PostgreSQL skips jobs that other workers are already claiming.
+3. The worker generates the report and saves the result in PostgreSQL. The app uses the job ID to check the status and retrieve the report.
+
+<figure className="not-prose mt-6 mx-auto max-[608px]:max-w-sm">
+  <a href="/projects/parcel/architecture.svg" className="block cursor-zoom-in rounded-xl" aria-label="Open the full-size Parcel architecture diagram">
+    <Image
+      src="/projects/parcel/architecture.svg"
+      alt="The app submits jobs and checks results through the HTTP API. PostgreSQL stores the queue. Go workers claim due jobs directly from PostgreSQL and write results back."
+      width={660}
+      height={304}
+      unoptimized
+      className="block h-auto w-full aspect-[320/448] min-[608px]:aspect-[660/304] rounded-xl ring-1 ring-border"
+    />
+  </a>
+</figure>
+
+## Engineering challenge
+
+A worker can lose its connection and come back after another worker has taken over. Parcel gives each attempt a temporary claim called a lease. If the worker stops renewing it, Parcel can retry the job. PostgreSQL rejects late results from the original worker so they can’t overwrite the new result.

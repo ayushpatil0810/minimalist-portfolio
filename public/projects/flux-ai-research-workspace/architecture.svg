@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Flux workspace research architecture</title>
+  <desc id="desc">Inngest processes imported sources for indexing in Pinecone. The Next.js workspace sends a question to LangGraph, which searches Pinecone for relevant passages and uses OpenAI to draft an answer. The workspace displays the answer with citations and saves it in PostgreSQL.</desc>
+  <style>
+    :root {
+      --paper: #f5f5f4; --card: #fff; --border: #d6d3d1; --line: #78716c;
+      --ink: #1c1917; --muted: #57534e; --accent: #2255c1; --tint: #edf3ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101013; --card: #1b1b20; --border: #404047; --line: #96969f;
+        --ink: #fafafa; --muted: #c1c1ca; --accent: #93b4ff; --tint: #142344;
+      }
+    }
+    text { font: 13px system-ui, sans-serif; fill: var(--muted); text-anchor: middle }
+    .name { font-size: 16px; font-weight: 600; letter-spacing: -.35px; fill: var(--ink) }
+    .node { fill: var(--card); stroke: var(--border) }
+    .active { fill: var(--tint); stroke: var(--accent) }
+    .icon, .wire { stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .icon { stroke: var(--ink); stroke-width: 1.7 }
+    .wire { stroke: var(--line); stroke-width: 1.5; marker-end: url(#arrow) }
+    .narrow { display: none }
+    @media (width &lt; 560px) {
+      .wide { display: none }
+      .narrow { display: inline }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <rect id="box" x="-70" y="-44" width="140" height="88" rx="12"/>
+    <g id="app">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <rect x="-11" y="-32" width="22" height="18" rx="3"/>
+        <path d="M-11-27H11M-4-27V-14"/>
+      </g>
+      <text class="name" y="10">Workspace</text>
+      <text y="30">Next.js</text>
+    </g>
+    <g id="graph">
+      <use href="#box" class="active"/>
+      <g class="icon" style="stroke:var(--accent)">
+        <circle cx="-9" cy="-23" r="3"/>
+        <circle cx="8" cy="-30" r="3"/>
+        <circle cx="8" cy="-16" r="3"/>
+        <path d="M-6-23C2-23-2-30 5-30M-6-23C2-23-2-16 5-16"/>
+      </g>
+      <text class="name" y="10">LangGraph</text>
+      <text y="30">Research steps</text>
+    </g>
+    <g id="model">
+      <use href="#box" class="node"/>
+      <path class="icon" d="M-2-31Q-1-23 7-22Q-1-21-2-13Q-3-21-11-22Q-3-23-2-31ZM7-33v6m-3-3h6"/>
+      <text class="name" y="10">OpenAI</text>
+      <text y="30">Answer generation</text>
+    </g>
+    <g id="store">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <ellipse cy="-29" rx="9" ry="3.5"/>
+        <path d="M-9-29v13a9 3.5 0 0 0 18 0v-13m-18 6.5a9 3.5 0 0 0 18 0"/>
+      </g>
+      <text class="name" y="10">PostgreSQL</text>
+      <text y="30">Chats and citations</text>
+    </g>
+    <g id="index">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <circle cx="-2" cy="-25" r="7.5"/>
+        <path d="M4-19 10-13M-5-25H1"/>
+      </g>
+      <text class="name" y="10">Pinecone</text>
+      <text y="30">Passage search</text>
+    </g>
+    <g id="import">
+      <use href="#box" class="node"/>
+      <path class="icon" d="M-7-33H2L8-27V-13H-7ZM2-33V-27H8M-3-23H4M-3-19H2"/>
+      <text class="name" y="10">Inngest</text>
+      <text y="30">Source processing</text>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <svg class="wide" viewBox="0 0 660 284">
+    <use href="#app" x="96" y="68"/>
+    <use href="#graph" x="330" y="68"/>
+    <use href="#model" x="564" y="68"/>
+    <use href="#store" x="96" y="216"/>
+    <use href="#index" x="330" y="216"/>
+    <use href="#import" x="564" y="216"/>
+    <g class="wire">
+      <path d="M166 56H256"/><path d="M260 80H170"/>
+      <path d="M400 56H490"/><path d="M494 80H404"/>
+      <path d="M86 112V168"/><path d="M106 172V116"/>
+      <path d="M320 112V168"/><path d="M340 172V116"/>
+      <path d="M494 216H404"/>
+    </g>
+    <text x="213" y="46">Question</text><text x="213" y="100">Cited reply</text>
+    <text x="447" y="46">Prompt</text><text x="447" y="100">Answer</text>
+    <text x="56" y="146">Save</text><text x="136" y="146">Load</text>
+    <text x="284" y="146">Query</text><text x="384" y="146">Matches</text>
+    <text x="447" y="206">Index</text>
+  </svg>
+  <svg class="narrow" viewBox="0 0 320 416">
+    <use href="#import" x="77" y="60"/>
+    <use href="#index" x="243" y="60"/>
+    <use href="#app" x="77" y="208"/>
+    <use href="#graph" x="243" y="208"/>
+    <use href="#store" x="77" y="356"/>
+    <use href="#model" x="243" y="356"/>
+    <g class="wire">
+      <path d="M147 60H170"/>
+      <path d="M147 198H170"/><path d="M173 218H150"/>
+      <path d="M233 164V108"/><path d="M253 104V160"/>
+      <path d="M67 252V308"/><path d="M87 312V256"/>
+      <path d="M233 252V308"/><path d="M253 312V256"/>
+    </g>
+    <text x="198" y="138">Query</text><text x="287" y="138">Matches</text>
+    <text x="36" y="286">Save</text><text x="118" y="286">Load</text>
+    <text x="194" y="286">Prompt</text><text x="286" y="286">Answer</text>
+  </svg>
+</svg>

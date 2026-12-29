@@ -63,6 +63,7 @@ export const icons: Record<string, string> = {
   Zod: "/tech-stack/zod-icon.svg",
   Shadcn: "/tech-stack/shadcn-icon.svg",
   Vercel: "/tech-stack/vercel.svg",
+  "Vercel AI SDK": "/tech-stack/vercel.svg",
 };
 
 const DARK_INVERT_ICONS = new Set([

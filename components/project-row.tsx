@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { GlobeSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import { icons, getIconContrastClass } from "@/config/icons";
 import type { Project } from "@/config/projects";
 import { GitHubMark } from "@/components/github-mark";
@@ -28,20 +29,35 @@ export function Technologies({ project, compact = false }: { project: Project; c
   );
 }
 
-export function ProjectLinks({ project, showIcons = false }: { project: Project; showIcons?: boolean }) {
+export function ProjectLinks({ project, variant = "featured" }: {
+  project: Project;
+  variant?: "featured" | "archive" | "detail";
+}) {
   return (
-    <div className={styles.links}>
+    <div className={variant === "detail" ? "action-group" : styles.links}>
       {project.liveUrl && (
-        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Live site for ${project.name}`}>
-          Live site
+        <a
+          className="action-link"
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Live — ${project.name}`}
+        >
+          <GlobeSimpleIcon size={17} aria-hidden /> Live
         </a>
       )}
       {project.githubUrl && (
-        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`Source for ${project.name} on GitHub`}>
-          <GitHubMark /> Source
+        <a
+          className="action-link"
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`GitHub — ${project.name}`}
+        >
+          <GitHubMark className="size-4" /> GitHub
         </a>
       )}
-      {showIcons && (
+      {variant === "archive" && (
         <Link
           className={styles.techLink}
           href={`/projects/${project.slug}#tech-stack`}
@@ -64,7 +80,7 @@ export function ProjectRow({ project }: { project: Project }) {
         </div>
         <ProjectPreview project={project} />
       </Link>
-      <ProjectLinks project={project} showIcons />
+      <ProjectLinks project={project} variant="archive" />
     </article>
   );
 }

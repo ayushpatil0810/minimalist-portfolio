@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Sentinel security control plane architecture</title>
+  <desc id="desc">PromptShield screens incoming text for SupportBot and flags risky sessions in SQLite. ActionGate checks proposed actions, sends held requests to a human reviewer, and records decisions in SQLite. Only allowed actions reach the simulated tools.</desc>
+  <style>
+    :root {
+      --paper: #f5f5f4; --card: #fff; --border: #d6d3d1; --line: #78716c;
+      --ink: #1c1917; --muted: #57534e; --accent: #2255c1; --tint: #edf3ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101013; --card: #1b1b20; --border: #404047; --line: #96969f;
+        --ink: #fafafa; --muted: #c1c1ca; --accent: #93b4ff; --tint: #142344;
+      }
+    }
+    text { font: 13px system-ui, sans-serif; fill: var(--muted); text-anchor: middle }
+    .name { font-size: 16px; font-weight: 600; letter-spacing: -.35px; fill: var(--ink) }
+    .node { fill: var(--card); stroke: var(--border) }
+    .active { fill: var(--tint); stroke: var(--accent) }
+    .icon, .wire { stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .icon { stroke: var(--ink); stroke-width: 1.7 }
+    .wire { stroke: var(--line); stroke-width: 1.5; marker-end: url(#arrow) }
+    .narrow { display: none }
+    @media (width &lt; 560px) {
+      .wide { display: none }
+      .narrow { display: inline }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <rect id="box" x="-70" y="-44" width="140" height="88" rx="12"/>
+    <g id="shield">
+      <use href="#box" class="node"/>
+      <path class="icon" d="m0-34 10 4v6q0 7-10 12-10-5-10-12v-6Zm-5 11 3 3 7-7"/>
+      <text class="name" y="10">PromptShield</text>
+      <text y="30">Screens text</text>
+    </g>
+    <g id="agent">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <rect x="-10" y="-30" width="20" height="15" rx="3.5"/>
+        <path d="M0-34v4M-4-24v1.5M4-24v1.5M-4-19h8"/>
+      </g>
+      <text class="name" y="10">SupportBot</text>
+      <text y="30">AI agent</text>
+    </g>
+    <g id="tools">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <rect x="-11" y="-30" width="22" height="16" rx="2.5"/>
+        <path d="m-10-29 10 8 10-8"/>
+      </g>
+      <text class="name" y="10">Simulated tools</text>
+      <text y="30">Demo email</text>
+    </g>
+    <g id="ledger">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <ellipse cy="-29" rx="9" ry="3.5"/>
+        <path d="M-9-29v13a9 3.5 0 0 0 18 0v-13m-18 6.5a9 3.5 0 0 0 18 0"/>
+      </g>
+      <text class="name" y="10">SQLite</text>
+      <text y="30">Audit log</text>
+    </g>
+    <g id="gate">
+      <use href="#box" class="active"/>
+      <g class="icon" style="stroke:var(--accent)">
+        <rect x="-9" y="-25" width="18" height="12" rx="2.5"/>
+        <path d="M-5-25v-4a5 5 0 0 1 10 0v4M0-20v2"/>
+      </g>
+      <text class="name" y="10">ActionGate</text>
+      <text y="30">Policy checks</text>
+    </g>
+    <g id="reviewer">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <circle cx="-2" cy="-28" r="4.5"/>
+        <path d="M-11-13c0-8.5 18-8.5 18 0"/>
+        <path d="m7-22 2.5 2.5L13-24"/>
+      </g>
+      <text class="name" y="10">Reviewer</text>
+      <text y="30">Human approval</text>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <svg class="wide" viewBox="0 0 660 304">
+    <use href="#shield" x="96" y="68"/>
+    <use href="#agent" x="330" y="68"/>
+    <use href="#tools" x="564" y="68"/>
+    <use href="#ledger" x="96" y="236"/>
+    <use href="#gate" x="330" y="236"/>
+    <use href="#reviewer" x="564" y="236"/>
+    <g class="wire">
+      <path d="M166 68H256"/>
+      <path d="M96 112V188"/>
+      <path d="M330 112V188"/>
+      <path d="M260 236H170"/>
+      <path d="M400 224H490"/><path d="M494 248H404"/>
+      <path d="M390 192 501 114"/>
+    </g>
+    <text x="213" y="56">Clean text</text>
+    <text x="58" y="156">Risk flag</text>
+    <text x="274" y="156">Proposed action</text>
+    <text x="213" y="224">Decisions</text>
+    <text x="447" y="214">Held request</text><text x="447" y="268">Decision</text>
+    <text x="422" y="146">Allowed</text>
+  </svg>
+  <svg class="narrow" viewBox="0 0 320 448">
+    <use href="#shield" x="77" y="60"/>
+    <use href="#agent" x="243" y="60"/>
+    <use href="#ledger" x="77" y="224"/>
+    <use href="#gate" x="243" y="224"/>
+    <use href="#tools" x="77" y="388"/>
+    <use href="#reviewer" x="243" y="388"/>
+    <g class="wire">
+      <path d="M147 60H169"/>
+      <path d="M77 104V176"/>
+      <path d="M243 104V176"/>
+      <path d="M173 224H151"/>
+      <path d="M204 268 119 341"/>
+      <path d="M233 268V340"/><path d="M253 344V272"/>
+    </g>
+    <text x="40" y="146">Risk flag</text>
+    <text x="188" y="146">Proposed action</text>
+    <text x="122" y="298">Allowed</text>
+    <text x="208" y="310">Hold</text><text x="286" y="310">Decision</text>
+  </svg>
+</svg>

@@ -104,9 +104,11 @@ export default async function ProjectPage({ params }: Props) {
         </div>
 
         <header className={styles.overview}>
-          <h1>{project.name}</h1>
+          <div className={styles.titleRow}>
+            <h1>{project.name}</h1>
+            <ProjectLinks project={project} variant="detail" />
+          </div>
           <p className="page-intro">{project.longDescription}</p>
-          <ProjectLinks project={project} />
         </header>
 
         <section id="tech-stack" tabIndex={-1} aria-labelledby="tech-stack-heading" className={styles.stack}>
@@ -118,7 +120,7 @@ export default async function ProjectPage({ params }: Props) {
           <MDXContent />
           {project.validation ? (
             <>
-              <h2>Validation</h2>
+              <h2>{project.validationHeading ?? "Validation"}</h2>
               <p>{project.validation}</p>
             </>
           ) : <MissingDetail label="Validation" />}
@@ -135,7 +137,7 @@ export default async function ProjectPage({ params }: Props) {
               slug={project.slug}
             />
           </section>
-        ) : <MissingDetail label="Screenshots" />}
+        ) : project.images === undefined && <MissingDetail label="Screenshots" />}
 
         {nextProject && nextProject.slug !== slug && (
           <nav aria-label="Project navigation">

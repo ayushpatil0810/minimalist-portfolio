@@ -1,21 +1,31 @@
-## The problem
-
-A timetable cannot account for a cancelled class or an extra lab. Students also need to know how many more classes they must attend to stay above the required threshold.
+import Image from "next/image"
 
 ## Key features
 
-- **Session logging.** Record individual lectures and labs, undo mistakes, and review daily notes without a network connection.
-- **Attendance planning.** Compare possible schedules against a semester target without changing attendance records.
-- **Semester setup.** Share subjects and attendance rules by QR code while keeping personal history on the device.
+- **Log lectures and labs** by subject, undo mistakes, and add notes to the calendar.
+- **Track progress** against the college minimum and a separate personal goal.
+- **Simulate upcoming classes** to see how each absence changes the semester average.
+- **Share a semester setup** by QR code without sharing personal attendance records.
 
-## Technical approach
+## How it works
 
-Flutter handles the interface. Drift stores each recorded session in a local SQLite database, and Riverpod passes changes to the dashboard and Android home screen widgets. The simulator runs the same calculations on temporary records in memory.
+1. Students set up their subjects and attendance rules, then mark each class as present or absent.
+2. Attendly saves records on the phone using Drift and SQLite. Riverpod updates the dashboard and Android home screen widgets when attendance changes.
+3. The simulator runs the same calculations with temporary classes in memory, keeping forecasts separate from the attendance log.
 
-Backup restoration validates the file and rebuilds the relationships between subjects, sessions, and notes in one transaction. If a record fails validation, the existing semester remains intact.
+<figure className="not-prose mt-6 mx-auto max-[608px]:max-w-sm">
+  <a href="/projects/attendly/architecture.svg" className="block cursor-zoom-in rounded-xl" aria-label="Open the full-size Attendly architecture diagram">
+    <Image
+      src="/projects/attendly/architecture.svg"
+      alt="Flutter sends recorded classes through Riverpod to a local SQLite database. The attendance calculator updates the dashboard and Android widgets. The simulator uses the same calculator without saving hypothetical classes."
+      width={660}
+      height={284}
+      unoptimized
+      className="block h-auto w-full aspect-[320/416] min-[608px]:aspect-[660/284] rounded-xl ring-1 ring-border"
+    />
+  </a>
+</figure>
 
 ## Engineering challenge
 
-A missed lab can have a much larger effect than a missed lecture. Under a 50/50 policy, one absence across two labs changes the lab percentage by 50 points. Across twenty lectures, one absence changes the lecture percentage by five points.
-
-Attendly calculates a single absence allowance when every session has equal weight. When lectures and labs count separately, it asks for the type of upcoming session before projecting the result.
+When lectures and labs each count for half of overall attendance, missing one of four labs has a bigger impact than missing one of twenty lectures. Attendly accounts for this by calculating the forecast from the specific mix of lectures and labs a student plans to attend or miss.

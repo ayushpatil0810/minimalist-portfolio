@@ -1,19 +1,31 @@
-## The problem
-
-A developer’s code, writing, and coding activity often live on separate platforms. A manually maintained profile can fall behind as soon as a new article or repository goes live.
+import Image from "next/image"
 
 ## Key features
 
-- **Connected accounts.** Display GitHub repositories and contributions alongside LeetCode activity.
-- **Article feeds.** Bring posts from Dev.to, Medium, and Hashnode into one reading list.
-- **Profile analytics.** See where visitors came from and which links they followed.
+- **Show coding activity** with GitHub contributions, pinned repositories, and LeetCode progress.
+- **Display recent articles** from DEV, Medium, and Hashnode.
+- **Share a portfolio** with a personal link or QR code.
+- **Track profile views** by day, country, and device type.
 
-## Technical approach
+## How it works
 
-PostgreSQL stores each developer’s profile settings. Next.js reads the configuration and renders the selected sections. Each integration handles the data format of one source, so a new platform can be added without changing the rest of the profile.
+1. Developers sign in with GitHub, choose a username, and add their projects, experience, and connected accounts.
+2. A daily job fetches updates from each platform and stores them in PostgreSQL. Developers can also refresh an account manually.
+3. Next.js builds the public page from the saved data. A separate request records profile views for the analytics dashboard.
 
-A separate event tracker records views and outbound clicks. It checks for recent matching events in Redis before writing to PostgreSQL.
+<figure className="not-prose mt-6 mx-auto max-[608px]:max-w-sm">
+  <a href="/projects/endpnt/architecture.svg" className="block cursor-zoom-in rounded-xl" aria-label="Open the full-size endpnt architecture diagram">
+    <Image
+      src="/projects/endpnt/architecture.svg"
+      alt="Next.js saves profile edits and views in PostgreSQL and reads the stored data to display each portfolio and its analytics. A daily Vercel job or a manual refresh updates the connected accounts."
+      width={660}
+      height={388}
+      unoptimized
+      className="block h-auto w-full aspect-[320/540] min-[608px]:aspect-[660/388] rounded-xl ring-1 ring-border"
+    />
+  </a>
+</figure>
 
 ## Engineering challenge
 
-Refreshing a profile several times can inflate the view count. Filtering repeat events before storage keeps those reloads from dominating the analytics. Tracking outbound clicks separately also distinguishes a profile visit from a visit that led someone to a developer’s work.
+Fetching data from every platform on each visit would slow down the page and use up API limits. endpnt refreshes connected accounts in parallel and stores the results separately. If one service fails, the others can still update.

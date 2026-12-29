@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Parcel job queue architecture</title>
+  <desc id="desc">The app submits a report through the HTTP API and checks its status by job ID. PostgreSQL stores jobs and attempts. Go workers claim due jobs, renew their leases and save results directly in PostgreSQL.</desc>
+  <style>
+    :root {
+      --paper: #f5f5f4; --card: #fff; --border: #d6d3d1; --line: #78716c;
+      --ink: #1c1917; --muted: #57534e; --accent: #2255c1; --tint: #edf3ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101013; --card: #1b1b20; --border: #404047; --line: #96969f;
+        --ink: #fafafa; --muted: #c1c1ca; --accent: #93b4ff; --tint: #142344;
+      }
+    }
+    text { font: 13px system-ui, sans-serif; fill: var(--muted); text-anchor: middle }
+    .name { font-size: 16px; font-weight: 600; letter-spacing: -.35px; fill: var(--ink) }
+    .node { fill: var(--card); stroke: var(--border) }
+    .active { fill: var(--tint); stroke: var(--accent) }
+    .icon, .wire { stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .icon { stroke: var(--ink); stroke-width: 1.7 }
+    .wire { stroke: var(--line); stroke-width: 1.5; marker-end: url(#arrow) }
+    .narrow { display: none }
+    @media (width &lt; 560px) {
+      .wide { display: none }
+      .narrow { display: inline }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <rect id="box" x="-90" y="-44" width="180" height="88" rx="12"/>
+    <g id="client">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <rect x="-11" y="-32" width="22" height="19" rx="3"/>
+        <path d="M-11-27h22M-6-22h12M-6-18h7"/>
+      </g>
+      <text class="name" y="10">Client app</text>
+      <text y="30">Requests a report</text>
+    </g>
+    <g id="api">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <rect x="-11" y="-32" width="22" height="8" rx="2"/>
+        <rect x="-11" y="-21" width="22" height="8" rx="2"/>
+        <path d="M-7-28h2M-7-17h2"/>
+      </g>
+      <text class="name" y="10">HTTP API</text>
+      <text y="30">Validates requests</text>
+    </g>
+    <g id="database">
+      <use href="#box" class="active"/>
+      <g class="icon" style="stroke:var(--accent)">
+        <ellipse cy="-29" rx="9" ry="3.5"/>
+        <path d="M-9-29v13a9 3.5 0 0 0 18 0v-13m-18 6.5a9 3.5 0 0 0 18 0"/>
+      </g>
+      <text class="name" y="10">PostgreSQL</text>
+      <text y="30">Queue and job history</text>
+    </g>
+    <g id="workers">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <rect x="-12" y="-32" width="6" height="19" rx="2"/>
+        <rect x="-3" y="-32" width="6" height="19" rx="2"/>
+        <rect x="6" y="-32" width="6" height="19" rx="2"/>
+        <path d="M-9-17v-1M0-17v-1M9-17v-1"/>
+      </g>
+      <text class="name" y="10">Go workers</text>
+      <text y="30">Run jobs in parallel</text>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <svg class="wide" viewBox="0 0 660 304">
+    <use href="#client" x="142" y="68"/>
+    <use href="#api" x="518" y="68"/>
+    <use href="#database" x="518" y="236"/>
+    <use href="#workers" x="142" y="236"/>
+    <g class="wire">
+      <path d="M232 56H424"/><path d="M428 80H236"/>
+      <path d="M506 112V188"/><path d="M530 192V116"/>
+      <path d="M428 224H236"/><path d="M232 248H424"/>
+    </g>
+    <text x="330" y="46">Submit job</text><text x="330" y="100">Job ID and status</text>
+    <text x="459" y="156">Save job</text><text x="577" y="156">Result</text>
+    <text x="330" y="214">Due job and lease</text><text x="330" y="268">Renew lease or save result</text>
+  </svg>
+  <svg class="narrow" viewBox="0 0 320 448">
+    <use href="#client" x="160" y="53"/>
+    <use href="#api" x="160" y="167"/>
+    <use href="#database" x="160" y="281"/>
+    <use href="#workers" x="160" y="395"/>
+    <g class="wire">
+      <path d="M147 97v22"/><path d="M173 123v-22"/>
+      <path d="M147 211v22"/><path d="M173 237v-22"/>
+      <path d="M147 325v22"/><path d="M173 351v-22"/>
+    </g>
+    <text x="93" y="114">Submit job</text><text x="232" y="114">Job ID and status</text>
+    <text x="93" y="228">Save job</text><text x="232" y="228">Result</text>
+    <text x="82" y="342">Due job and lease</text><text x="234" y="342">Save result</text>
+  </svg>
+</svg>

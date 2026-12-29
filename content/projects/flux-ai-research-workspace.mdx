@@ -1,19 +1,48 @@
-## The problem
-
-Research often spans a paper, a lecture recording, and several pages of notes. A useful answer needs to connect those sources while giving the reader a way to verify the underlying evidence.
+import Image from "next/image"
 
 ## Key features
 
-- **Source selection.** Search an entire workspace or narrow a question to specific documents, pages, and transcripts.
-- **Answer verification.** Open the passages behind a response and distinguish uploaded material from web results.
-- **Study materials.** Generate summaries, quizzes, flashcards, and mind maps from the selected sources.
+- **Choose sources** for each question or search the entire workspace.
+- **Compare findings** across reports and lectures, including points where sources disagree.
+- **Search the web** when a question needs information beyond the workspace.
+- **Create study materials** such as quizzes, flashcards, and mind maps from selected sources.
 
-## Technical approach
+## How it works
 
-Inngest processes uploads in the background. It extracts text, preserves page boundaries where available, and divides the text into overlapping passages. The original files stay in Cloudflare R2, PostgreSQL holds the extracted text, and Pinecone indexes the passages for semantic search.
+1. Inngest processes imported files and links in the background. Flux splits the text into passages and indexes them in Pinecone.
+2. LangGraph coordinates the search across workspace sources and, when enabled, the web.
+3. An OpenAI model drafts the answer using the retrieved passages. Flux links citations to their sources and saves the conversation in PostgreSQL.
 
-Flux runs two searches in parallel. One uses a rewritten question. The other uses a short hypothetical answer to match vocabulary that may appear only in the source. Reciprocal rank fusion combines the two result lists, giving more weight to passages that rank highly in both.
+<figure className="not-prose mt-6 mx-auto max-[608px]:max-w-sm">
+  <a href="/projects/flux-ai-research-workspace/architecture.svg" className="block cursor-zoom-in rounded-xl" aria-label="Open the full-size Flux architecture diagram">
+    <Image
+      src="/projects/flux-ai-research-workspace/architecture.svg"
+      alt="Inngest indexes source passages in Pinecone. The Next.js workspace sends questions to a LangGraph workflow that searches Pinecone and uses OpenAI to draft cited answers. PostgreSQL stores conversations and citations."
+      width={660}
+      height={284}
+      unoptimized
+      className="block h-auto w-full aspect-[320/416] min-[608px]:aspect-[660/284] rounded-xl ring-1 ring-border"
+    />
+  </a>
+</figure>
+
+## LangGraph research workflow
+
+Simple questions can skip search. For research questions, Flux runs up to three searches in parallel. If the evidence is incomplete or sources disagree, Flux can run one more round with narrower queries.
+
+<figure className="not-prose mt-6 mx-auto max-[608px]:max-w-sm">
+  <a href="/projects/flux-ai-research-workspace/langgraph.svg" className="block cursor-zoom-in rounded-xl" aria-label="Open the full-size LangGraph research workflow">
+    <Image
+      src="/projects/flux-ai-research-workspace/langgraph.svg"
+      alt="The planner routes a question directly to the writer or through search and evaluation. The evaluator can request one follow-up search round before the writer responds."
+      width={660}
+      height={326}
+      unoptimized
+      className="block h-auto w-full aspect-[320/458] min-[608px]:aspect-[660/326] rounded-xl ring-1 ring-border"
+    />
+  </a>
+</figure>
 
 ## Engineering challenge
 
-Overlapping passages can occupy several of the top results with nearly identical text. Flux groups adjacent passages by source and keeps the higher-ranked match from each pair. It sends up to eight passages to the model, leaving room for evidence from different parts of the material.
+An AI model can cite a passage that doesn’t exist. Flux checks proposed quotes against the original text and removes unknown citations. When users limit a question to specific sources, Flux withholds the answer if no valid citation remains.

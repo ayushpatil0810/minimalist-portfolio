@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Forge coding agent architecture</title>
+  <desc id="desc">The terminal sends tasks to Forge. A local or hosted model requests tools. Forge checks permissions before running tools in the workspace, sends results back to the model, and stores session history in SQLite.</desc>
+  <style>
+    :root {
+      --paper: #f5f5f4; --card: #fff; --border: #d6d3d1; --line: #78716c;
+      --ink: #1c1917; --muted: #57534e; --accent: #2255c1; --tint: #edf3ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101013; --card: #1b1b20; --border: #404047; --line: #96969f;
+        --ink: #fafafa; --muted: #c1c1ca; --accent: #93b4ff; --tint: #142344;
+      }
+    }
+    text { font: 13px system-ui, sans-serif; fill: var(--muted); text-anchor: middle }
+    .name { font-size: 16px; font-weight: 600; letter-spacing: -.35px; fill: var(--ink) }
+    .node { fill: var(--card); stroke: var(--border) }
+    .active { fill: var(--tint); stroke: var(--accent) }
+    .icon, .wire { stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .icon { stroke: var(--ink); stroke-width: 1.7 }
+    .wire { stroke: var(--line); stroke-width: 1.5; marker-end: url(#arrow) }
+    .narrow { display: none }
+    @media (width &lt; 560px) {
+      .wide { display: none }
+      .narrow { display: inline }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <rect id="box" x="-70" y="-44" width="140" height="88" rx="12"/>
+    <g id="terminal">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <rect x="-12" y="-32" width="24" height="19" rx="3"/>
+        <path d="m-7-27 4 4-4 4m7 0h6"/>
+      </g>
+      <text class="name" y="10">Terminal</text>
+      <text y="30">Task and review</text>
+    </g>
+    <g id="agent">
+      <use href="#box" class="active"/>
+      <g class="icon" style="stroke:var(--accent)">
+        <path d="M-10-22a10 10 0 0 1 19-5m1-5v6H4M10-22a10 10 0 0 1-19 5m-1 5v-6h6"/>
+        <circle cy="-22" r="2.5"/>
+      </g>
+      <text class="name" y="10">Forge</text>
+      <text y="30">Go agent loop</text>
+    </g>
+    <g id="model">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <rect x="-8" y="-31" width="16" height="16" rx="3"/>
+        <path d="M-4-34v3m8-3v3m-8 16v3m8-3v3M-11-27h3m-3 8h3m16-8h3m-3 8h3"/>
+        <rect x="-3" y="-26" width="6" height="6" rx="1"/>
+      </g>
+      <text class="name" y="10">AI model</text>
+      <text y="30">Local or hosted</text>
+    </g>
+    <g id="history">
+      <use href="#box" class="node"/>
+      <g class="icon">
+        <ellipse cy="-29" rx="9" ry="3.5"/>
+        <path d="M-9-29v13a9 3.5 0 0 0 18 0v-13m-18 6.5a9 3.5 0 0 0 18 0"/>
+      </g>
+      <text class="name" y="10">SQLite</text>
+      <text y="30">Session history</text>
+    </g>
+    <g id="policy">
+      <use href="#box" class="node"/>
+      <path class="icon" d="m0-34 10 4v6q0 7-10 12-10-5-10-12v-6Zm-5 11 3 3 7-7"/>
+      <text class="name" y="10">Permissions</text>
+      <text y="30">Allow, ask or deny</text>
+    </g>
+    <g id="tools">
+      <use href="#box" class="node"/>
+      <path class="icon" d="M-11-14v-17q0-2 2-2h6l4 4h8q2 0 2 2v13q0 1-2 1H-9q-2 0-2-1Zm0-11h22"/>
+      <text class="name" y="10">Local tools</text>
+      <text y="30">Files and shell</text>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <svg class="wide" viewBox="0 0 660 304">
+    <use href="#terminal" x="96" y="68"/>
+    <use href="#agent" x="330" y="68"/>
+    <use href="#model" x="564" y="68"/>
+    <use href="#history" x="96" y="236"/>
+    <use href="#policy" x="330" y="236"/>
+    <use href="#tools" x="564" y="236"/>
+    <g class="wire">
+      <path d="M166 56H256"/><path d="M260 80H170"/>
+      <path d="M400 56H490"/><path d="M494 80H404"/>
+      <path d="M278 112 140 190"/><path d="M166 209 303 116"/>
+      <path d="M330 112V188"/>
+      <path d="M400 236H490"/>
+      <path d="M519 192 385 114"/>
+    </g>
+    <text x="213" y="46">Task</text><text x="213" y="100">Updates</text>
+    <text x="447" y="46">Context</text><text x="447" y="100">Tool request</text>
+    <text x="170" y="151">Save</text><text x="271" y="175">Resume</text>
+    <text x="362" y="156">Check</text><text x="447" y="226">Run</text>
+    <text x="490" y="151">Result</text>
+  </svg>
+  <svg class="narrow" viewBox="0 0 320 448">
+    <use href="#history" x="77" y="60"/>
+    <use href="#terminal" x="243" y="60"/>
+    <use href="#model" x="77" y="224"/>
+    <use href="#agent" x="243" y="224"/>
+    <use href="#policy" x="77" y="388"/>
+    <use href="#tools" x="243" y="388"/>
+    <g class="wire">
+      <path d="M232 104V176"/><path d="M254 180V108"/>
+      <path d="M147 214H169"/><path d="M173 234H151"/>
+      <path d="M101 104 184 177"/><path d="M213 180 130 107"/>
+      <path d="M209 268 115 341"/><path d="M147 388H169"/>
+      <path d="M243 344V272"/>
+    </g>
+    <text x="205" y="145">Task</text><text x="287" y="145">Updates</text>
+    <text x="98" y="150">Resume</text><text x="178" y="122">Save</text>
+    <text x="111" y="311">Check</text><text x="277" y="311">Result</text>
+  </svg>
+</svg>

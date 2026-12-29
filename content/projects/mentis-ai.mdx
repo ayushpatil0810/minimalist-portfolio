@@ -1,19 +1,31 @@
-## The problem
-
-Comparing two models usually means copying a prompt into another chat. That leaves out earlier decisions, search results, and follow-up questions that shaped the conversation.
+import Image from "next/image"
 
 ## Key features
 
-- **Model switching.** Continue a thread with a different provider while retaining its message history.
-- **Conversation branches.** Edit an earlier prompt to try a different direction without overwriting the original exchange.
-- **Search and export.** Find a conversation by a phrase in any message, then export it as Markdown or PDF.
+- **Switch models** mid-conversation without repeating earlier details.
+- **Branch from any message** to compare answers while keeping the original chat intact.
+- **Search the web** and read linked pages directly in the chat.
+- **Search past messages** and export conversations as PDF, Markdown, or JSON.
 
-## Technical approach
+## How it works
 
-A Next.js route selects a provider adapter for each turn. The adapter translates the conversation into the format the selected model expects. The Vercel AI SDK streams the reply and handles requests for web searches, page retrieval, and calculations.
+1. Users connect their own API keys, select a model, and send a message.
+2. The Next.js server retrieves recent chat history from PostgreSQL and sends it to the selected model along with the new message.
+3. The Vercel AI SDK streams the reply into the chat as the model generates it. Mentis then saves the reply in PostgreSQL.
 
-PostgreSQL stores the conversations and indexes message text for search. Users can supply a temporary key for one session or save an encrypted key for later use.
+<figure className="not-prose mt-6 mx-auto max-[608px]:max-w-sm">
+  <a href="/projects/mentis-ai/architecture.svg" className="block cursor-zoom-in rounded-xl" aria-label="Open the full-size Mentis AI architecture diagram">
+    <Image
+      src="/projects/mentis-ai/architecture.svg"
+      alt="The Next.js server reads and saves chat history in PostgreSQL, sends recent messages to GPT, Claude, or Gemini, and streams the reply back to the chat window."
+      width={660}
+      height={308}
+      unoptimized
+      className="block h-auto w-full aspect-[320/368] min-[608px]:aspect-[660/308] rounded-xl ring-1 ring-border"
+    />
+  </a>
+</figure>
 
 ## Engineering challenge
 
-A model can call several tools before it starts writing an answer. Rendering every intermediate update caused the conversation to shift while the user was reading. Mentis buffers these updates separately from the response text and limits each turn to five model steps to bound repeated calls.
+Sending the full chat history with every request increases costs as conversations grow. Mentis usually sends the last 20 messages and shortens older replies. If that cutoff would separate a search query from its results, Mentis includes both so the model can interpret the results.

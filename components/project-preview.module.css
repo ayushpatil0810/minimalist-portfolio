@@ -54,55 +54,6 @@
   width: 77%;
   filter: drop-shadow(0 4px 3px #1112);
 }
-.receipt {
-  width: 43%;
-  aspect-ratio: 0.87;
-  position: relative;
-  border-radius: 3cqw;
-  background: #fff;
-  transform: rotate(6deg);
-  box-shadow: var(--paper);
-}
-.receipt svg:first-child {
-  position: absolute;
-  width: 13cqw;
-  height: auto;
-  left: 6cqw;
-  top: 5cqw;
-}
-.receipt span, .page span {
-  position: absolute;
-  height: 2.3cqw;
-  width: 64%;
-  border-radius: 2cqw;
-  background: #d4d4d4;
-  left: 6cqw;
-  top: 24cqw;
-  box-shadow: 0 6cqw #ddd, 0 12cqw #eee;
-}
-.receipt svg:last-child {
-  position: absolute;
-  right: -25%;
-  bottom: -9%;
-  height: auto;
-  width: 65%;
-  color: #ff6228;
-  filter: drop-shadow(0 2px 2px #cb390422);
-  transform: rotate(-13deg);
-  transition: transform 300ms var(--ease-smooth-out);
-}
-.page {
-  position: relative;
-  width: 79%;
-  aspect-ratio: 1.6;
-  background: #fafaf9;
-  border-radius: 4cqw;
-  transform: rotate(-4deg);
-  box-shadow: var(--paper);
-}
-.page svg, .page img { position: absolute; width: 15cqw; height: auto; left: 6cqw; top: 4cqw; }
-.page img { border-radius: 50%; width: 17cqw; top: 22cqw; }
-.page span { top: 24cqw; left: 29cqw; width: 40%; background: #333; box-shadow: 0 6cqw #ccc; }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-preview]:is(:hover,:focus-visible) .preview > img:first-child:not(:only-child) {
@@ -116,5 +67,4 @@
   }
   [data-preview]:is(:hover,:focus-visible) .deck > :first-child { transform: translate(-23%, 3%) rotate(-19deg); }
   [data-preview]:is(:hover,:focus-visible) .deck svg { transform: translate(12%, 2%) rotate(10deg); }
-  [data-preview]:is(:hover,:focus-visible) .receipt svg:last-child { transform: translateY(-6%) rotate(5deg) scale(1.15); }
 }
