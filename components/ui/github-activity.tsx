@@ -385,7 +385,6 @@ const ContributionGrid = ({
 export type GitHubActivityProps = React.ComponentProps<"div"> & {
   username?: string;
   contributions?: Contribution[];
-  year?: number;
   accent?: string | string[];
   cellSize?: number;
   months?: number;
@@ -396,7 +395,6 @@ const GitHubActivity = ({
   className,
   username,
   contributions: contributionsProp = [],
-  year,
   accent = DEFAULT_ACCENT,
   cellSize = DEFAULT_CELL_SIZE,
   months = DEFAULT_MONTHS,
@@ -426,12 +424,6 @@ const GitHubActivity = ({
     [contributions],
   );
 
-  const firstDay = contributions[0]?.date;
-  const lastDay = contributions.at(-1)?.date;
-  const period = year ? String(year) : firstDay && lastDay
-    ? DATE_FORMAT.formatRange(new Date(firstDay + "T12:00:00"), new Date(lastDay + "T12:00:00"))
-    : "";
-  const activeDays = contributions.filter((day) => day.count > 0).length;
   const noun = total === 1 ? "contribution" : "contributions";
 
   const gap = gapFor(cellSize);
@@ -454,15 +446,10 @@ const GitHubActivity = ({
       style={{ width, ...style }}
       {...props}
     >
-      <div className={cn("flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-0.5", !status && "mb-4")}>
+      <div className={cn("flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-0.5", !status && "mb-4")}>
         <div role="status" className="min-w-0 text-sm text-muted-foreground">
           {status ?? (
-            <>
-              <p className="font-medium text-foreground">{total.toLocaleString("en-US")} {noun}</p>
-              <p className="mt-1 text-xs leading-relaxed">
-                {period} · {activeDays.toLocaleString("en-US")} {activeDays === 1 ? "active day" : "active days"}
-              </p>
-            </>
+            <p className="font-medium text-foreground">{total.toLocaleString("en-US")} {noun}</p>
           )}
         </div>
 

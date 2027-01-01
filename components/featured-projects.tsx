@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { projectsData } from "@/config/projects";
 import { ProjectPreview } from "@/components/project-preview";
-import { ProjectLinks } from "@/components/project-row";
+import { ProjectLinks, ProjectName } from "@/components/project-row";
 import styles from "./home.module.css";
 
 export function FeaturedProjects() {
@@ -19,7 +19,7 @@ export function FeaturedProjects() {
           <div>
             <h3>
               <Link href={`/projects/${project.slug}`}>
-                {project.name}
+                <ProjectName project={project} />
               </Link>
             </h3>
             <p>{project.description}</p>

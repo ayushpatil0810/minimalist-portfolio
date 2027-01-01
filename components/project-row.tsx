@@ -7,6 +7,17 @@ import { GitHubMark } from "@/components/github-mark";
 import { ProjectPreview } from "@/components/project-preview";
 import styles from "./projects.module.css";
 
+export function ProjectName({ project }: { project: Project }) {
+  return (
+    <>
+      {project.name}
+      {project.descriptor && (
+        <span className={styles.descriptor}>&nbsp;·&nbsp;{project.descriptor}</span>
+      )}
+    </>
+  );
+}
+
 export function Technologies({ project, compact = false }: { project: Project; compact?: boolean }) {
   return (
     <ul className={compact ? styles.icons : styles.technologies}>
@@ -75,7 +86,7 @@ export function ProjectRow({ project }: { project: Project }) {
     <article className={styles.row}>
       <Link href={`/projects/${project.slug}`} data-preview className={styles.rowLink} aria-labelledby={project.slug}>
         <div>
-          <h2 id={project.slug}>{project.name}</h2>
+          <h2 id={project.slug}><ProjectName project={project} /></h2>
           <p>{project.description}</p>
         </div>
         <ProjectPreview project={project} />

@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { GoToTop } from "@/components/go-to-top";
 import { JsonLd } from "@/components/json-ld";
 import { ProjectCarousel } from "@/components/project-carousel";
-import { ProjectLinks, Technologies } from "@/components/project-row";
+import { ProjectLinks, ProjectName, Technologies } from "@/components/project-row";
 import { ProjectPreview } from "@/components/project-preview";
 import styles from "@/components/projects.module.css";
 import { notFound } from "next/navigation";
@@ -105,7 +105,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <header className={styles.overview}>
           <div className={styles.titleRow}>
-            <h1>{project.name}</h1>
+            <h1><ProjectName project={project} /></h1>
             <ProjectLinks project={project} variant="detail" />
           </div>
           <p className="page-intro">{project.longDescription}</p>
@@ -144,7 +144,7 @@ export default async function ProjectPage({ params }: Props) {
             <Link href={`/projects/${nextProject.slug}`} data-preview className={styles.next}>
               <div>
                 <small>Next project</small>
-                <strong>{nextProject.name}</strong>
+                <strong><ProjectName project={nextProject} /></strong>
               </div>
               <ProjectPreview project={nextProject} />
             </Link>

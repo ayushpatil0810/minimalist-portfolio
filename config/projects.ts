@@ -4,6 +4,7 @@ export type Category = (typeof categories)[number];
 export type Project = {
   slug: string;
   name: string;
+  descriptor?: string;
   description: string;
   longDescription: string;
   validation?: string;
@@ -26,6 +27,7 @@ export const projectsData: Project[] = [
   {
     slug: "flux-ai-research-workspace",
     name: "Flux",
+    descriptor: "AI Research Workspace",
     categories: ["AI & ML", "Full stack"],
     year: "2026",
     featured: true,
@@ -49,6 +51,7 @@ export const projectsData: Project[] = [
   {
     slug: "forge",
     name: "Forge",
+    descriptor: "AI Coding Agent",
     categories: ["AI & ML"],
     year: "2026",
     featured: true,
@@ -71,6 +74,7 @@ export const projectsData: Project[] = [
   {
     slug: "parcel",
     name: "Parcel",
+    descriptor: "Distributed Job Queue",
     categories: ["Backend"],
     year: "2026",
     featured: true,
@@ -88,6 +92,7 @@ export const projectsData: Project[] = [
   {
     slug: "sentinel",
     name: "Sentinel",
+    descriptor: "AI Agent Security",
     categories: ["AI & ML", "Backend"],
     year: "2026",
     featured: false,
@@ -110,6 +115,7 @@ export const projectsData: Project[] = [
   {
     slug: "mentis-ai",
     name: "Mentis AI",
+    descriptor: "Multi-Model Chat",
     categories: ["AI & ML", "Full stack"],
     year: "2026",
     featured: false,
@@ -137,6 +143,7 @@ export const projectsData: Project[] = [
   {
     slug: "attendly",
     name: "Attendly",
+    descriptor: "Attendance Tracker",
     categories: ["Mobile"],
     year: "2026",
     featured: false,
@@ -162,6 +169,7 @@ export const projectsData: Project[] = [
   {
     slug: "endpnt",
     name: "endpnt",
+    descriptor: "Developer Portfolio Builder",
     categories: ["Full stack"],
     year: "2026",
     featured: false,
